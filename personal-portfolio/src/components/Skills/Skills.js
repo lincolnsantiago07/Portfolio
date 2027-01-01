@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
+import { Reveal } from "../Reveal/Reveal";
 import styles from "./Skills.module.css";
 
 const SKILLS = [
@@ -86,7 +87,7 @@ export const Skills = () => {
     >
       <div ref={stickyRef} className={styles.sticky}>
         <div className={`container ${styles.inner}`}>
-          <div className={styles.intro}>
+          <Reveal className={styles.intro} y={14}>
             <h2 id="skills-heading" className={styles.title}>
               Skills
             </h2>
@@ -101,7 +102,7 @@ export const Skills = () => {
                 <PixelIcon name="arrowRight" size={15} />
               </p>
             )}
-          </div>
+          </Reveal>
 
           <div ref={viewportRef} className={styles.viewport}>
             <motion.ul ref={trackRef} className={styles.track} style={{ x }}>

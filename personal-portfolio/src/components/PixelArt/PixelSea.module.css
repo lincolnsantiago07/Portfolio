@@ -1,3 +1,9 @@
+/* =====================================================================
+   PixelSea — cena do herói em camadas
+   Animações em passos (steps) com deslocamentos inteiros na grade de
+   pixels: a arte nunca sai do grid (sem borrão de antialiasing).
+   Tudo desligado em prefers-reduced-motion.
+   ===================================================================== */
 .sea {
   display: block;
   width: 100%;
@@ -5,28 +11,181 @@
   image-rendering: pixelated;
 }
 
+/* ===== Estrelas (duas fases) ===== */
+.twinkleA {
+  animation: twinkleA 3.6s steps(2, jump-none) infinite alternate;
+}
+
+.twinkleB {
+  animation: twinkleB 4.8s steps(2, jump-none) infinite alternate;
+  animation-delay: -1.6s;
+}
+
+@keyframes twinkleA {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes twinkleB {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Nuvens: deriva lenta, distante e próxima em ritmos diferentes ===== */
+.driftFar {
+  animation: driftFar 26s steps(4, jump-none) infinite alternate;
+}
+
+.driftNear {
+  animation: driftNear 34s steps(5, jump-none) infinite alternate;
+}
+
+@keyframes driftFar {
+  from {
+    transform: translateX(-3px);
+  }
+
+  to {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes driftNear {
+  from {
+    transform: translateX(4px);
+  }
+
+  to {
+    transform: translateX(-4px);
+  }
+}
+
+/* ===== Gaivotas: pulinho curto de 1 pixel ===== */
+.gulls {
+  animation: gulls 4.8s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes gulls {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+/* ===== Ondas: brilhos deslizam 1 pixel para cada lado ===== */
+.waves {
+  animation: waves 9s steps(3, jump-none) infinite alternate;
+}
+
+@keyframes waves {
+  from {
+    transform: translateX(-1px);
+  }
+
+  to {
+    transform: translateX(1px);
+  }
+}
+
+/* ===== Barco: balanço na água ===== */
+.bob {
+  animation: bob 2.6s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+/* ===== Reflexos no mar ===== */
+.reflections {
+  animation: reflections 5.4s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes reflections {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* ===== Lâmpada do farol ===== */
+.lamp {
+  animation: lamp 5.4s steps(4, jump-none) infinite alternate;
+}
+
+@keyframes lamp {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Feixe ===== */
 .beam {
   opacity: 0.18;
-  animation: beam 6.5s steps(8, end) infinite alternate;
+  animation: beam 6.5s steps(8, jump-none) infinite alternate;
 }
 
 @keyframes beam {
-  0% {
-    opacity: 0.12;
+  from {
+    opacity: 0.14;
   }
 
-  35% {
-    opacity: 0.22;
-  }
-
-  100% {
-    opacity: 0.15;
+  to {
+    opacity: 0.28;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .twinkleA,
+  .twinkleB,
+  .driftFar,
+  .driftNear,
+  .gulls,
+  .waves,
+  .bob,
+  .reflections,
+  .lamp,
   .beam {
     animation: none;
-    opacity: 0.17;
+  }
+
+  .twinkleA,
+  .twinkleB,
+  .lamp {
+    opacity: 1;
+  }
+
+  .reflections {
+    opacity: 0.9;
+  }
+
+  .beam {
+    opacity: 0.2;
   }
 }

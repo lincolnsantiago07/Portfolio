@@ -3,8 +3,9 @@
    Fontes auto-hospedadas (SIL OFL 1.1) em src/assets/fonts
    ===================================================================== */
 @font-face {
-  font-family: "Pixelify Sans";
-  src: url("./assets/fonts/pixelify-sans-latin.woff2") format("woff2");
+  font-family: "Jersey 20";
+  src: url("./assets/fonts/jersey-20-latin.woff2") format("woff2");
+  /* arquivo estático: a faixa evita negrito sintético e mantém o desenho pixelado */
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -62,7 +63,7 @@
   --sea-text: #d5e8e2;
 
   /* ===== Tipografia ===== */
-  --font-display: "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --font-display: "Jersey 20", "Trebuchet MS", sans-serif;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ===== Layout ===== */

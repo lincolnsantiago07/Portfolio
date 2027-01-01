@@ -1,6 +1,14 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Container } from "react-bootstrap";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
 import { PixelSea } from "../PixelArt/PixelSea";
 import { useSectionScroll } from "../../hooks/useSectionScroll";
@@ -23,8 +31,55 @@ const item = {
 };
 
 export const Banner = () => {
+  const heroRef = useRef(null);
   const prefersReduced = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 992px)");
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const interactive = isDesktop && finePointer && !prefersReduced;
+
   const scrollTo = useSectionScroll();
+
+  // Paralaxe de ponteiro: a cena segue o mouse alguns pixels (só desktop, com mouse).
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 60, damping: 18, mass: 0.7 });
+  const springY = useSpring(pointerY, { stiffness: 60, damping: 18, mass: 0.7 });
+
+  useEffect(() => {
+    if (!interactive) {
+      pointerX.set(0);
+      pointerY.set(0);
+      return undefined;
+    }
+    const el = heroRef.current;
+    if (!el) return undefined;
+
+    const onMove = (event) => {
+      const rect = el.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      pointerX.set(nx * -16);
+      pointerY.set(ny * -10);
+    };
+    const onLeave = () => {
+      pointerX.set(0);
+      pointerY.set(0);
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, [interactive, pointerX, pointerY]);
+
+  // Paralaxe de rolagem: a cena desce mais devagar que o texto ao sair da tela.
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const sceneScrollY = useTransform(scrollYProgress, [0, 1], [0, 76]);
 
   const handleAnchor = useCallback(
     (event, hash) => {
@@ -35,7 +90,7 @@ export const Banner = () => {
   );
 
   return (
-    <section className={styles.hero} id="home" aria-labelledby="hero-title">
+    <section ref={heroRef} className={styles.hero} id="home" aria-labelledby="hero-title">
       <Container className={styles.inner}>
         <motion.div
           className={styles.copy}
@@ -80,9 +135,15 @@ export const Banner = () => {
         </motion.div>
       </Container>
 
-      <div className={styles.scene}>
-        <PixelSea />
-      </div>
+      <motion.div
+        className={styles.scene}
+        style={isDesktop && !prefersReduced ? { y: sceneScrollY } : undefined}
+      >
+        <motion.div className={styles.sceneArt} style={{ x: springX, y: springY }}>
+          <PixelSea />
+        </motion.div>
+        <span className={styles.shootingStar} aria-hidden="true" />
+      </motion.div>
     </section>
   );
 };

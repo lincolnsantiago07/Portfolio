@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { Container } from "react-bootstrap";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { PixelLogo } from "../PixelArt/PixelLogo";
+import { Reveal } from "../Reveal/Reveal";
 import { useSectionScroll } from "../../hooks/useSectionScroll";
 import styles from "./Footer.module.css";
 
@@ -19,7 +20,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <Container>
-        <div className={styles.inner}>
+        <Reveal className={styles.inner} y={12} amount={0.3}>
           <a href="#home" className={styles.brand} onClick={handleTop} aria-label="Lincoln Santiago — back to top">
             <PixelLogo className={styles.mark} size={24} />
             <span>Lincoln Santiago</span>
@@ -50,7 +51,7 @@ export const Footer = () => {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </footer>
   );

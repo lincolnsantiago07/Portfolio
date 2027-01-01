@@ -1,4 +1,6 @@
 import { Container } from "react-bootstrap";
+import { Parallax } from "../Parallax/Parallax";
+import { Reveal } from "../Reveal/Reveal";
 import styles from "./ScoreBoard.module.css";
 
 const STATS = [
@@ -12,21 +14,27 @@ export const ScoreBoard = () => {
   return (
     <section className={styles.section} id="numbers" aria-labelledby="numbers-heading">
       <Container>
-        <div className={styles.head}>
+        <Reveal className={styles.head} y={12}>
           <h2 id="numbers-heading" className={styles.title}>
             By the numbers
           </h2>
           <p className={styles.note}>A quick count of what&apos;s on this page.</p>
-        </div>
+        </Reveal>
 
-        <ul className={styles.grid} aria-label="Portfolio at a glance">
-          {STATS.map((stat) => (
-            <li key={stat.label} className={styles.stat}>
+        <Parallax as="ul" className={styles.grid} aria-label="Portfolio at a glance" distance={14}>
+          {STATS.map((stat, index) => (
+            <Reveal
+              as="li"
+              key={stat.label}
+              className={styles.stat}
+              delay={0.06 * index}
+              y={14}
+            >
               <span className={styles.value}>{stat.value}</span>
               <span className={styles.label}>{stat.label}</span>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </Parallax>
       </Container>
     </section>
   );

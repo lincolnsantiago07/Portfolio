@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import { Container } from "react-bootstrap";
-import { motion } from "framer-motion";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
+import { Reveal } from "../Reveal/Reveal";
 import styles from "./Contact.module.css";
 
 export const Contact = () => {
@@ -85,7 +85,7 @@ export const Contact = () => {
     <section className={styles.contact} id="connect" aria-labelledby="contact-heading">
       <Container>
         <div className={styles.layout}>
-          <div className={styles.info}>
+          <Reveal className={styles.info} y={14}>
             <h2 id="contact-heading" className={styles.title}>
               Get in touch
             </h2>
@@ -120,15 +120,9 @@ export const Contact = () => {
             <p className={styles.aside}>
               Prefer social? Those two are the quickest way to find me.
             </p>
-          </div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className={styles.formCard}
-          >
+          <Reveal className={styles.formCard} y={16} amount={0.15} delay={0.08}>
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <div className={styles.row2}>
                 <div className={styles.field}>
@@ -303,7 +297,7 @@ export const Contact = () => {
                 </div>
               )}
             </form>
-          </motion.div>
+          </Reveal>
         </div>
       </Container>
     </section>

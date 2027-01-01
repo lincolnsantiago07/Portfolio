@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { Container } from "react-bootstrap";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
+import { Reveal } from "../Reveal/Reveal";
 import Fuse from "fuse.js";
 import styles from "./Projects.module.css";
 
@@ -257,7 +258,7 @@ export const Projects = () => {
       <Container>
         <div className={styles.layout}>
           <div className={styles.sidebar}>
-            <div className={styles.sidebarInner}>
+            <Reveal className={styles.sidebarInner} y={14} amount={0.15}>
               <h2 id="projects-heading" className={styles.title}>
                 Projects
               </h2>
@@ -375,10 +376,10 @@ export const Projects = () => {
                   </button>
                 )}
               </div>
-            </div>
+            </Reveal>
           </div>
 
-          <div className={styles.results}>
+          <Reveal className={styles.results} y={16} amount={0.08}>
             {filtered.length > 0 ? (
               <ul className={styles.grid}>
                 {filtered.map((project) => (
@@ -397,7 +398,7 @@ export const Projects = () => {
                 </button>
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>
