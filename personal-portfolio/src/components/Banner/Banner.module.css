@@ -57,7 +57,7 @@
 /* ===== Título ===== */
 .title {
   margin-bottom: 18px;
-  font-size: clamp(36px, 10vw, 72px);
+  font-size: clamp(36px, 6vw, 72px);
   font-weight: 700;
   line-height: 0.98;
   color: var(--text);
@@ -149,6 +149,21 @@
   margin-top: 2px;
 }
 
+/*
+ * Atmosfera: a cena é coadjuvante e o texto é o foco.
+ * Base (celular/tablet): leve véu escuro uniforme.
+ * Desktop: além do véu, um degradê lateral cobre a coluna de texto
+ * (da esquerda até ~55% da tela) e se abre para revelar o farol à direita.
+ */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(8, 17, 28, 0.16);
+}
+
 /* =====================================================================
    >= 480px: botões lado a lado
    ===================================================================== */
@@ -206,5 +221,24 @@
     height: clamp(430px, 72vh, 820px);
     aspect-ratio: auto;
     margin-top: 0;
+  }
+
+  .scene::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 17, 28, 0.94) 0%,
+        rgba(8, 17, 28, 0.9) 36%,
+        rgba(8, 17, 28, 0.64) 50%,
+        rgba(8, 17, 28, 0.2) 62%,
+        rgba(8, 17, 28, 0) 72%
+      ),
+      linear-gradient(
+        180deg,
+        var(--bg) 0%,
+        rgba(12, 22, 36, 0.28) 9%,
+        rgba(12, 22, 36, 0) 28%
+      ),
+      rgba(8, 17, 28, 0.1);
   }
 }
