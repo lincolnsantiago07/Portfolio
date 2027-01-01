@@ -1,6 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import { ReactLenis } from "lenis/react";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
+import { useReducedMotionPref } from "./hooks/useMotionPreference";
 import "./App.css";
 import { NavBar } from "./components/NavBar/NavBar";
 import { Banner } from "./components/Banner/Banner";
@@ -28,10 +29,10 @@ const LENIS_OPTIONS = {
 };
 
 function App() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPref();
 
   const content = (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reducedMotion ? "user" : "never"}>
       <div className="App">
         <BrowserRouter basename="/Portfolio">
           <NavBar />

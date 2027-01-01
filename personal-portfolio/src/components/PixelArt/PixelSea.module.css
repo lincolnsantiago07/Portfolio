@@ -2,7 +2,7 @@
    PixelSea — cena do herói em camadas
    Animações em passos (steps) com deslocamentos inteiros na grade de
    pixels: a arte nunca sai do grid (sem borrão de antialiasing).
-   Tudo desligado em prefers-reduced-motion.
+   Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
    ===================================================================== */
 .sea {
   display: block;
@@ -13,12 +13,12 @@
 
 /* ===== Estrelas (duas fases) ===== */
 .twinkleA {
-  animation: twinkleA 3.6s steps(2, jump-none) infinite alternate;
+  animation: twinkleA 2.8s steps(2, jump-none) infinite alternate;
 }
 
 .twinkleB {
-  animation: twinkleB 4.8s steps(2, jump-none) infinite alternate;
-  animation-delay: -1.6s;
+  animation: twinkleB 3.8s steps(2, jump-none) infinite alternate;
+  animation-delay: -1.3s;
 }
 
 @keyframes twinkleA {
@@ -27,13 +27,13 @@
   }
 
   to {
-    opacity: 0.4;
+    opacity: 0.45;
   }
 }
 
 @keyframes twinkleB {
   from {
-    opacity: 0.4;
+    opacity: 0.35;
   }
 
   to {
@@ -41,68 +41,98 @@
   }
 }
 
+/* ===== Estrelas com brilho em cruz ===== */
+.glintA {
+  animation: glintA 3.6s steps(3, jump-none) infinite alternate;
+}
+
+.glintB {
+  animation: glintB 4.6s steps(3, jump-none) infinite alternate;
+  animation-delay: -1.8s;
+}
+
+@keyframes glintA {
+  from {
+    opacity: 0.12;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glintB {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.12;
+  }
+}
+
 /* ===== Nuvens: deriva lenta, distante e próxima em ritmos diferentes ===== */
 .driftFar {
-  animation: driftFar 26s steps(4, jump-none) infinite alternate;
+  animation: driftFar 28s steps(5, jump-none) infinite alternate;
 }
 
 .driftNear {
-  animation: driftNear 34s steps(5, jump-none) infinite alternate;
+  animation: driftNear 36s steps(6, jump-none) infinite alternate;
 }
 
 @keyframes driftFar {
   from {
-    transform: translateX(-3px);
+    transform: translateX(-4px);
   }
 
   to {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }
 
 @keyframes driftNear {
   from {
-    transform: translateX(4px);
+    transform: translateX(5px);
   }
 
   to {
-    transform: translateX(-4px);
+    transform: translateX(-5px);
   }
 }
 
-/* ===== Gaivotas: pulinho curto de 1 pixel ===== */
+/* ===== Gaivotas: deslize curto ===== */
 .gulls {
-  animation: gulls 4.8s steps(2, jump-none) infinite alternate;
+  animation: gulls 4.2s steps(2, jump-none) infinite alternate;
 }
 
 @keyframes gulls {
   from {
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
 
   to {
-    transform: translateY(-1px);
+    transform: translate(-2px, -1px);
   }
 }
 
-/* ===== Ondas: brilhos deslizam 1 pixel para cada lado ===== */
+/* ===== Ondas: vão e voltam 2 pixels ===== */
 .waves {
-  animation: waves 9s steps(3, jump-none) infinite alternate;
+  animation: waves 10s steps(5, jump-none) infinite alternate;
 }
 
 @keyframes waves {
   from {
-    transform: translateX(-1px);
+    transform: translateX(-2px);
   }
 
   to {
-    transform: translateX(1px);
+    transform: translateX(2px);
   }
 }
 
 /* ===== Barco: balanço na água ===== */
 .bob {
-  animation: bob 2.6s steps(2, jump-none) infinite alternate;
+  animation: bob 2.2s steps(2, jump-none) infinite alternate;
 }
 
 @keyframes bob {
@@ -117,22 +147,24 @@
 
 /* ===== Reflexos no mar ===== */
 .reflections {
-  animation: reflections 5.4s steps(2, jump-none) infinite alternate;
+  animation: reflections 5.2s steps(5, jump-none) infinite alternate;
 }
 
 @keyframes reflections {
   from {
     opacity: 1;
+    transform: translateX(-2px);
   }
 
   to {
-    opacity: 0.5;
+    opacity: 0.55;
+    transform: translateX(2px);
   }
 }
 
 /* ===== Lâmpada do farol ===== */
 .lamp {
-  animation: lamp 5.4s steps(4, jump-none) infinite alternate;
+  animation: lamp 4.2s steps(3, jump-none) infinite alternate;
 }
 
 @keyframes lamp {
@@ -145,47 +177,88 @@
   }
 }
 
-/* ===== Feixe ===== */
-.beam {
-  opacity: 0.18;
-  animation: beam 6.5s steps(8, jump-none) infinite alternate;
+/* ===== Feixes: giram juntos em volta do lampião (pivô em 152,33) ===== */
+.beamSweep {
+  transform-box: view-box;
+  transform-origin: 152px 33px;
+  animation: beamSweep 9s steps(6, jump-none) infinite alternate;
 }
 
-@keyframes beam {
+.beamRight {
+  opacity: 0.5;
+  animation: beamPulse 4.6s steps(3, jump-none) infinite alternate;
+}
+
+.beamLeft {
+  opacity: 0.2;
+}
+
+@keyframes beamSweep {
   from {
-    opacity: 0.14;
+    transform: rotate(-7deg);
   }
 
   to {
-    opacity: 0.28;
+    transform: rotate(13deg);
   }
 }
 
+@keyframes beamPulse {
+  from {
+    opacity: 0.38;
+  }
+
+  to {
+    opacity: 0.62;
+  }
+}
+
+/* ===== Reduced motion (o override ?motion=full adiciona .force-motion no html) ===== */
 @media (prefers-reduced-motion: reduce) {
-  .twinkleA,
-  .twinkleB,
-  .driftFar,
-  .driftNear,
-  .gulls,
-  .waves,
-  .bob,
-  .reflections,
-  .lamp,
-  .beam {
+  :global(html:not(.force-motion)) .twinkleA,
+  :global(html:not(.force-motion)) .twinkleB,
+  :global(html:not(.force-motion)) .glintA,
+  :global(html:not(.force-motion)) .glintB,
+  :global(html:not(.force-motion)) .driftFar,
+  :global(html:not(.force-motion)) .driftNear,
+  :global(html:not(.force-motion)) .gulls,
+  :global(html:not(.force-motion)) .waves,
+  :global(html:not(.force-motion)) .bob,
+  :global(html:not(.force-motion)) .reflections,
+  :global(html:not(.force-motion)) .lamp,
+  :global(html:not(.force-motion)) .beamSweep,
+  :global(html:not(.force-motion)) .beamRight {
     animation: none;
   }
 
-  .twinkleA,
-  .twinkleB,
-  .lamp {
+  :global(html:not(.force-motion)) .twinkleA,
+  :global(html:not(.force-motion)) .twinkleB,
+  :global(html:not(.force-motion)) .lamp {
     opacity: 1;
   }
 
-  .reflections {
-    opacity: 0.9;
+  :global(html:not(.force-motion)) .glintA {
+    opacity: 0.85;
   }
 
-  .beam {
+  :global(html:not(.force-motion)) .glintB {
+    opacity: 0.35;
+  }
+
+  :global(html:not(.force-motion)) .reflections {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  :global(html:not(.force-motion)) .beamSweep {
+    transform: rotate(4deg);
+  }
+
+  :global(html:not(.force-motion)) .beamRight {
+    opacity: 0.45;
+  }
+
+  :global(html:not(.force-motion)) .beamLeft {
     opacity: 0.2;
   }
 }

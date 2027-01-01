@@ -1,18 +1,13 @@
 import { useCallback } from "react";
 import { useLenis } from "lenis/react";
+import { prefersReducedMotion } from "./useMotionPreference";
+
+export { prefersReducedMotion };
 
 /** Altura da barra fixa + respiro, para o título da seção não ficar escondido. */
 export const NAV_OFFSET = -84;
 
 const EASE_OUT_CUBIC = (t) => 1 - Math.pow(1 - t, 3);
-
-export function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 /**
  * Rola até uma âncora (#id).

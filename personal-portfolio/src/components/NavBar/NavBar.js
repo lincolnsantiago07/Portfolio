@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { PixelLogo } from "../PixelArt/PixelLogo";
 import { useSectionScroll } from "../../hooks/useSectionScroll";
+import { useReducedMotionPref } from "../../hooks/useMotionPreference";
 import styles from "./NavBar.module.css";
 
 const NAV_LINKS = [
@@ -22,6 +23,8 @@ export const NavBar = () => {
   const [expanded, setExpanded] = useState(false);
   const scrollTo = useSectionScroll();
   const lenis = useLenis();
+  const prefersReduced = useReducedMotionPref();
+  const { scrollYProgress } = useScroll();
 
   const handleNav = useCallback(
     (event, id) => {
@@ -123,6 +126,13 @@ export const NavBar = () => {
           expanded ? styles.navbarOpen : ""
         }`}
       >
+        {!prefersReduced && (
+          <motion.span
+            className={styles.progress}
+            style={{ scaleX: scrollYProgress }}
+            aria-hidden="true"
+          />
+        )}
         <Container fluid className={styles.navInner}>
           <Navbar.Brand
             href="#home"

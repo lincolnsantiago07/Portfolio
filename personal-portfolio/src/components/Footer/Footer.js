@@ -20,7 +20,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <Container>
-        <Reveal className={styles.inner} y={12} amount={0.3}>
+        <Reveal className={styles.inner} y={16} amount={0.3}>
           <a href="#home" className={styles.brand} onClick={handleTop} aria-label="Lincoln Santiago — back to top">
             <PixelLogo className={styles.mark} size={24} />
             <span>Lincoln Santiago</span>

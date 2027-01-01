@@ -1,9 +1,38 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Container } from "react-bootstrap";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
+import { Parallax } from "../Parallax/Parallax";
 import { Reveal } from "../Reveal/Reveal";
 import styles from "./Contact.module.css";
+
+// O servidor gratuito (Render) hiberna: o primeiro acesso pode levar ~50s.
+const REQUEST_TIMEOUT_MS = 65000;
+const SLOW_HINT_MS = 2500;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const FIELD_IDS = {
+  firstName: "contact-first-name",
+  lastName: "contact-last-name",
+  email: "contact-email",
+  message: "contact-message",
+};
+
+function validateContact(values) {
+  const firstName = values.firstName.trim();
+  const lastName = values.lastName.trim();
+  const email = values.email.trim();
+  const message = values.message.trim();
+
+  if (!firstName) return { field: "firstName", message: "Please enter your first name." };
+  if (!lastName) return { field: "lastName", message: "Please enter your last name." };
+  if (!email) return { field: "email", message: "Please enter your e-mail address." };
+  if (!EMAIL_PATTERN.test(email)) {
+    return { field: "email", message: "Please enter a valid e-mail address (e.g. you@example.com)." };
+  }
+  if (!message) return { field: "message", message: "Please write a short message." };
+  return null;
+}
 
 export const Contact = () => {
   const formInitialDetails = useMemo(
@@ -22,13 +51,35 @@ export const Contact = () => {
   const [formDetails, setFormDetails] = useState(formInitialDetails);
   const [buttonText, setButtonText] = useState("Send message");
   const [status, setStatus] = useState({});
+  const [slow, setSlow] = useState(false);
+  const formRef = useRef(null);
+  const lastPingRef = useRef(0);
   const isSending = buttonText !== "Send message";
 
-  const API_URL =
-    process.env.REACT_APP_API_URL ??
-    (window.location.hostname.endsWith("github.io")
-      ? "https://portfolio-jwuj.onrender.com"
-      : "http://localhost:5000");
+  const API_URL = useMemo(
+    () =>
+      (
+        process.env.REACT_APP_API_URL?.trim() ||
+        (window.location.hostname.endsWith("github.io")
+          ? "https://portfolio-jwuj.onrender.com"
+          : "http://localhost:5000")
+      ).replace(/\/+$/, ""),
+    []
+  );
+
+  // Acorda o servidor antes do envio (ping leve; ignora falhas).
+  const wakeServer = () => {
+    const now = Date.now();
+    if (now - lastPingRef.current < 20000) return;
+    lastPingRef.current = now;
+    fetch(`${API_URL}/ping`, { cache: "no-store" }).catch(() => {});
+  };
+
+  useEffect(() => {
+    const timer = window.setTimeout(wakeServer, 1200);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [API_URL]);
 
   const onFormUpdate = (key, value) => {
     setFormDetails((prev) => ({ ...prev, [key]: value }));
@@ -36,16 +87,28 @@ export const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
+
+    const invalid = validateContact(formDetails);
+    if (invalid) {
+      setStatus({ success: false, message: invalid.message });
+      formRef.current?.querySelector(`#${FIELD_IDS[invalid.field]}`)?.focus();
+      return;
+    }
+
     setStatus({});
+    setSlow(false);
     setButtonText("Sending...");
+    wakeServer();
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const slowId = window.setTimeout(() => setSlow(true), SLOW_HINT_MS);
 
     try {
       const payload = Object.fromEntries(
         Object.entries(formDetails).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v])
       );
-
-      const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 10000);
 
       const res = await fetch(`${API_URL}/contact`, {
         method: "POST",
@@ -58,25 +121,35 @@ export const Contact = () => {
         signal: controller.signal,
       });
 
-      clearTimeout(t);
-
       const result = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(result?.message || "Failed to send message");
+      if (!res.ok) {
+        const error = new Error(result?.message || "Failed to send message");
+        error.status = res.status;
+        throw error;
+      }
 
       setFormDetails(formInitialDetails);
       setStatus({ success: true, message: "Message sent successfully." });
     } catch (err) {
       const isTimeout = err?.name === "AbortError";
       const isNetwork = err instanceof TypeError;
-      setStatus({
-        success: false,
-        message: isTimeout
-          ? "Request timed out. Please try again."
-          : isNetwork
-            ? "Failed to send message. Check your connection or try again shortly."
-            : err?.message || "Something went wrong. Please try again.",
-      });
+      let message;
+      if (isTimeout) {
+        message =
+          "The mail server took too long to respond. It may be waking up — please try again in a moment.";
+      } else if (isNetwork) {
+        message = "Could not reach the mail server. Check your connection and try again.";
+      } else if (err?.status >= 500) {
+        message =
+          "The mail server could not send your message right now. Please try again in a moment, or reach me on LinkedIn or GitHub.";
+      } else {
+        message = err?.message || "Something went wrong. Please try again.";
+      }
+      setStatus({ success: false, message });
     } finally {
+      window.clearTimeout(timeoutId);
+      window.clearTimeout(slowId);
+      setSlow(false);
       setButtonText("Send message");
     }
   };
@@ -85,7 +158,8 @@ export const Contact = () => {
     <section className={styles.contact} id="connect" aria-labelledby="contact-heading">
       <Container>
         <div className={styles.layout}>
-          <Reveal className={styles.info} y={14}>
+          <Parallax className={styles.infoCol} distance={18}>
+          <Reveal className={styles.info} y={22}>
             <h2 id="contact-heading" className={styles.title}>
               Get in touch
             </h2>
@@ -121,9 +195,18 @@ export const Contact = () => {
               Prefer social? Those two are the quickest way to find me.
             </p>
           </Reveal>
+          </Parallax>
 
-          <Reveal className={styles.formCard} y={16} amount={0.15} delay={0.08}>
-            <form onSubmit={handleSubmit} className={styles.form} noValidate>
+          <Parallax className={styles.formCol} distance={34}>
+          <Reveal className={styles.formCard} y={26} amount={0.12} delay={0.1}>
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className={styles.form}
+              noValidate
+              aria-busy={isSending}
+              onFocusCapture={wakeServer}
+            >
               <div className={styles.row2}>
                 <div className={styles.field}>
                   <label htmlFor="contact-first-name" className={styles.label}>
@@ -284,6 +367,12 @@ export const Contact = () => {
                 )}
               </button>
 
+              {isSending && slow && (
+                <p className={styles.hint} role="status" aria-live="polite">
+                  Still sending — the mail server may be waking up. This can take up to a minute.
+                </p>
+              )}
+
               {status.message && (
                 <div
                   className={`${styles.alert} ${
@@ -298,6 +387,7 @@ export const Contact = () => {
               )}
             </form>
           </Reveal>
+          </Parallax>
         </div>
       </Container>
     </section>

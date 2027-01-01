@@ -1,19 +1,22 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotionPref } from "../../hooks/useMotionPreference";
 
 /**
- * Paralaxe vertical discreto: o elemento anda alguns pixels em relação
- * ao scroll enquanto atravessa a viewport. Sem animação com reduced motion.
+ * Paralaxe vertical: o elemento sobe alguns pixels em relação ao scroll
+ * enquanto atravessa a viewport (de +distance até -distance). Distâncias
+ * curtas o suficiente para não competir com a leitura.
+ * Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
  */
 export const Parallax = ({
   as = "div",
   children,
   className,
-  distance = 18,
+  distance = 32,
   ...rest
 }) => {
   const ref = useRef(null);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPref();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

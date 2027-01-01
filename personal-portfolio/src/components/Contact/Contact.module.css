@@ -17,6 +17,11 @@
   align-items: start;
 }
 
+.infoCol,
+.formCol {
+  min-width: 0;
+}
+
 /* ===== Coluna de informações ===== */
 .title {
   margin-bottom: 14px;
@@ -254,6 +259,14 @@
   50% {
     opacity: 0.25;
   }
+}
+
+/* Aviso enquanto o envio demora (servidor acordando) */
+.hint {
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 /* ===== Alerta de status ===== */

@@ -10,9 +10,13 @@
   padding-top: 88px;
 }
 
-.inner {
+.innerParallax {
   position: relative;
   z-index: 2;
+}
+
+.inner {
+  position: relative;
 }
 
 .copy {
@@ -85,8 +89,7 @@
   gap: 12px;
 }
 
-.primaryCta,
-.secondaryCta {
+.primaryCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -128,16 +131,43 @@
   transform: translateX(3px);
 }
 
-.secondaryCta {
-  color: var(--text);
-  background: var(--bg-2);
-  border: 2px solid var(--line-strong);
+/* ===== Dica de rolagem (substitui o antigo CTA secundário) ===== */
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 24px;
+  padding: 4px 0;
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  transition: color .15s ease;
 }
 
-.secondaryCta:hover {
-  color: var(--amber);
-  border-color: var(--amber);
-  background: var(--surface);
+.scrollCue:hover {
+  color: #ffd27a;
+}
+
+.scrollCue svg {
+  animation: cueBob 1.8s steps(2, end) infinite;
+}
+
+.scrollCue:active svg {
+  transform: translateY(2px);
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 /* ===== Cena pixel art ===== */
@@ -162,27 +192,27 @@
  */
 @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
   .sceneArt {
-    inset: -14px;
+    inset: -20px;
   }
 }
 
 /* Estrela cadente: risco curto de pixels que cruza o céu de tempos em tempos */
 .shootingStar {
   position: absolute;
-  top: 6%;
-  left: 82%;
+  top: 5%;
+  left: 84%;
   z-index: 2;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   background: var(--text);
   box-shadow:
-    6px -3px 0 0 rgba(244, 234, 210, 0.7),
-    12px -6px 0 0 rgba(244, 234, 210, 0.45),
-    18px -9px 0 0 rgba(244, 234, 210, 0.22);
+    7px -4px 0 0 rgba(244, 234, 210, 0.7),
+    14px -8px 0 0 rgba(244, 234, 210, 0.45),
+    21px -12px 0 0 rgba(244, 234, 210, 0.22);
   opacity: 0;
   pointer-events: none;
-  animation: shoot 11s steps(12, jump-none) infinite;
-  animation-delay: 3.5s;
+  animation: shoot 8s steps(10, jump-none) infinite;
+  animation-delay: 1.8s;
 }
 
 @keyframes shoot {
@@ -195,14 +225,14 @@
     opacity: 1;
   }
 
-  12% {
+  15% {
     opacity: 1;
-    transform: translate(-72px, 38px);
+    transform: translate(-84px, 46px);
   }
 
-  14% {
+  17% {
     opacity: 0;
-    transform: translate(-78px, 41px);
+    transform: translate(-90px, 49px);
   }
 
   100% {
@@ -306,7 +336,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shootingStar {
+  :global(html:not(.force-motion)) .shootingStar {
     display: none;
+  }
+
+  :global(html:not(.force-motion)) .scrollCue svg {
+    animation: none;
   }
 }

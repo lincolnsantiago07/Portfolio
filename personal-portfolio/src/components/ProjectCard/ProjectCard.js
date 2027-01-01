@@ -1,9 +1,17 @@
 import { PixelIcon } from "../PixelIcon/PixelIcon";
+import { Parallax } from "../Parallax/Parallax";
 import styles from "./ProjectCard.module.css";
 
-export const ProjectCard = ({ title, description, imgUrl, repoUrl, category }) => {
+export const ProjectCard = ({
+  title,
+  description,
+  imgUrl,
+  repoUrl,
+  category,
+  distance = 16,
+}) => {
   return (
-    <li className={styles.item}>
+    <Parallax as="li" className={styles.item} distance={distance}>
       <a
         href={repoUrl}
         target="_blank"
@@ -36,6 +44,6 @@ export const ProjectCard = ({ title, description, imgUrl, repoUrl, category }) =
           </div>
         </article>
       </a>
-    </li>
+    </Parallax>
   );
 };

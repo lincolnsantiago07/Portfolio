@@ -1,22 +1,25 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionPref } from "../../hooks/useMotionPreference";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 /**
- * Aparição suave ao entrar na viewport (uma vez só).
- * Curta e discreta: opacidade + deslocamento vertical pequeno.
- * Respeita prefers-reduced-motion (renderiza direto, sem animação).
+ * Aparição ao entrar na viewport (uma vez só): fade + subida curta.
+ * O movimento começa um pouco depois que o elemento encosta na borda
+ * (margin -6%), para o olho registrar a entrada. Use `delay` em série
+ * para dar ritmo a listas e colunas.
+ * Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
  */
 export const Reveal = ({
   as = "div",
   children,
   className,
   delay = 0,
-  y = 16,
-  amount = 0.2,
+  y = 24,
+  amount = 0.18,
   ...rest
 }) => {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPref();
   const Tag = as;
 
   if (reduced) {
@@ -34,8 +37,8 @@ export const Reveal = ({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
+      viewport={{ once: true, amount, margin: "0px 0px -6% 0px" }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
       {...rest}
     >
       {children}

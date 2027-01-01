@@ -3,9 +3,15 @@
    ===================================================================== */
 .section {
   position: relative;
+  overflow: hidden;
   padding: 60px 0 68px;
   background-color: var(--paper);
   color: var(--ink-text);
+}
+
+.section :global(.container) {
+  position: relative;
+  z-index: 1;
 }
 
 .grid {

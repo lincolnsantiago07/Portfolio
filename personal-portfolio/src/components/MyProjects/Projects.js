@@ -3,6 +3,7 @@ import { Container } from "react-bootstrap";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
 import { Reveal } from "../Reveal/Reveal";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import Fuse from "fuse.js";
 import styles from "./Projects.module.css";
 
@@ -120,6 +121,7 @@ export const Projects = () => {
   const [showSug, setShowSug] = useState(false);
   const [activeSug, setActiveSug] = useState(-1);
   const inputRef = useRef(null);
+  const isWide = useMediaQuery("(min-width: 768px)");
 
   /** >>> 2) FUSE ESTÁVEL (uma vez só) */
   const fuse = useMemo(() => new Fuse(PROJECTS, FUSE_OPTIONS), []);
@@ -258,7 +260,7 @@ export const Projects = () => {
       <Container>
         <div className={styles.layout}>
           <div className={styles.sidebar}>
-            <Reveal className={styles.sidebarInner} y={14} amount={0.15}>
+            <Reveal className={styles.sidebarInner} y={24} amount={0.12}>
               <h2 id="projects-heading" className={styles.title}>
                 Projects
               </h2>
@@ -379,11 +381,15 @@ export const Projects = () => {
             </Reveal>
           </div>
 
-          <Reveal className={styles.results} y={16} amount={0.08}>
+          <Reveal className={styles.results} y={28} amount={0.06}>
             {filtered.length > 0 ? (
               <ul className={styles.grid}>
-                {filtered.map((project) => (
-                  <ProjectCard key={project.title} {...project} />
+                {filtered.map((project, index) => (
+                  <ProjectCard
+                    key={project.title}
+                    {...project}
+                    distance={isWide ? (index % 2 === 0 ? 10 : 22) : 8}
+                  />
                 ))}
               </ul>
             ) : (

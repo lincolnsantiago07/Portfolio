@@ -1,74 +1,388 @@
 /* =====================================================================
    Skills — mobile-first
-   Base: grade vertical curta (1 coluna; 2 colunas a partir de 576px)
-   >= 992px: trilho horizontal pinado (exceto com prefers-reduced-motion)
+   Base (< 992px): grade de cartões completos (1 coluna; 2 a partir de 576px)
+   >= 992px: painel interativo — 6 tiles (abas) + painel de detalhe
    ===================================================================== */
 .section {
   position: relative;
+  overflow: hidden;
   padding: 60px 0 68px;
   background-color: var(--bg);
   color: var(--text);
 }
 
-.sticky {
+.section :global(.container) {
   position: relative;
+  z-index: 1;
 }
 
-.inner {
-  width: 100%;
-}
-
-.intro {
+.head {
   margin-bottom: 26px;
 }
 
 .title {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: clamp(36px, 5vw, 52px);
   font-weight: 700;
   color: var(--text);
 }
 
 .description {
-  max-width: 56ch;
+  max-width: 54ch;
   color: var(--muted);
   font-size: 16.5px;
   line-height: 1.65;
   text-wrap: pretty;
 }
 
-.scrollHint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  color: var(--amber);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1;
-}
-
-.scrollHint svg {
-  animation: nudge 1.6s steps(2, end) infinite;
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-.viewport {
+/* ===== Medidor em blocos de pixel (10 células) ===== */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
   width: 100%;
 }
 
-.track {
+.block {
+  display: block;
+  height: 14px;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.blockFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--amber);
+  transform-origin: left center;
+}
+
+.blocksLarge {
+  gap: 5px;
+}
+
+.blocksLarge .block {
+  height: 22px;
+  padding: 3px;
+}
+
+/* ===== Tags (foco de cada habilidade) ===== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 5px 9px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+/* =====================================================================
+   Painel desktop (>= 992px)
+   ===================================================================== */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px 16px;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.55);
+  cursor: pointer;
+  appearance: none;
+  transition: transform 0.14s steps(2, end), box-shadow 0.14s steps(2, end),
+    border-color 0.18s ease, background-color 0.18s ease, opacity 0.2s steps(3, end);
+}
+
+.tileIdle {
+  opacity: 0.82;
+}
+
+.tileSelected {
+  background: #17304a;
+  border-color: var(--amber-2);
+  box-shadow:
+    4px 4px 0 rgba(4, 9, 16, 0.55),
+    inset 0 4px 0 0 var(--amber);
+  opacity: 1;
+}
+
+.tileTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--bg-2);
+  border: 2px solid var(--line);
+  color: var(--amber);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.tileSelected .tileIcon {
+  background: var(--bg);
+  border-color: var(--amber-2);
+}
+
+.tileIndex {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tilePercent {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.tileName {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.tile .blocks {
+  gap: 3px;
+  margin-top: auto;
+}
+
+.tile .block {
+  height: 10px;
+  padding: 1px;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    opacity: 1;
+    border-color: var(--line-strong);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(4, 9, 16, 0.55);
+  }
+
+  .tileSelected:hover {
+    border-color: var(--amber-2);
+    box-shadow:
+      inset 0 4px 0 0 var(--amber),
+      7px 7px 0 rgba(4, 9, 16, 0.55);
+  }
+}
+
+.tile:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 rgba(4, 9, 16, 0.55);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.hintIcon {
+  display: inline-flex;
+  color: var(--amber);
+}
+
+/* ===== Painel de detalhe ===== */
+.panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  padding: 28px 30px 26px;
+  background: var(--bg-2);
+  border: 2px solid var(--line-strong);
+  box-shadow:
+    6px 6px 0 rgba(4, 9, 16, 0.55),
+    inset 0 4px 0 0 var(--amber);
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.panelTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--amber);
+}
+
+.panelId {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.panelIndex {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.panelTagline {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.panelPercent {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 4.6vw, 68px);
+  line-height: 0.85;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panelName {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.panelBlurb {
+  margin: 0 0 16px;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.panel .tags {
+  margin-bottom: 22px;
+}
+
+.panel .tag {
+  background: var(--surface);
+}
+
+.meter {
+  margin-top: auto;
+}
+
+.meterHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.meterLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meterValue {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+   Cartões (celular/tablet, < 992px)
+   ===================================================================== */
+.grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
@@ -78,6 +392,9 @@
 }
 
 .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 18px;
   background: var(--surface);
@@ -87,19 +404,28 @@
 
 .cardTop {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .iconTile {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
   background: var(--bg-2);
   border: 2px solid var(--line);
   color: var(--amber);
+}
+
+.cardMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
 .percent {
@@ -108,42 +434,71 @@
   font-size: 30px;
   line-height: 1;
   color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardIndex {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .name {
-  margin-bottom: 14px;
+  margin: 0 0 4px;
   font-size: 22px;
   font-weight: 600;
   line-height: 1.15;
   color: var(--text);
 }
 
-.bar {
-  display: block;
-  height: 16px;
-  padding: 2px;
-  background: var(--bg-2);
-  border: 2px solid var(--line);
+.blurb {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.fill {
-  height: 100%;
-  background-color: var(--amber);
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 8px,
-    rgba(12, 22, 36, 0.28) 8px 10px
-  );
-  transform-origin: left center;
+.card .tags {
+  gap: 6px;
+}
+
+.card .tag {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.card .blocks {
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    transition: transform 0.14s steps(2, end), box-shadow 0.14s steps(2, end),
+      border-color 0.18s ease;
+  }
+
+  .card:hover {
+    border-color: var(--line-strong);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(4, 9, 16, 0.55);
+  }
 }
 
 /* =====================================================================
-   >= 576px: duas colunas
+   >= 576px: cartões em duas colunas
    ===================================================================== */
 @media (min-width: 576px) {
-  .track {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .card {
+    padding: 20px;
   }
 }
 
@@ -154,85 +509,30 @@
   .section {
     padding: 76px 0 84px;
   }
-
-  .card {
-    padding: 20px;
-  }
 }
 
 /* =====================================================================
-   >= 992px: duas colunas (intro + trilho)
+   >= 992px: cabeçalho em linha + painel interativo
    ===================================================================== */
 @media (min-width: 992px) {
   .section {
     padding: 88px 0 96px;
   }
 
-  .inner {
-    display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 32px;
   }
 
-  .intro {
+  .title {
+    flex-shrink: 0;
     margin-bottom: 0;
   }
 
-  .viewport {
-    min-width: 0;
-  }
-
-  .track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* =====================================================================
-   Seção pinada (desktop, sem reduced-motion): trilho horizontal
-   ===================================================================== */
-@media (min-width: 992px) {
-  .pinned {
-    height: 180vh;
-    padding: 0;
-  }
-
-  .pinned .sticky {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .pinned .viewport {
-    overflow: hidden;
-    padding: 6px 6px 12px;
-    margin: -6px -6px -12px;
-  }
-
-  .pinned .track {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 18px;
-    width: max-content;
-  }
-
-  .pinned .card {
-    flex: 0 0 auto;
-    width: 286px;
-    padding: 22px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .inner {
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    gap: 56px;
-  }
-
-  .pinned .card {
-    width: 300px;
+  .description {
+    max-width: 46ch;
   }
 }

@@ -3,11 +3,17 @@
    ===================================================================== */
 .section {
   position: relative;
+  overflow: hidden;
   padding: 60px 0 68px;
   background-color: var(--bg-2);
   color: var(--text);
   border-top: 2px solid var(--line);
   border-bottom: 2px solid var(--line);
+}
+
+.section :global(.container) {
+  position: relative;
+  z-index: 1;
 }
 
 .head {

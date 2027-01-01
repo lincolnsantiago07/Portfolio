@@ -13,6 +13,7 @@
 }
 
 .navbar {
+  position: relative;
   padding: 6px 0;
   min-height: var(--nav-h);
   border: 0;
@@ -20,6 +21,19 @@
   border-radius: 0;
   background: rgba(12, 22, 36, 0.97);
   transition: background-color .2s ease, border-color .2s ease;
+}
+
+/* Barra fina de progresso de leitura da página */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 2px;
+  background: var(--amber);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 .navbarScrolled {
