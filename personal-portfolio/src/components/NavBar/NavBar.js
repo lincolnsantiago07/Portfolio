@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
 ];
 
 const SPY_IDS = [...NAV_LINKS.map((link) => link.id), "connect"];
@@ -40,6 +41,8 @@ export const NavBar = () => {
   useEffect(() => {
     let positions = [];
 
+    // Ordena pela posição real na página: a ordem das seções pode não ser
+    // a mesma da lista de links (ex.: contato vem antes de experiência).
     const readPositions = () =>
       SPY_IDS.map((id) => {
         const el = document.getElementById(id);
@@ -47,7 +50,7 @@ export const NavBar = () => {
           id,
           top: el ? el.getBoundingClientRect().top + window.scrollY : Number.POSITIVE_INFINITY,
         };
-      });
+      }).sort((a, b) => a.top - b.top);
 
     const update = () => {
       setScrolled(window.scrollY > 24);

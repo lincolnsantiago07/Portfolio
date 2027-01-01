@@ -11,6 +11,7 @@ import { Skills } from "./components/Skills/Skills";
 import { Projects } from "./components/MyProjects/Projects";
 import { Toolbox } from "./components/Toolbox/Toolbox";
 import { Contact } from "./components/Contact/Contact";
+import { Experience } from "./components/Experience/Experience";
 import { Credits } from "./components/Credits/Credits";
 import { Footer } from "./components/Footer/Footer";
 
@@ -44,6 +45,7 @@ function App() {
             <Projects />
             <Toolbox />
             <Contact />
+            <Experience />
             <Credits />
           </main>
           <Footer />

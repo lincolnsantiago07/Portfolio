@@ -1,0 +1,473 @@
+/* =====================================================================
+   Experience — fundo de mar escuro, mobile-first
+   Base: título, rota vertical e cartões empilhados
+   >= 992px: apresentação e lateral à esquerda, rota à direita
+   ===================================================================== */
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 68px;
+  background-color: var(--bg-2);
+  color: var(--text);
+  border-top: 2px solid var(--line);
+}
+
+.section :global(.container) {
+  position: relative;
+  z-index: 1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+.intro,
+.logWrap,
+.side {
+  min-width: 0;
+}
+
+/* ===== Título ===== */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.kickerIcon {
+  flex-shrink: 0;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lead {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ===== Rota (timeline) ===== */
+.logWrap {
+  position: relative;
+}
+
+/* trilho pontilhado em blocos de pixel */
+.rail {
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: 16px;
+  z-index: 2;
+  width: 2px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line-strong) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* trecho já percorrido: cresce de cima para baixo com o scroll */
+.railFill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--amber) 0 6px,
+    transparent 6px 12px
+  );
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* ponta da rota: quadradinho de luz que desce junto com o scroll */
+.railHead {
+  position: absolute;
+  left: 50%;
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.log {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 0 30px;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+  min-width: 0;
+}
+
+.stopInner {
+  min-width: 0;
+}
+
+.marker {
+  position: absolute;
+  left: -30px;
+  top: 20px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-2);
+  border: 2px solid var(--line-strong);
+}
+
+.markerDot {
+  width: 6px;
+  height: 6px;
+  background: var(--teal);
+}
+
+.stopCurrent .marker {
+  border-color: var(--amber);
+}
+
+.stopCurrent .markerDot {
+  background: var(--amber);
+  animation: markerBlink 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes markerBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ===== Cartão do cargo ===== */
+.card {
+  padding: 16px 16px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.55);
+}
+
+.cardCurrent {
+  background: #17304a;
+  border-color: var(--amber-2);
+  box-shadow:
+    4px 4px 0 rgba(4, 9, 16, 0.55),
+    inset 0 4px 0 0 var(--amber);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.period {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.currentTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px 3px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--amber);
+  border: 1px solid var(--ink);
+}
+
+.currentTag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+  animation: blink 1.8s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.role {
+  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--teal);
+}
+
+.location {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.summary {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stackItem {
+  padding: 4px 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.cardCurrent .stackItem {
+  background: var(--bg);
+  border-color: var(--line-strong);
+}
+
+/* ===== Lateral: educação e perfil completo ===== */
+.side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.sideCard {
+  padding: 18px 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.55);
+}
+
+.sideTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.sideIcon {
+  flex-shrink: 0;
+  color: var(--amber);
+}
+
+.eduList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eduItem {
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 234, 210, 0.1);
+}
+
+.eduItem:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.eduCourse {
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.eduMeta {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sideText {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(4, 9, 16, 0.65);
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end),
+    background-color 0.15s ease;
+}
+
+.linkBtn:hover {
+  color: var(--ink);
+  background: #ffd27a;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(4, 9, 16, 0.65);
+}
+
+.linkBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(4, 9, 16, 0.65);
+}
+
+.linkBtn svg:first-child {
+  font-size: 17px;
+}
+
+/* ===== >= 576px ===== */
+@media (min-width: 576px) {
+  .card {
+    padding: 18px 20px;
+  }
+
+  .sideCard {
+    padding: 20px 22px;
+  }
+}
+
+/* ===== >= 768px ===== */
+@media (min-width: 768px) {
+  .section {
+    padding: 76px 0 84px;
+  }
+
+  .rail {
+    left: 7px;
+  }
+
+  .log {
+    gap: 18px;
+    padding-left: 34px;
+  }
+
+  .marker {
+    left: -34px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ===== >= 992px ===== */
+@media (min-width: 992px) {
+  .section {
+    padding: 88px 0 96px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr);
+    grid-template-areas:
+      "intro log"
+      "side log";
+    column-gap: 56px;
+    row-gap: 28px;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .logWrap {
+    grid-area: log;
+  }
+
+  .side {
+    grid-area: side;
+  }
+
+  .role {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .layout {
+    column-gap: 72px;
+  }
+}
