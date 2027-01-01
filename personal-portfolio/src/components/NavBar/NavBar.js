@@ -1,86 +1,152 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
+import { motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import logo from "../../assets/img/logo.jpeg";
 import navIcon1 from "../../assets/img/nav-icon1.svg";
 import navIcon2 from "../../assets/img/nav-icon2.svg";
-import { HashLink } from "react-router-hash-link";
-import { motion } from "framer-motion";
+import { useSectionScroll } from "../../hooks/useSectionScroll";
 import styles from "./NavBar.module.css";
+
+const NAV_LINKS = [
+  { id: "home", label: "Home" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+];
+
+const SPY_IDS = [...NAV_LINKS.map((link) => link.id), "connect"];
 
 export const NavBar = () => {
   const [activeLink, setActiveLink] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const scrollTo = useSectionScroll();
+  const lenis = useLenis();
 
+  const handleNav = useCallback(
+    (event, id) => {
+      event.preventDefault();
+      setExpanded(false);
+      setActiveLink(id);
+      scrollTo(`#${id}`);
+    },
+    [scrollTo]
+  );
+
+  // Estado "scrolled" + link ativo conforme a seção visível
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    let positions = [];
+
+    const readPositions = () =>
+      SPY_IDS.map((id) => {
+        const el = document.getElementById(id);
+        return {
+          id,
+          top: el ? el.getBoundingClientRect().top + window.scrollY : Number.POSITIVE_INFINITY,
+        };
+      });
+
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = "home";
+      for (const item of positions) {
+        if (item.top <= marker) current = item.id;
+      }
+      setActiveLink(current);
+    };
+
+    const onResize = () => {
+      positions = readPositions();
+      update();
+    };
+
+    positions = readPositions();
+    update();
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    // fontes/layout podem deslocar as seções depois do primeiro paint
+    const settle = window.setTimeout(onResize, 800);
+
+    return () => {
+      window.clearTimeout(settle);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
-  const onUpdateActiveLink = (value) => setActiveLink(value);
+  // Trava o scroll com o menu mobile aberto (o Lenis controla a roda; no toque o overflow hidden segura)
+  useEffect(() => {
+    if (!lenis) return undefined;
+    if (expanded) {
+      lenis.stop();
+      return () => lenis.start();
+    }
+    lenis.start();
+    return undefined;
+  }, [expanded, lenis]);
+
+  // Fecha o menu com Esc
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [expanded]);
 
   return (
     <motion.header
-      initial={{ y: -100, opacity: 0, x: "-50%" }}
+      initial={{ y: -80, opacity: 0, x: "-50%" }}
       animate={{ y: 0, opacity: 1, x: "-50%" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className={styles.navbarWrapper}
     >
       <Navbar
         expand="lg"
-        className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ""}`}
+        expanded={expanded}
+        onToggle={(isOpen) => setExpanded(isOpen)}
+        className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ""} ${
+          expanded ? styles.navbarOpen : ""
+        }`}
       >
-        <Container fluid>
+        <Container fluid className={styles.navInner}>
           <Navbar.Brand
-            as={HashLink}
-            smooth
-            to="#home"
+            href="#home"
+            onClick={(event) => handleNav(event, "home")}
             className={styles.brand}
-            onClick={() => onUpdateActiveLink("home")}
+            aria-label="Lincoln Santiago — back to top"
           >
-            <img className={styles.brandImg} src={logo} alt="Lincoln Santiago — go to top" />
+            <img className={styles.brandImg} src={logo} alt="" width={44} height={44} />
           </Navbar.Brand>
 
           <Navbar.Toggle
             aria-controls="basic-navbar-nav"
-            aria-label="Toggle navigation"
+            aria-expanded={expanded}
+            aria-label={expanded ? "Close navigation" : "Open navigation"}
             className={styles.toggler}
           >
             <span className={styles.togglerIcon} />
           </Navbar.Toggle>
 
           <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="mx-auto">
-              <Nav.Link
-                as={HashLink}
-                smooth
-                to="#home"
-                className={`${styles.navLink} ${activeLink === "home" ? styles.navLinkActive : ""}`}
-                onClick={() => onUpdateActiveLink("home")}
-              >
-                Home
-              </Nav.Link>
-
-              <Nav.Link
-                as={HashLink}
-                smooth
-                to="#skills"
-                className={`${styles.navLink} ${activeLink === "skills" ? styles.navLinkActive : ""}`}
-                onClick={() => onUpdateActiveLink("skills")}
-              >
-                Skills
-              </Nav.Link>
-
-              <Nav.Link
-                as={HashLink}
-                smooth
-                to="#projects"
-                className={`${styles.navLink} ${activeLink === "projects" ? styles.navLinkActive : ""}`}
-                onClick={() => onUpdateActiveLink("projects")}
-              >
-                Projects
-              </Nav.Link>
+            <Nav className={styles.navList}>
+              {NAV_LINKS.map((link) => {
+                const isActive = activeLink === link.id;
+                return (
+                  <Nav.Link
+                    key={link.id}
+                    href={`#${link.id}`}
+                    onClick={(event) => handleNav(event, link.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                  >
+                    {link.label}
+                  </Nav.Link>
+                );
+              })}
             </Nav>
 
             <div className={styles.navbarRight}>
@@ -90,24 +156,28 @@ export const NavBar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.linkedin.com/in/linkfwee"
+                  aria-label="LinkedIn profile (opens in a new tab)"
                 >
-                  <img className={styles.socialImg} src={navIcon1} alt="LinkedIn" />
+                  <img className={styles.socialImg} src={navIcon1} alt="" />
                 </a>
                 <a
                   className={styles.socialLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://github.com/lincolnsantiago07"
+                  aria-label="GitHub profile (opens in a new tab)"
                 >
-                  <img className={styles.socialImg} src={navIcon2} alt="GitHub" />
+                  <img className={styles.socialImg} src={navIcon2} alt="" />
                 </a>
               </div>
 
-              <HashLink smooth to="#connect">
-                <button className={styles.ctaBtn}>
-                  <span>Let’s Talk</span>
-                </button>
-              </HashLink>
+              <a
+                href="#connect"
+                onClick={(event) => handleNav(event, "connect")}
+                className={styles.ctaBtn}
+              >
+                <span>Let’s Talk</span>
+              </a>
             </div>
           </Navbar.Collapse>
         </Container>

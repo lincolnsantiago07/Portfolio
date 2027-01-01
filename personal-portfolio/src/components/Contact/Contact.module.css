@@ -1,50 +1,63 @@
-/* ===== Contact Section ===== */
+/* =====================================================================
+   Contact — mobile-first
+   Celular: só o formulário (ilustração escondida para encurtar a rolagem)
+   >= 768px: ilustração acima do formulário, centralizada
+   >= 992px: lado a lado (6/6)
+   ===================================================================== */
 .contact {
-  padding: 80px 0 140px;
   position: relative;
+  padding: 56px 0 72px;
   background-color: transparent;
   overflow: hidden;
   z-index: 0;
 }
 
-/* ambient glow */
+/* brilho ambiente */
 .contact::before {
   content: '';
   position: absolute;
-  top: 20%;
-  left: -10%;
-  width: 500px;
-  height: 500px;
+  top: 15%;
+  left: -20%;
+  width: min(500px, 95vw);
+  height: min(500px, 95vw);
   background: radial-gradient(circle, rgba(255, 60, 170, 0.06), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
 
+.imageCol {
+  display: none;
+}
+
 .image {
-  width: 92%;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 12px;
   position: relative;
   z-index: 1;
 }
 
-/* ===== Glass Card ===== */
+/* ===== Cartão de vidro ===== */
 .formCard {
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  border-radius: 24px;
-  padding: 40px;
   position: relative;
   z-index: 1;
+  padding: 24px 18px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .title {
-  font-size: 42px;
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 30px;
   font-weight: 700;
-  margin: 0 0 24px 0;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
   color: var(--text-main);
-  letter-spacing: -1px;
 }
 
 .serifItalic {
@@ -53,73 +66,59 @@
   font-weight: 400;
   background: var(--accent-gradient);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* ===== Form Layout ===== */
+/* ===== Formulário ===== */
 .form {
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 
 .row2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
-@media (max-width: 768px) {
-  .row2 {
-    grid-template-columns: 1fr;
-  }
-
-  .formCard {
-    padding: 30px 20px;
-  }
-
-  .title {
-    font-size: 32px;
-    text-align: center;
-  }
-
-  .contact {
-    padding: 60px 0 100px;
-  }
-}
-
-/* ===== Field + Icon ===== */
 .field {
   position: relative;
 }
 
 .icon {
   position: absolute;
-  left: 18px;
+  left: 15px;
   top: 50%;
   transform: translateY(-50%);
+  font-size: 17px;
   color: var(--text-muted);
   pointer-events: none;
-  font-size: 18px;
-  transition: color 0.3s ease;
+  transition: color .25s ease;
+}
+
+.textareaIcon {
+  top: 16px;
+  transform: none;
 }
 
 .field:focus-within .icon {
   color: var(--accent-pink);
 }
 
-/* ===== Inputs ===== */
+/* 16px evita o zoom automático do iOS ao focar o campo */
 .control {
   width: 100%;
-  color: var(--text-main);
-  font-size: 15px;
-  padding: 16px 16px 16px 48px;
+  min-height: 48px;
+  padding: 13px 14px 13px 42px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(255, 255, 255, 0.03);
-  outline: none;
-  transition: all .3s ease;
+  color: var(--text-main);
+  font-size: 16px;
   font-family: var(--font-main);
+  line-height: 1.4;
+  transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
 }
 
 .control::placeholder {
@@ -127,40 +126,39 @@
 }
 
 .control:focus {
-  border-color: rgba(255, 60, 170, 0.3);
+  border-color: rgba(255, 60, 170, 0.45);
   background: rgba(255, 60, 170, 0.03);
-  box-shadow: 0 0 15px rgba(255, 60, 170, 0.08);
+  box-shadow: 0 0 0 3px rgba(255, 60, 170, 0.12);
+}
+
+.control:disabled {
+  opacity: .6;
 }
 
 .textarea {
-  padding-left: 48px;
-  min-height: 160px;
+  min-height: 148px;
   resize: vertical;
 }
 
-.textarea+.icon {
-  top: 24px;
-  transform: none;
-}
-
-/* ===== Submit Button ===== */
+/* ===== Botão enviar ===== */
 .button {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  gap: 12px;
-  background: var(--accent-gradient);
-  color: #fff;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+  padding: 13px 30px;
+  border-radius: 50px;
   font-weight: 600;
   font-size: 16px;
-  padding: 14px 32px;
-  border-radius: 50px;
-  border: none;
-  transition: all .3s ease;
-  margin-top: 10px;
+  color: #fff;
+  background: var(--accent-gradient);
   box-shadow: 0 4px 20px rgba(255, 60, 170, 0.3);
   position: relative;
   overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .button::before {
@@ -171,20 +169,20 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  transition: left 0.5s ease;
+  transition: left .5s ease;
 }
 
 .button:hover::before {
   left: 100%;
 }
 
-.button:hover {
-  box-shadow: 0 6px 30px rgba(255, 60, 170, 0.5);
+.button:hover:not(:disabled) {
   transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(255, 60, 170, 0.5);
 }
 
 .button:disabled {
-  opacity: .5;
+  opacity: .6;
   cursor: not-allowed;
   transform: none;
 }
@@ -193,7 +191,6 @@
   font-size: 18px;
 }
 
-/* spinner */
 .spinner {
   width: 18px;
   height: 18px;
@@ -209,19 +206,17 @@
   }
 }
 
-/* ===== Alert ===== */
+/* ===== Alerta ===== */
 .alert {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-  padding: 14px 18px;
+  gap: 10px;
+  padding: 12px 16px;
   border-radius: 14px;
   font-size: 14px;
   font-weight: 500;
   border: 1px solid var(--border-glow);
   background: var(--bg-card);
-  backdrop-filter: blur(10px);
 }
 
 .alertSuccess {
@@ -234,4 +229,84 @@
   color: var(--accent-red);
   border-color: rgba(239, 68, 68, 0.2);
   box-shadow: 0 0 15px rgba(239, 68, 68, 0.05);
+}
+
+/* =====================================================================
+   >= 576px: primeira/última linha do formulário em 2 colunas
+   ===================================================================== */
+@media (min-width: 576px) {
+  .formCard {
+    padding: 30px 26px;
+    border-radius: 22px;
+  }
+
+  .title {
+    font-size: 34px;
+    margin-bottom: 24px;
+  }
+
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .button {
+    width: auto;
+    justify-self: start;
+    min-width: 168px;
+  }
+}
+
+/* =====================================================================
+   >= 768px: ilustração aparece, centralizada, acima do formulário
+   ===================================================================== */
+@media (min-width: 768px) {
+  .contact {
+    padding: 72px 0 88px;
+  }
+
+  .imageCol {
+    display: block;
+  }
+
+  .formCard {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 36px 34px;
+  }
+}
+
+/* =====================================================================
+   >= 992px: layout lado a lado
+   ===================================================================== */
+@media (min-width: 992px) {
+  .contact {
+    padding: 88px 0 104px;
+  }
+
+  .image {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .formCard {
+    max-width: none;
+    margin: 0;
+    padding: 40px 36px;
+    border-radius: 24px;
+  }
+
+  .title {
+    text-align: left;
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .formCard {
+    padding: 42px 40px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
 }

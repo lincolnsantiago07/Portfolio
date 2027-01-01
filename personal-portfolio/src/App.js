@@ -1,7 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
-import { ReactLenis } from 'lenis/react';
-import './App.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { ReactLenis } from "lenis/react";
+import { MotionConfig, useReducedMotion } from "framer-motion";
+import "./App.css";
 import { NavBar } from "./components/NavBar/NavBar";
 import { Banner } from "./components/Banner/Banner";
 import { Skills } from "./components/Skills/Skills";
@@ -9,19 +9,46 @@ import { Projects } from "./components/MyProjects/Projects";
 import { Contact } from "./components/Contact/Contact";
 import { Footer } from "./components/Footer/Footer";
 
+/**
+ * Scroll suave com roda do mouse (desktop).
+ * - syncTouch fica desligado: no celular o scroll nativo (inércia do sistema) é mais fluido
+ *   e não prende o gesto.
+ * - touchMultiplier/wheelMultiplier em 1 evitam "pular" trechos (sensação de distância).
+ */
+const LENIS_OPTIONS = {
+  lerp: 0.12,
+  wheelMultiplier: 1,
+  touchMultiplier: 1,
+  smoothWheel: true,
+  syncTouch: false,
+};
+
 function App() {
-  return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothTouch: true }}>
+  const reducedMotion = useReducedMotion();
+
+  const content = (
+    <MotionConfig reducedMotion="user">
       <div className="App">
         <BrowserRouter basename="/Portfolio">
           <NavBar />
-          <Banner />
-          <Skills />
-          <Projects />
-          <Contact />
+          <main id="main">
+            <Banner />
+            <Skills />
+            <Projects />
+            <Contact />
+          </main>
           <Footer />
         </BrowserRouter>
       </div>
+    </MotionConfig>
+  );
+
+  // Quem pediu menos movimento no sistema fica com o scroll nativo, sem Lenis.
+  if (reducedMotion) return content;
+
+  return (
+    <ReactLenis root options={LENIS_OPTIONS}>
+      {content}
     </ReactLenis>
   );
 }

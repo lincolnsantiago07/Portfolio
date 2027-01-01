@@ -1,34 +1,34 @@
-/* ===== Sticky Scroll Section ===== */
+/* =====================================================================
+   Skills — mobile-first
+   Base: lista/grade estática (scroll curto, natural)
+   .pinned (JS, >= 992px e sem prefers-reduced-motion): sticky + trilho horizontal
+   ===================================================================== */
 .scrollSection {
   position: relative;
-  /* Provides scrolling height (e.g. 3 screens tall) for the effect to happen over */
-  height: 300vh;
   z-index: 1;
+  padding: 56px 0 48px;
 }
 
 .stickyContainer {
-  position: sticky;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background-color: transparent;
+  width: 100%;
 }
 
-/* ===== Left Column ===== */
+/* ===== Coluna esquerda ===== */
+.leftCol {
+  margin-bottom: 26px;
+}
+
 .leftContent {
-  padding-right: 40px;
+  max-width: 560px;
 }
 
 .title {
   color: var(--text-main);
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(32px, 7.5vw, 64px);
   font-weight: 700;
   letter-spacing: -1px;
-  margin-bottom: 24px;
+  line-height: 1.05;
+  margin-bottom: 14px;
 }
 
 .serifItalic {
@@ -37,36 +37,38 @@
   font-weight: 400;
   background: var(--accent-gradient);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .description {
   color: var(--text-muted);
-  font-size: clamp(16px, 2vw, 18px);
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.65;
   font-weight: 400;
-  margin-bottom: 40px;
+  margin-bottom: 0;
+  text-wrap: pretty;
 }
 
-/* ===== Scroll Indicator ===== */
+/* ===== Indicador de scroll (só no modo pinado) ===== */
 .scrollIndicator {
   display: flex;
   align-items: center;
   gap: 12px;
   color: var(--accent-pink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .scrollMouse {
-  width: 24px;
-  height: 36px;
+  width: 22px;
+  height: 34px;
   border: 2px solid var(--accent-pink);
   border-radius: 20px;
   position: relative;
+  flex-shrink: 0;
 }
 
 .scrollMouse::before {
@@ -74,9 +76,9 @@
   position: absolute;
   top: 6px;
   left: 50%;
-  transform: translateX(-50%);
   width: 4px;
   height: 6px;
+  transform: translateX(-50%);
   background: var(--accent-pink);
   border-radius: 4px;
   animation: scrollWheel 2s infinite cubic-bezier(0.15, 0.41, 0.69, 0.94);
@@ -94,88 +96,76 @@
   }
 }
 
-/* ===== Right Column / Horizontal Cards ===== */
-.overflowHidden {
+/* ===== Cards ===== */
+.trackViewport {
   overflow: hidden;
 }
 
-.skillsListHorizontal {
-  display: flex;
-  gap: 30px;
-  padding: 40px 0;
-  width: max-content;
+.skillsTrack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
-.skillCardHorizontal {
-  width: 320px;
-  flex-shrink: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  border-radius: 16px;
-  padding: 30px 24px;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.skillCard {
   position: relative;
   overflow: hidden;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
 
-.skillCardHorizontal::before {
+.skillCard::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: var(--accent-gradient-soft);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity .4s ease;
   pointer-events: none;
 }
 
-.skillCardHorizontal:hover::before {
+.skillCard:hover::before {
   opacity: 1;
 }
 
-.skillCardHorizontal:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 60, 170, 0.3);
-  box-shadow:
-    0 12px 40px rgba(255, 60, 170, 0.15),
-    0 0 20px rgba(255, 60, 170, 0.05);
-}
-
 .skillHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
   position: relative;
   z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .skillName {
   color: var(--text-main);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: 0.2px;
   margin: 0;
-  letter-spacing: 0.5px;
 }
 
 .skillPercent {
   color: var(--accent-pink);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .skillBarBg {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 6px;
   background-color: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
   overflow: hidden;
-  position: relative;
-  z-index: 1;
 }
 
 .skillBarFill {
@@ -184,6 +174,7 @@
   border-radius: 10px;
   box-shadow: 0 0 10px var(--accent-pink-glow);
   position: relative;
+  transform-origin: left center;
 }
 
 .skillBarFill::after {
@@ -198,31 +189,134 @@
   box-shadow: 0 0 12px var(--accent-pink-glow);
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 991.98px) {
-  .leftContent {
-    padding-right: 0;
-    text-align: center;
-    margin-bottom: 40px;
+/* =====================================================================
+   >= 576px: 2 colunas
+   ===================================================================== */
+@media (min-width: 576px) {
+  .skillsTrack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .scrollIndicator {
-    justify-content: center;
-  }
-
-  .skillCardHorizontal {
-    width: 280px;
+  .description {
+    max-width: 520px;
   }
 }
 
-@media (max-width: 575.98px) {
+/* =====================================================================
+   >= 768px: respiro maior
+   ===================================================================== */
+@media (min-width: 768px) {
   .scrollSection {
-    height: 400vh;
-    /* Needs more scroll room on mobile */
+    padding: 72px 0 64px;
   }
 
-  .skillCardHorizontal {
-    width: 260px;
-    padding: 24px 20px;
+  .leftCol {
+    margin-bottom: 32px;
+  }
+
+  .leftContent {
+    max-width: 620px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+
+  .skillCard {
+    padding: 22px 20px;
+  }
+}
+
+/* =====================================================================
+   >= 992px: base desktop (não pinado = prefers-reduced-motion)
+   ===================================================================== */
+@media (min-width: 992px) {
+  .scrollSection {
+    padding: 88px 0 80px;
+  }
+
+  .leftCol {
+    margin-bottom: 36px;
+  }
+
+  .skillsTrack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* =====================================================================
+   MODO PINADO (JS adiciona .pinned só em desktop sem reduced-motion)
+   Seção = 180vh (1 tela presa + 0,8 tela de rolagem)
+   ===================================================================== */
+.pinned {
+  height: 180vh;
+  padding: 0;
+}
+
+.pinned .stickyContainer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.pinned .leftCol {
+  margin-bottom: 0;
+}
+
+.pinned .leftContent {
+  max-width: none;
+  padding-right: 28px;
+}
+
+.pinned .title {
+  margin-bottom: 18px;
+}
+
+.pinned .description {
+  max-width: none;
+  margin-bottom: 32px;
+}
+
+.pinned .skillsTrack {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  width: max-content;
+  padding: 36px 0;
+}
+
+.pinned .skillCard {
+  flex: 0 0 auto;
+  width: 300px;
+  padding: 28px 24px;
+}
+
+.pinned .skillName {
+  font-size: 17px;
+}
+
+.pinned .skillHeader {
+  margin-bottom: 22px;
+}
+
+@media (min-width: 1200px) {
+  .pinned .skillCard {
+    width: 320px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pinned .skillCard:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 60, 170, 0.3);
+    box-shadow:
+      0 12px 40px rgba(255, 60, 170, 0.15),
+      0 0 20px rgba(255, 60, 170, 0.05);
   }
 }

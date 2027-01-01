@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { Container, Row, Col, Form, InputGroup } from "react-bootstrap";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
-import "animate.css";
 import Fuse from "fuse.js";
 import { LuSearch, LuX, LuTag, LuCode, LuServer, LuLayers, LuShield, LuFlaskConical, LuSparkles } from "react-icons/lu";
 import styles from "./Projects.module.css";
@@ -72,6 +71,17 @@ const FUSE_OPTIONS = {
     { name: "description", weight: 0.15 },
     { name: "tags", weight: 0.1 },
   ]
+};
+
+const isTypingTarget = (el) => {
+  if (!el) return false;
+  const tag = el.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    el.isContentEditable
+  );
 };
 
 export const Projects = () => {
@@ -150,13 +160,33 @@ export const Projects = () => {
     setSelectedCategory("All");
     setSuggestions([]);
     setActiveSug(-1);
+    setShowSug(false);
     inputRef.current?.focus();
   };
 
-  // atalhos: "/" foca, "Esc" fecha sugestões
+  // fecha as sugestões ao rolar a página ou tocar fora da busca
+  // (evita o dropdown ficar "preso" sobre outras seções)
+  useEffect(() => {
+    if (!showSug) return undefined;
+    const onScroll = () => setShowSug(false);
+    const onPointerDown = (e) => {
+      if (e.target instanceof Element && !e.target.closest("[data-search-root]")) {
+        setShowSug(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [showSug]);
+
+  // atalhos: "/" foca a busca, "Esc" fecha sugestões
+  // (não sequestra a tecla quando o usuário está digitando em outro campo)
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "/" && document.activeElement !== inputRef.current) {
+      if (e.key === "/" && document.activeElement !== inputRef.current && !isTypingTarget(document.activeElement)) {
         e.preventDefault();
         inputRef.current?.focus();
       }
@@ -182,56 +212,79 @@ export const Projects = () => {
     }
   };
 
+  const hasSuggestions = showSug && suggestions.length > 0;
+
   return (
-    <section className={styles.section} id="projects">
+    <section className={styles.section} id="projects" aria-labelledby="projects-heading">
       <Container>
         <Row>
           <Col xs={12} lg={4}>
-            {/* Sticky Header and Search Area */}
+            {/* Sticky Header and Search Area (sticky só no desktop, via CSS) */}
             <div className={styles.stickyHeader}>
-              <div className="animate__animated animate__fadeIn">
-                <h2 className={styles.title}>Projects</h2>
+              <div className={styles.headIntro}>
+                <h2 id="projects-heading" className={styles.title}>Projects</h2>
                 <p className={styles.description}>
                   Explore my work by category or use the search map.
                 </p>
 
                 <div className={styles.searchBarWrap}>
-                  <Form onSubmit={handleSubmit} className={styles.searchForm} autoComplete="off">
+                  <Form
+                    onSubmit={handleSubmit}
+                    className={styles.searchForm}
+                    autoComplete="off"
+                    role="search"
+                    data-search-root
+                  >
                     <InputGroup className={styles.searchGroup}>
-                      <InputGroup.Text className={styles.searchIcon} aria-label="search">
+                      <InputGroup.Text className={styles.searchIcon} aria-hidden="true">
                         <LuSearch />
                       </InputGroup.Text>
                       <Form.Control
                         ref={inputRef}
+                        type="search"
                         value={term}
                         onChange={(e) => { setTerm(e.target.value); setShowSug(true); }}
                         onFocus={() => term && setShowSug(true)}
                         onKeyDown={onInputKeyDown}
                         placeholder="Search tags..."
                         aria-label="Search projects by name, tag or category"
+                        role="combobox"
+                        aria-expanded={hasSuggestions}
+                        aria-controls="project-search-suggestions"
+                        aria-autocomplete="list"
+                        aria-activedescendant={activeSug >= 0 ? `project-suggestion-${activeSug}` : undefined}
+                        enterKeyHint="search"
                         className={styles.searchInput}
                       />
-                      {!term && <span className={styles.kbdHint}><kbd>/</kbd></span>}
+                      {!term && <span className={styles.kbdHint} aria-hidden="true"><kbd>/</kbd></span>}
                       {(term || selectedCategory !== "All") && (
                         <button type="button" className={styles.clearBtn} onClick={clearAll} aria-label="Clear search and filters">
-                          <LuX />
+                          <LuX aria-hidden="true" />
                         </button>
                       )}
                     </InputGroup>
 
-                    {showSug && suggestions.length > 0 && (
-                      <div className={styles.suggestions}>
+                    {hasSuggestions && (
+                      <div
+                        id="project-search-suggestions"
+                        className={styles.suggestions}
+                        role="listbox"
+                        aria-label="Search suggestions"
+                      >
                         {suggestions.map((s, i) => {
                           const Left = s.type === "category" ? LuTag : LuSearch;
                           return (
                             <button
                               type="button"
                               key={`${s.type}-${s.payload}-${i}`}
+                              id={`project-suggestion-${i}`}
+                              role="option"
+                              aria-selected={i === activeSug}
                               className={`${styles.suggestionItem} ${i === activeSug ? styles.suggestionActive : ""}`}
                               onMouseEnter={() => setActiveSug(i)}
                               onClick={() => handleSelectSuggestion(s)}
                             >
-                              <Left className={styles.suggestionIcon} />
+                              <Left className={styles.suggestionIcon} aria-hidden="true" />
                               <span>{s.label}</span>
                             </button>
                           );
@@ -240,17 +293,18 @@ export const Projects = () => {
                     )}
                   </Form>
 
-                  <div className={styles.categoryChips}>
+                  <div className={styles.categoryChips} role="group" aria-label="Filter projects by category">
                     {CATEGORIES.map((c) => {
                       const Icon = CAT_ICON[c];
                       return (
                         <button
                           key={c}
+                          type="button"
                           onClick={() => setSelectedCategory(c)}
                           aria-pressed={selectedCategory === c}
                           className={`${styles.chip} ${selectedCategory === c ? styles.chipActive : ""}`}
                         >
-                          <Icon className={styles.chipIcon} />
+                          <Icon className={styles.chipIcon} aria-hidden="true" />
                           {c}
                         </button>
                       );
@@ -258,11 +312,11 @@ export const Projects = () => {
                   </div>
 
                   <div className={styles.resultBar}>
-                    <span className={styles.resultCount}>
+                    <span className={styles.resultCount} role="status" aria-live="polite">
                       {filtered.length} project{filtered.length !== 1 ? "s" : ""}
                     </span>
                     {(term || selectedCategory !== "All") && (
-                      <button className={styles.resetInline} onClick={clearAll}>
+                      <button type="button" className={styles.resetInline} onClick={clearAll}>
                         Clear filters
                       </button>
                     )}
@@ -274,14 +328,16 @@ export const Projects = () => {
 
           <Col xs={12} lg={8}>
             {/* Scrolling Grid */}
-            <div className={styles.gridRow}>
-              {filtered.map((project, index) => (
-                <ProjectCard key={index} {...project} index={index} />
+            <Row className={styles.gridRow}>
+              {filtered.map((project) => (
+                <ProjectCard key={project.title} {...project} />
               ))}
               {filtered.length === 0 && (
-                <p className={styles.emptyState}>Nothing found. Try another term or category.</p>
+                <p className={styles.emptyState} role="status">
+                  Nothing found. Try another term or category.
+                </p>
               )}
-            </div>
+            </Row>
           </Col>
         </Row>
       </Container>

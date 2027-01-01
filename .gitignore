@@ -23,3 +23,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# agent skills (local only - nunca subir ao GitHub)
+.agents/
+skills-lock.json

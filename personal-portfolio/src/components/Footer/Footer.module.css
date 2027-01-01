@@ -1,8 +1,10 @@
-/* ===== Footer ===== */
+/* =====================================================================
+   Footer — mobile-first
+   ===================================================================== */
 .footer {
-  padding: 50px 0 50px 0;
-  background: transparent;
   position: relative;
+  padding: 32px 0 36px;
+  background: transparent;
   border-top: 1px solid transparent;
   background-image: linear-gradient(var(--bg-dark), var(--bg-dark)),
     var(--accent-gradient);
@@ -10,7 +12,7 @@
   background-clip: padding-box, border-box;
 }
 
-/* Glow line at top */
+/* linha de brilho no topo */
 .footer::before {
   content: '';
   position: absolute;
@@ -23,56 +25,43 @@
   opacity: 0.6;
 }
 
-/* Logo */
 .logo {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 16px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid rgba(255, 60, 170, 0.2);
 }
 
-/* Copyright text */
-.copy {
-  font-weight: 400;
-  font-size: 14px;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-  margin-top: 20px;
-}
-
-/* Social Icons */
 .social {
-  display: inline-block;
-  margin-left: 14px;
-  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
 }
 
 .socialLink {
-  width: 42px;
-  height: 42px;
-  background: rgba(255, 255, 255, 0.03);
+  position: relative;
   display: inline-flex;
-  border-radius: 50%;
-  margin-right: 6px;
   align-items: center;
   justify-content: center;
-  line-height: 1;
-  border: 1px solid rgba(255, 60, 170, 0.12);
-  position: relative;
+  width: 44px;
+  height: 44px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 60, 170, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 
 .socialLink::before {
   content: "";
-  width: 42px;
-  height: 42px;
   position: absolute;
-  background: var(--accent-gradient);
+  inset: 0;
   border-radius: 50%;
+  background: var(--accent-gradient);
   transform: scale(0);
-  transition: 0.3s ease-in-out;
+  transition: transform .3s ease-in-out;
 }
 
 .socialLink:hover::before {
@@ -85,12 +74,58 @@
 }
 
 .socialImg {
-  width: 40%;
+  position: relative;
   z-index: 1;
-  transition: 0.3s ease-in-out;
-  filter: brightness(0) invert(1) opacity(0.7);
+  width: 40%;
+  filter: brightness(0) invert(1) opacity(0.75);
+  transition: filter .25s ease-in-out;
 }
 
 .socialLink:hover .socialImg {
   filter: brightness(0) invert(1) opacity(1);
+}
+
+.copy {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* =====================================================================
+   >= 576px: logo à esquerda, redes + copyright à direita
+   ===================================================================== */
+@media (min-width: 576px) {
+  .footer {
+    padding: 40px 0 44px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+  }
+
+  .social {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .socialLink {
+    margin-right: 0;
+  }
+
+  .copy {
+    margin-top: 16px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (min-width: 992px) {
+  .footer {
+    padding: 48px 0 48px;
+  }
 }

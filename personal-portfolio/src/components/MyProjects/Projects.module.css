@@ -1,22 +1,21 @@
-/* ====== base / bg ====== */
+/* =====================================================================
+   Projects — mobile-first
+   ===================================================================== */
 .section {
   --glass-bg: var(--bg-card);
   --glass-stroke: var(--border-glow);
   --soft: rgba(255, 255, 255, 0.04);
 
-  padding: 96px 0 80px;
   position: relative;
+  padding: 56px 0 56px;
   background-color: transparent;
 }
 
-/* subtle grid overlay */
+/* grade decorativa de fundo */
 .section::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-image:
     linear-gradient(rgba(255, 60, 170, 0.015) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 60, 170, 0.015) 1px, transparent 1px);
@@ -26,51 +25,53 @@
 }
 
 .title {
-  font-size: 46px;
-  font-weight: 800;
-  text-align: center;
-  color: var(--text-main);
-  letter-spacing: -0.5px;
   position: relative;
   z-index: 1;
+  font-size: 34px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
 }
 
 .description {
-  color: var(--text-muted);
-  font-size: 18px;
-  letter-spacing: 0.2px;
-  line-height: 1.6;
-  margin: 12px auto 40px;
-  text-align: center;
-  width: min(820px, 60%);
   position: relative;
   z-index: 1;
+  max-width: 820px;
+  margin: 8px auto 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+  text-wrap: pretty;
 }
 
-/* decorative bg image */
-.bgRight {
-  top: 18%;
-  position: absolute;
-  bottom: 0;
-  width: 34%;
-  right: 0;
-  z-index: -4;
-  filter: saturate(1.1) blur(20px);
-  opacity: 0.4;
-}
-
-/* ====== Search + Suggestions ====== */
+/* cabeçalho + busca (no celular é estático; vira sticky só no desktop) */
 .stickyHeader {
-  position: sticky;
-  top: 120px;
-  padding-bottom: 40px;
+  padding-bottom: 20px;
 }
 
+.headIntro {
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ====== Search ====== */
 .searchBarWrap {
-  width: 100%;
-  margin: 0 auto 30px;
   position: relative;
   z-index: 2;
+  width: 100%;
+  margin: 0 0 4px;
 }
 
 .searchForm {
@@ -81,91 +82,105 @@
   position: relative;
   background: var(--glass-bg);
   border: 1px solid var(--glass-stroke);
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  transition: all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 
 .searchGroup:focus-within {
-  border-color: rgba(255, 60, 170, 0.3);
+  border-color: rgba(255, 60, 170, 0.35);
   box-shadow: 0 12px 36px rgba(255, 60, 170, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .searchIcon {
+  display: grid;
+  place-items: center;
+  padding: 0 2px 0 14px !important;
   background: transparent !important;
   border: none !important;
   color: var(--text-muted);
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  padding: 10px 16px !important;
+  font-size: 18px;
 }
 
 .searchInput {
+  min-height: 48px;
+  padding: 12px 44px 12px 8px !important;
   background: transparent !important;
   border: none !important;
+  border-radius: 0 !important;
   color: var(--text-main) !important;
-  padding: 16px 44px 16px 4px !important;
   font-size: 16px !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .searchInput::placeholder {
-  color: rgba(148, 163, 184, 0.5);
+  color: rgba(148, 163, 184, 0.55);
 }
 
-/* keyboard "/" hint */
+/* esconde o "x" nativo do type=search (temos botão próprio) */
+.searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* dica de teclado "/" — só faz sentido com teclado físico */
 .kbdHint {
+  display: none;
   position: absolute;
-  right: 46px;
+  right: 44px;
   top: 50%;
   transform: translateY(-50%);
   opacity: .8;
+  pointer-events: none;
 }
 
 .kbdHint kbd {
   background: rgba(255, 60, 170, 0.06);
   border: 1px solid var(--glass-stroke);
-  padding: 4px 8px;
+  padding: 3px 7px;
   border-radius: 6px;
   font-size: 11px;
   color: var(--text-muted);
+  font-family: inherit;
 }
 
-/* clear button */
 .clearBtn {
   position: absolute;
-  right: 8px;
+  right: 6px;
   top: 50%;
   transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  padding: 8px;
-  border-radius: 10px;
   display: grid;
   place-items: center;
-  transition: all .2s ease;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background-color .2s ease, color .2s ease;
 }
 
 .clearBtn:hover {
   background: rgba(255, 60, 170, 0.1);
   color: var(--accent-pink);
-  transform: translateY(-50%) scale(1.05);
 }
 
-/* dropdown */
+/* dropdown de sugestões */
 .suggestions {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 8px);
   left: 0;
   right: 0;
-  background: rgba(6, 6, 14, 0.95);
+  max-height: 280px;
+  overflow-y: auto;
+  background: rgba(6, 6, 14, 0.97);
   border: 1px solid var(--glass-stroke);
-  border-radius: 16px;
-  overflow: hidden;
+  border-radius: 14px;
   z-index: 10;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -178,12 +193,11 @@
   align-items: center;
   gap: 12px;
   text-align: left;
-  padding: 14px 20px;
+  padding: 12px 16px;
   background: transparent;
   color: var(--text-main);
-  border: none;
-  border-bottom: 1px solid rgba(255, 60, 170, 0.03);
-  transition: background .2s ease;
+  border-bottom: 1px solid rgba(255, 60, 170, 0.04);
+  transition: background-color .2s ease;
 }
 
 .suggestionItem:last-child {
@@ -200,55 +214,60 @@
 
 .suggestionIcon {
   color: var(--text-muted);
-  font-size: 18px;
+  font-size: 17px;
+  flex-shrink: 0;
 }
 
-.suggestionBadge {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--text-muted);
-  background: rgba(255, 60, 170, 0.06);
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-
-/* ====== Chips ====== */
+/* ====== Chips de categoria (no celular: trilho horizontal com scroll) ====== */
 .categoryChips {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-  justify-content: center;
-  max-width: 100%;
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.categoryChips::-webkit-scrollbar {
+  display: none;
 }
 
 .chip {
-  padding: 10px 20px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 15px;
   border-radius: 30px;
   font-size: 14px;
   font-weight: 500;
-  border: 1px solid var(--glass-stroke);
-  background: rgba(6, 6, 14, 0.6);
+  white-space: nowrap;
   color: var(--text-muted);
-  transition: all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  backdrop-filter: blur(8px);
+  background: rgba(6, 6, 14, 0.6);
+  border: 1px solid var(--glass-stroke);
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .chip:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 60, 170, 0.08);
   color: var(--text-main);
+  background: rgba(255, 60, 170, 0.08);
   border-color: rgba(255, 60, 170, 0.2);
 }
 
 .chipIcon {
-  font-size: 16px;
+  font-size: 15px;
   opacity: .8;
+  flex-shrink: 0;
 }
 
 .chipActive {
@@ -258,95 +277,179 @@
   box-shadow: 0 8px 20px rgba(255, 60, 170, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+.chipActive:hover {
+  color: #fff;
+  background: var(--accent-gradient);
+  border-color: transparent;
+}
+
 .chipActive .chipIcon {
   opacity: 1;
 }
 
-/* result bar / reset */
+/* contagem + limpar filtros */
 .resultBar {
-  margin-top: 20px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 14px;
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .resultCount {
-  background: rgba(255, 60, 170, 0.06);
-  border: 1px solid var(--glass-stroke);
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 20px;
   font-weight: 500;
   color: var(--text-main);
+  background: rgba(255, 60, 170, 0.06);
+  border: 1px solid var(--glass-stroke);
 }
 
 .resetInline {
-  background: transparent;
-  border: none;
+  padding: 6px 2px;
   color: var(--text-muted);
   text-decoration: underline;
   text-underline-offset: 4px;
-  padding: 0;
-  transition: color 0.2s ease;
+  transition: color .2s ease;
 }
 
 .resetInline:hover {
   color: var(--accent-pink);
 }
 
-/* grid */
+/* ====== Grade de projetos ====== */
 .gridRow {
-  row-gap: 30px;
+  --bs-gutter-y: 1.25rem;
   position: relative;
   z-index: 2;
 }
 
-/* empty state */
 .emptyState {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 28px 20px;
   text-align: center;
+  font-size: 15px;
   color: var(--text-muted);
-  margin-top: 40px;
-  font-size: 16px;
   background: var(--glass-bg);
-  padding: 40px;
-  border-radius: 20px;
+  border-radius: 18px;
   border: 1px solid var(--glass-stroke);
   backdrop-filter: blur(10px);
 }
 
-/* Responsive Mobile */
-@media (max-width: 768px) {
+/* =====================================================================
+   >= 576px
+   ===================================================================== */
+@media (min-width: 576px) {
   .description {
-    width: 100%;
-    font-size: 16px;
-    margin: 12px auto 30px;
-  }
-
-  .searchGroup {
-    margin: 0 10px;
+    font-size: 17px;
+    margin-bottom: 28px;
   }
 
   .chip {
-    padding: 8px 16px;
-    font-size: 13px;
-    gap: 6px;
-  }
-
-  .categoryChips {
-    gap: 8px;
+    padding: 10px 18px;
   }
 }
 
-@media (max-width: 576px) {
-  .title {
-    font-size: 34px;
+/* =====================================================================
+   >= 768px
+   ===================================================================== */
+@media (min-width: 768px) {
+  .section {
+    padding: 72px 0 64px;
   }
 
-  .searchBarWrap {
-    margin: 0 5px 20px;
+  .title {
+    font-size: 40px;
+  }
+
+  .gridRow {
+    --bs-gutter-y: 1.5rem;
+  }
+}
+
+/* =====================================================================
+   >= 992px: barra lateral fixa (sticky) + chips em várias linhas
+   ===================================================================== */
+@media (min-width: 992px) {
+  .section {
+    padding: 88px 0 80px;
+  }
+
+  .stickyHeader {
+    position: sticky;
+    top: 100px;
+    padding-bottom: 0;
+  }
+
+  .title {
+    text-align: left;
+    font-size: 40px;
+  }
+
+  .description {
+    margin: 10px 0 24px;
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .searchGroup {
+    border-radius: 18px;
+  }
+
+  .searchInput {
+    padding-right: 84px !important;
+  }
+
+  .kbdHint {
+    display: block;
+  }
+
+  .categoryChips {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+    scroll-snap-type: none;
+  }
+
+  .chip {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .resultBar {
+    justify-content: flex-start;
+    margin-top: 16px;
+  }
+}
+
+/* =====================================================================
+   >= 1200px
+   ===================================================================== */
+@media (min-width: 1200px) {
+  .title {
+    font-size: 44px;
+  }
+}
+
+/* =====================================================================
+   Teclado físico: mostra a dica "/" também em tablets largos
+   ===================================================================== */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .kbdHint {
+    display: block;
+  }
+
+  .searchInput {
+    padding-right: 84px !important;
   }
 }

@@ -11,19 +11,41 @@ export const Footer = () => {
         <Row className="align-items-center">
 
           <Col xs={12} sm={6}>
-            <img className={styles.logo} src={logo} alt="Lincoln Santiago" />
+            <img
+              className={styles.logo}
+              src={logo}
+              alt="Lincoln Santiago"
+              width={50}
+              height={50}
+              loading="lazy"
+              decoding="async"
+            />
           </Col>
 
           <Col xs={12} sm={6} className="text-center text-sm-end">
             <div className={styles.social}>
-              <a className={styles.socialLink} href="https://www.linkedin.com/in/linkfwee">
-                <img className={styles.socialImg} src={navIcon1} alt="LinkedIn" />
+              <a
+                className={styles.socialLink}
+                href="https://www.linkedin.com/in/linkfwee"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile (opens in a new tab)"
+              >
+                <img className={styles.socialImg} src={navIcon1} alt="" />
               </a>
-              <a className={styles.socialLink} href="https://github.com/lincolnsantiago07">
-                <img className={styles.socialImg} src={navIcon2} alt="GitHub" />
+              <a
+                className={styles.socialLink}
+                href="https://github.com/lincolnsantiago07"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+              >
+                <img className={styles.socialImg} src={navIcon2} alt="" />
               </a>
             </div>
-            <p className={styles.copy}>Copyright 2025. All Rights Reserved</p>
+            <p className={styles.copy}>
+              © {new Date().getFullYear()} Lincoln Santiago. All rights reserved.
+            </p>
           </Col>
         </Row>
       </Container>

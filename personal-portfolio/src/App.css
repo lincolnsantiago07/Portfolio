@@ -1,4 +1,4 @@
-/* ===== Lenis Global Styles ===== */
+/* ===== Lenis ===== */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -20,30 +20,20 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* ===== App base ===== */
 #root {
   isolation: isolate;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 75px;
-  max-width: var(--vw, 100vw);
-  overflow-x: hidden;
-}
-
-body {
-  font-weight: 400;
-  overflow-x: hidden;
+.App {
   position: relative;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  font-family: var(--font-main);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  display: block;
 }
 
 img {
@@ -52,59 +42,21 @@ img {
   display: block;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-a:hover {
-  text-decoration: none;
-}
-
-button {
-  border: 0;
-  background: transparent;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-}
-
-@media (min-width:1700px) {
-  main .container {
-    max-width: 100%;
-    padding: 0 150px;
-  }
-}
-
-/* Utility classes */
-p.success {
-  color: #2ecc71;
-}
-
-p.danger {
-  color: #e74c3c;
-}
-
-/* Bootstrap overrides */
-.nav-pills .nav-link.active {
-  border: 1px solid var(--accent-pink);
-}
-
 img,
 svg,
 video,
 canvas {
   max-width: 100%;
-  height: auto;
-  display: block;
+}
+
+/* ===== Bootstrap overrides ===== */
+.nav-pills .nav-link.active {
+  border: 1px solid var(--accent-pink);
 }
 
 .page,
 .section-safe {
-  width: min(100%, var(--vw, 100vw));
+  width: 100%;
   margin: 0 auto;
   overflow-x: clip;
 }
