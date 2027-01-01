@@ -1,38 +1,35 @@
-import { Container, Row, Col } from "react-bootstrap";
-import logo from "../../assets/img/logo.jpeg";
-import navIcon1 from "../../assets/img/nav-icon1.svg";
-import navIcon2 from "../../assets/img/nav-icon2.svg";
+import { useCallback } from "react";
+import { Container } from "react-bootstrap";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { PixelLogo } from "../PixelArt/PixelLogo";
+import { useSectionScroll } from "../../hooks/useSectionScroll";
 import styles from "./Footer.module.css";
 
 export const Footer = () => {
+  const scrollTo = useSectionScroll();
+
+  const handleTop = useCallback(
+    (event) => {
+      event.preventDefault();
+      scrollTo("#home");
+    },
+    [scrollTo]
+  );
+
   return (
     <footer className={styles.footer}>
       <Container>
-        <Row className="align-items-center">
+        <div className={styles.inner}>
+          <a href="#home" className={styles.brand} onClick={handleTop} aria-label="Lincoln Santiago — back to top">
+            <PixelLogo className={styles.mark} size={24} />
+            <span>Lincoln Santiago</span>
+          </a>
 
-          <Col xs={12} sm={6}>
-            <img
-              className={styles.logo}
-              src={logo}
-              alt="Lincoln Santiago"
-              width={50}
-              height={50}
-              loading="lazy"
-              decoding="async"
-            />
-          </Col>
-
-          <Col xs={12} sm={6} className="text-center text-sm-end">
+          <div className={styles.right}>
+            <p className={styles.copy}>
+              © {new Date().getFullYear()} Lincoln Santiago. All rights reserved.
+            </p>
             <div className={styles.social}>
-              <a
-                className={styles.socialLink}
-                href="https://www.linkedin.com/in/linkfwee"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile (opens in a new tab)"
-              >
-                <img className={styles.socialImg} src={navIcon1} alt="" />
-              </a>
               <a
                 className={styles.socialLink}
                 href="https://github.com/lincolnsantiago07"
@@ -40,14 +37,20 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="GitHub profile (opens in a new tab)"
               >
-                <img className={styles.socialImg} src={navIcon2} alt="" />
+                <SiGithub aria-hidden="true" />
+              </a>
+              <a
+                className={styles.socialLink}
+                href="https://www.linkedin.com/in/linkfwee"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile (opens in a new tab)"
+              >
+                <SiLinkedin aria-hidden="true" />
               </a>
             </div>
-            <p className={styles.copy}>
-              © {new Date().getFullYear()} Lincoln Santiago. All rights reserved.
-            </p>
-          </Col>
-        </Row>
+          </div>
+        </div>
       </Container>
     </footer>
   );

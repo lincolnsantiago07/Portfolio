@@ -49,9 +49,9 @@ canvas {
   max-width: 100%;
 }
 
-/* ===== Bootstrap overrides ===== */
+/* ===== Sobrescritas pontuais do Bootstrap ===== */
 .nav-pills .nav-link.active {
-  border: 1px solid var(--accent-pink);
+  border: 1px solid var(--amber);
 }
 
 .page,

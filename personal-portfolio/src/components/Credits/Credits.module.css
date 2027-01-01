@@ -1,0 +1,63 @@
+/* =====================================================================
+   Credits — colofão, mobile-first
+   ===================================================================== */
+.section {
+  padding: 44px 0 44px;
+  background-color: var(--bg);
+  color: var(--text);
+  border-top: 2px solid var(--line);
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.item {
+  min-width: 0;
+}
+
+.subtitle {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--amber);
+}
+
+.item p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.item a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item a:hover {
+  color: var(--amber);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 52px 0 52px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+}

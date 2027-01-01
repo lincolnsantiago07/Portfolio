@@ -1,24 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { PixelIcon } from "../PixelIcon/PixelIcon";
 import styles from "./Skills.module.css";
 
 const SKILLS = [
-  { label: "Web Development", percent: 85 },
-  { label: "Software Developer", percent: 60 },
-  { label: "Data Analyst", percent: 90 },
-  { label: "Data Automation", percent: 85 },
-  { label: "DevOps", percent: 50 },
-  { label: "Cybersecurity", percent: 15 },
+  { label: "Web Development", percent: 85, icon: "monitor" },
+  { label: "Software Developer", percent: 60, icon: "terminal" },
+  { label: "Data Analyst", percent: 90, icon: "chart" },
+  { label: "Data Automation", percent: 85, icon: "gear" },
+  { label: "DevOps", percent: 50, icon: "database" },
+  { label: "Cybersecurity", percent: 15, icon: "lock" },
 ];
 
 /**
  * Mobile-first:
- * - Celular/tablet: lista vertical (ou grade 2/3 colunas), scroll natural, curto.
+ * - Celular/tablet: grade vertical curta, scroll natural.
  * - Desktop (>= 992px): seção "pinada" e os cards andam na horizontal.
- *   A altura da seção é 180vh (1 tela + ~0,8 tela de rolagem), não mais 300vh,
- *   e a distância horizontal é medida no DOM para o último card parar exatamente
- *   na borda da coluna (nada fica cortado nem sobra rolagem vazia).
+ *   A altura da seção é 180vh (1 tela + ~0,8 tela de rolagem) e a distância
+ *   horizontal é medida no DOM para o último card parar exatamente na borda
+ *   da coluna (nada fica cortado nem sobra rolagem vazia).
  */
 export const Skills = () => {
   const sectionRef = useRef(null);
@@ -42,8 +43,8 @@ export const Skills = () => {
       const track = trackRef.current;
       const viewport = viewportRef.current;
       if (!track || !viewport) return;
-      // largura útil da coluna (sem o padding do gutter do Bootstrap),
-      // para o último card terminar alinhado à borda do conteúdo — igual aos cards de Projetos
+      // largura útil da coluna (sem o padding do viewport), para o último card
+      // terminar alinhado à borda do conteúdo
       const cs = getComputedStyle(viewport);
       const innerWidth =
         viewport.clientWidth -
@@ -80,64 +81,61 @@ export const Skills = () => {
     <section
       ref={sectionRef}
       id="skills"
-      className={`${styles.scrollSection} ${pinned ? styles.pinned : ""}`}
+      className={`${styles.section} ${pinned ? styles.pinned : ""}`}
       aria-labelledby="skills-heading"
     >
-      <div ref={stickyRef} className={styles.stickyContainer}>
-        <div className="container h-100">
-          <div className="row h-100 align-items-center">
+      <div ref={stickyRef} className={styles.sticky}>
+        <div className={`container ${styles.inner}`}>
+          <div className={styles.intro}>
+            <h2 id="skills-heading" className={styles.title}>
+              Skills
+            </h2>
+            <p className={styles.description}>
+              A snapshot of my current proficiencies — frontend, backend, data automation and
+              more. I keep improving them project by project.
+            </p>
 
-            <div className={`col-12 col-lg-4 ${styles.leftCol}`}>
-              <div className={styles.leftContent}>
-                <h2 id="skills-heading" className={styles.title}>
-                  My <span className={styles.serifItalic}>Expertise</span>
-                </h2>
-                <p className={styles.description}>
-                  I am constantly improving my programming skills. Over the years, I have built a
-                  diverse skill set spanning frontend, backend, data automation, and more. Here is a
-                  snapshot of my current proficiencies.
-                </p>
+            {pinned && (
+              <p className={styles.scrollHint} aria-hidden="true">
+                Scroll to see all
+                <PixelIcon name="arrowRight" size={15} />
+              </p>
+            )}
+          </div>
 
-                {pinned && (
-                  <div className={styles.scrollIndicator} aria-hidden="true">
-                    <div className={styles.scrollMouse}></div>
-                    <span>Scroll to explore</span>
+          <div ref={viewportRef} className={styles.viewport}>
+            <motion.ul ref={trackRef} className={styles.track} style={{ x }}>
+              {SKILLS.map((skill) => (
+                <li key={skill.label} className={styles.card}>
+                  <div className={styles.cardTop}>
+                    <span className={styles.iconTile}>
+                      <PixelIcon name={skill.icon} size={20} />
+                    </span>
+                    <span className={styles.percent}>{skill.percent}%</span>
                   </div>
-                )}
-              </div>
-            </div>
 
-            <div ref={viewportRef} className={`col-12 col-lg-8 ${styles.trackViewport}`}>
-              <motion.div ref={trackRef} className={styles.skillsTrack} style={{ x }}>
-                {SKILLS.map((skill) => (
-                  <div key={skill.label} className={styles.skillCard}>
-                    <div className={styles.skillHeader}>
-                      <h3 className={styles.skillName}>{skill.label}</h3>
-                      <span className={styles.skillPercent}>{skill.percent}%</span>
-                    </div>
+                  <h3 className={styles.name}>{skill.label}</h3>
 
-                    <div
-                      className={styles.skillBarBg}
-                      role="progressbar"
-                      aria-label={`${skill.label} proficiency`}
-                      aria-valuenow={skill.percent}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <motion.div
-                        className={styles.skillBarFill}
-                        style={{ width: `${skill.percent}%` }}
-                        initial={prefersReduced ? false : { scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.6 }}
-                        transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                      />
-                    </div>
+                  <div
+                    className={styles.bar}
+                    role="progressbar"
+                    aria-label={`${skill.label} proficiency`}
+                    aria-valuenow={skill.percent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <motion.div
+                      className={styles.fill}
+                      style={{ width: `${skill.percent}%` }}
+                      initial={prefersReduced ? false : { scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    />
                   </div>
-                ))}
-              </motion.div>
-            </div>
-
+                </li>
+              ))}
+            </motion.ul>
           </div>
         </div>
       </div>

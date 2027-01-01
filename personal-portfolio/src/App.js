@@ -4,9 +4,13 @@ import { MotionConfig, useReducedMotion } from "framer-motion";
 import "./App.css";
 import { NavBar } from "./components/NavBar/NavBar";
 import { Banner } from "./components/Banner/Banner";
+import { About } from "./components/About/About";
+import { ScoreBoard } from "./components/ScoreBoard/ScoreBoard";
 import { Skills } from "./components/Skills/Skills";
 import { Projects } from "./components/MyProjects/Projects";
+import { Toolbox } from "./components/Toolbox/Toolbox";
 import { Contact } from "./components/Contact/Contact";
+import { Credits } from "./components/Credits/Credits";
 import { Footer } from "./components/Footer/Footer";
 
 /**
@@ -33,9 +37,13 @@ function App() {
           <NavBar />
           <main id="main">
             <Banner />
+            <About />
+            <ScoreBoard />
             <Skills />
             <Projects />
+            <Toolbox />
             <Contact />
+            <Credits />
           </main>
           <Footer />
         </BrowserRouter>

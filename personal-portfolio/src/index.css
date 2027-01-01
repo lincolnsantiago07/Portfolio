@@ -1,36 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+/* =====================================================================
+   Lincoln Santiago — tema "Saltmarsh" (pixel art costeiro)
+   Fontes auto-hospedadas (SIL OFL 1.1) em src/assets/fonts
+   ===================================================================== */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("./assets/fonts/pixelify-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  /* ===== Core Palette ===== */
-  --bg-dark: #06060e;
-  --bg-card: rgba(15, 15, 25, 0.6);
-  --border-glow: rgba(255, 60, 170, 0.12);
-  --border-glow-subtle: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
 
-  /* ===== Accent System ===== */
-  --accent-pink: #ff3caa;
-  --accent-purple: #7b2fff;
-  --accent-pink-glow: rgba(255, 60, 170, 0.4);
-  --accent-purple-glow: rgba(123, 47, 255, 0.3);
-  --accent-gradient: linear-gradient(135deg, #ff3caa, #7b2fff);
-  --accent-gradient-soft: linear-gradient(135deg, rgba(255, 60, 170, 0.15), rgba(123, 47, 255, 0.15));
-  --accent-green: #22C55E;
-  --accent-red: #EF4444;
+  /* ===== Noite no porto (superfícies escuras) ===== */
+  --bg: #0c1624;
+  --bg-deep: #08111c;
+  --bg-2: #101f31;
+  --surface: #14283f;
+  --surface-2: #1b3450;
+  --line: #2b4966;
+  --line-strong: #3f6488;
 
-  /* ===== Text ===== */
-  --text-main: #FFFFFF;
-  --text-muted: #8a8a9a;
+  /* ===== Texto em fundo escuro ===== */
+  --text: #f4ead2;
+  --muted: #a9bcc9;
 
-  /* ===== Fonts ===== */
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', serif;
+  /* ===== Acentos ===== */
+  --teal: #5ec9b5;
+  --teal-deep: #2d8c84;
+  --amber: #ffc85a;
+  --amber-2: #e3a63a;
+  --coral: #ff7d6e;
+  --green: #7bd88f;
+  --ink: #0c1624;
 
-  /* ===== Glass ===== */
-  --glass-blur: blur(16px);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  /* ===== Papel / pergaminho (superfícies claras) ===== */
+  --paper: #f3e6c9;
+  --paper-2: #e8d6b1;
+  --paper-3: #fbf3e0;
+  --paper-line: #c7b184;
+  --ink-text: #17242f;
+  --ink-muted: #4e5f6b;
+  --ink-line: #1d2d3a;
+  --ink-teal: #17635d;
+  --ink-coral: #a3342a;
+  --ink-green: #1f6a3c;
+
+  /* ===== Faixa do mar (placar) ===== */
+  --sea: #0f3a40;
+  --sea-2: #0c2f35;
+  --sea-line: #1f5a60;
+  --sea-text: #d5e8e2;
+
+  /* ===== Tipografia ===== */
+  --font-display: "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ===== Layout ===== */
-  --nav-h: 56px;
+  --nav-h: 60px;
 }
 
 /* ===== Reset (mobile-first) ===== */
@@ -46,9 +82,8 @@
 }
 
 html {
-  background-color: var(--bg-dark);
-  /* fallback para âncoras nativas (quando o Lenis não está ativo) */
-  scroll-padding-top: 84px;
+  background-color: var(--bg);
+  scroll-padding-top: 88px;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -58,43 +93,26 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  background-color: var(--bg-dark) !important;
-  color: var(--text-main);
-  font-family: var(--font-main);
+  background-color: var(--bg) !important;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== Subtle Grid Background ===== */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 60, 170, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 60, 170, 0.03) 1px, transparent 1px);
-  pointer-events: none;
-}
-
-/* ===== Ambient Glow Orbs (escalam com a viewport) ===== */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 110vw 90vw at 12% 6%, rgba(255, 60, 170, 0.09), transparent 70%),
-    radial-gradient(ellipse 100vw 80vw at 88% 18%, rgba(123, 47, 255, 0.07), transparent 70%),
-    radial-gradient(ellipse 100vw 80vw at 50% 88%, rgba(255, 60, 170, 0.05), transparent 70%);
-  pointer-events: none;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: inherit;
+  text-wrap: balance;
 }
 
 img {
@@ -119,33 +137,39 @@ button {
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--font-main);
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
 }
 
 /* Foco visível para navegação por teclado */
 :focus-visible {
-  outline: 2px solid var(--accent-pink);
+  outline: 3px solid var(--amber);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: none; /* os campos têm anel de foco próprio */
+  outline: none; /* campos têm anel de foco próprio */
 }
 
 /* Helpers */
 p.success {
-  color: #2ecc71;
+  color: var(--green);
 }
 
 p.danger {
-  color: #e74c3c;
+  color: var(--coral);
 }
 
-/* Gutter confortável no celular (Bootstrap padrão é 12px) */
+/* Container: respiro confortável no celular e largura máxima contida no desktop */
 .container {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
   padding-left: 20px;
   padding-right: 20px;
 }
@@ -154,6 +178,14 @@ p.danger {
   .container {
     padding-left: 24px;
     padding-right: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1184px;
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 

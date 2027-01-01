@@ -1,322 +1,238 @@
 /* =====================================================================
    Skills — mobile-first
-   Base: lista/grade estática (scroll curto, natural)
-   .pinned (JS, >= 992px e sem prefers-reduced-motion): sticky + trilho horizontal
+   Base: grade vertical curta (1 coluna; 2 colunas a partir de 576px)
+   >= 992px: trilho horizontal pinado (exceto com prefers-reduced-motion)
    ===================================================================== */
-.scrollSection {
+.section {
   position: relative;
-  z-index: 1;
-  padding: 56px 0 48px;
+  padding: 60px 0 68px;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-.stickyContainer {
+.sticky {
+  position: relative;
+}
+
+.inner {
   width: 100%;
 }
 
-/* ===== Coluna esquerda ===== */
-.leftCol {
+.intro {
   margin-bottom: 26px;
 }
 
-.leftContent {
-  max-width: 560px;
-}
-
 .title {
-  color: var(--text-main);
-  font-size: clamp(32px, 7.5vw, 64px);
+  margin-bottom: 12px;
+  font-size: clamp(36px, 5vw, 52px);
   font-weight: 700;
-  letter-spacing: -1px;
-  line-height: 1.05;
-  margin-bottom: 14px;
-}
-
-.serifItalic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text);
 }
 
 .description {
-  color: var(--text-muted);
-  font-size: 16px;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 16.5px;
   line-height: 1.65;
-  font-weight: 400;
-  margin-bottom: 0;
   text-wrap: pretty;
 }
 
-/* ===== Indicador de scroll (só no modo pinado) ===== */
-.scrollIndicator {
-  display: flex;
+.scrollHint {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--accent-pink);
-  font-size: 13px;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--amber);
+  font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 16px;
+  line-height: 1;
 }
 
-.scrollMouse {
-  width: 22px;
-  height: 34px;
-  border: 2px solid var(--accent-pink);
-  border-radius: 20px;
-  position: relative;
-  flex-shrink: 0;
+.scrollHint svg {
+  animation: nudge 1.6s steps(2, end) infinite;
 }
 
-.scrollMouse::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 4px;
-  height: 6px;
-  transform: translateX(-50%);
-  background: var(--accent-pink);
-  border-radius: 4px;
-  animation: scrollWheel 2s infinite cubic-bezier(0.15, 0.41, 0.69, 0.94);
-}
-
-@keyframes scrollWheel {
-  0% {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-
+@keyframes nudge {
+  0%,
   100% {
-    transform: translate(-50%, 12px);
-    opacity: 0;
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
   }
 }
 
-/* ===== Cards ===== */
-.trackViewport {
-  overflow: hidden;
+.viewport {
+  width: 100%;
 }
 
-.skillsTrack {
+.track {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.skillCard {
-  position: relative;
-  overflow: hidden;
-  padding: 20px 18px;
-  border-radius: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+.card {
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.55);
 }
 
-.skillCard::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--accent-gradient-soft);
-  opacity: 0;
-  transition: opacity .4s ease;
-  pointer-events: none;
-}
-
-.skillCard:hover::before {
-  opacity: 1;
-}
-
-.skillHeader {
-  position: relative;
-  z-index: 1;
+.cardTop {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
   margin-bottom: 16px;
 }
 
-.skillName {
-  color: var(--text-main);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  margin: 0;
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--bg-2);
+  border: 2px solid var(--line);
+  color: var(--amber);
 }
 
-.skillPercent {
-  color: var(--accent-pink);
-  font-size: 15px;
+.percent {
+  font-family: var(--font-display);
   font-weight: 700;
-  flex-shrink: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--amber);
 }
 
-.skillBarBg {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 6px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  overflow: hidden;
+.name {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
 }
 
-.skillBarFill {
+.bar {
+  display: block;
+  height: 16px;
+  padding: 2px;
+  background: var(--bg-2);
+  border: 2px solid var(--line);
+}
+
+.fill {
   height: 100%;
-  background: var(--accent-gradient);
-  border-radius: 10px;
-  box-shadow: 0 0 10px var(--accent-pink-glow);
-  position: relative;
+  background-color: var(--amber);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 8px,
+    rgba(12, 22, 36, 0.28) 8px 10px
+  );
   transform-origin: left center;
 }
 
-.skillBarFill::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: -2px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-pink);
-  box-shadow: 0 0 12px var(--accent-pink-glow);
-}
-
 /* =====================================================================
-   >= 576px: 2 colunas
+   >= 576px: duas colunas
    ===================================================================== */
 @media (min-width: 576px) {
-  .skillsTrack {
+  .track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .description {
-    max-width: 520px;
-  }
-}
-
-/* =====================================================================
-   >= 768px: respiro maior
-   ===================================================================== */
-@media (min-width: 768px) {
-  .scrollSection {
-    padding: 72px 0 64px;
-  }
-
-  .leftCol {
-    margin-bottom: 32px;
-  }
-
-  .leftContent {
-    max-width: 620px;
-  }
-
-  .description {
-    font-size: 17px;
-  }
-
-  .skillCard {
-    padding: 22px 20px;
-  }
-}
-
-/* =====================================================================
-   >= 992px: base desktop (não pinado = prefers-reduced-motion)
-   ===================================================================== */
-@media (min-width: 992px) {
-  .scrollSection {
-    padding: 88px 0 80px;
-  }
-
-  .leftCol {
-    margin-bottom: 36px;
-  }
-
-  .skillsTrack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 }
 
 /* =====================================================================
-   MODO PINADO (JS adiciona .pinned só em desktop sem reduced-motion)
-   Seção = 180vh (1 tela presa + 0,8 tela de rolagem)
+   >= 768px
    ===================================================================== */
-.pinned {
-  height: 180vh;
-  padding: 0;
-}
+@media (min-width: 768px) {
+  .section {
+    padding: 76px 0 84px;
+  }
 
-.pinned .stickyContainer {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.pinned .leftCol {
-  margin-bottom: 0;
-}
-
-.pinned .leftContent {
-  max-width: none;
-  padding-right: 28px;
-}
-
-.pinned .title {
-  margin-bottom: 18px;
-}
-
-.pinned .description {
-  max-width: none;
-  margin-bottom: 32px;
-}
-
-.pinned .skillsTrack {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 24px;
-  width: max-content;
-  padding: 36px 0;
-}
-
-.pinned .skillCard {
-  flex: 0 0 auto;
-  width: 300px;
-  padding: 28px 24px;
-}
-
-.pinned .skillName {
-  font-size: 17px;
-}
-
-.pinned .skillHeader {
-  margin-bottom: 22px;
-}
-
-@media (min-width: 1200px) {
-  .pinned .skillCard {
-    width: 320px;
+  .card {
+    padding: 20px;
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pinned .skillCard:hover {
-    transform: translateY(-6px);
-    border-color: rgba(255, 60, 170, 0.3);
-    box-shadow:
-      0 12px 40px rgba(255, 60, 170, 0.15),
-      0 0 20px rgba(255, 60, 170, 0.05);
+/* =====================================================================
+   >= 992px: duas colunas (intro + trilho)
+   ===================================================================== */
+@media (min-width: 992px) {
+  .section {
+    padding: 88px 0 96px;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .intro {
+    margin-bottom: 0;
+  }
+
+  .viewport {
+    min-width: 0;
+  }
+
+  .track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================================
+   Seção pinada (desktop, sem reduced-motion): trilho horizontal
+   ===================================================================== */
+@media (min-width: 992px) {
+  .pinned {
+    height: 180vh;
+    padding: 0;
+  }
+
+  .pinned .sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .pinned .viewport {
+    overflow: hidden;
+    padding: 6px 6px 12px;
+    margin: -6px -6px -12px;
+  }
+
+  .pinned .track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    width: max-content;
+  }
+
+  .pinned .card {
+    flex: 0 0 auto;
+    width: 286px;
+    padding: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .inner {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .pinned .card {
+    width: 300px;
   }
 }

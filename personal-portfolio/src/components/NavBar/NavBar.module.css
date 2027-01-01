@@ -1,88 +1,165 @@
 /* =====================================================================
    NavBar — mobile-first
    Base: barra fixa de largura total no topo (celular)
-   >= 992px: pílula flutuante centralizada
+   >= 992px: barra flutuante centralizada, estilo "cartucho" pixel
    ===================================================================== */
-
 .navbarWrapper {
   position: fixed;
   top: 0;
-  left: 50%;
-  width: 100%;
+  left: 0;
+  right: 0;
   z-index: 9999;
+  padding: 0;
 }
 
 .navbar {
-  padding: 8px 12px;
-  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  padding: 6px 0;
+  min-height: var(--nav-h);
   border: 0;
-  border-bottom: 1px solid var(--border-glow);
+  border-bottom: 2px solid var(--line);
   border-radius: 0;
-  background: rgba(6, 6, 14, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, padding .3s ease;
+  background: rgba(12, 22, 36, 0.97);
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
 .navbarScrolled {
-  background: rgba(6, 6, 14, 0.94);
-  border-bottom-color: rgba(255, 60, 170, 0.2);
+  background: var(--bg);
+  border-bottom-color: var(--line-strong);
 }
 
 .navbarOpen {
-  background: rgba(6, 6, 14, 0.98);
+  background: var(--bg);
 }
 
 .navInner {
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-left: 16px;
+  padding-right: 16px;
   gap: 8px;
 }
 
 /* ===== Brand ===== */
 .brand {
-  flex: 0 0 auto;
-  width: auto;
-  margin-right: 0;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  padding: 6px 0;
+  color: var(--text);
 }
 
-.brandImg {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(255, 60, 170, 0.2);
-  transition: box-shadow .3s ease;
+.brand:hover {
+  color: var(--text);
 }
 
-.brandImg:hover {
-  box-shadow: 0 0 15px var(--accent-pink-glow);
+.brandMark {
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brandRest {
+  display: none;
+}
+
+/* ===== Toggler (menu mobile) ===== */
+.toggler {
+  display: grid !important;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.toggler:hover {
+  border-color: var(--line-strong) !important;
+}
+
+.toggler:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.togglerIcon {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 16px;
+  background-image:
+    linear-gradient(var(--text) 0 0),
+    linear-gradient(var(--text) 0 0),
+    linear-gradient(var(--text) 0 0);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  background-position: top left, center left, bottom left;
+}
+
+.togglerIcon::before,
+.togglerIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6.5px;
+  width: 22px;
+  height: 3px;
+  background: var(--text);
+  opacity: 0;
+  transition: opacity .15s steps(2, end), transform .15s steps(2, end);
+}
+
+.toggler[aria-expanded="true"] .togglerIcon {
+  background-image: none;
+}
+
+.toggler[aria-expanded="true"] .togglerIcon::before {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.toggler[aria-expanded="true"] .togglerIcon::after {
+  opacity: 1;
+  transform: rotate(-45deg);
 }
 
 /* ===== Collapse (menu mobile) ===== */
 :global(.navbar-collapse) {
-  max-height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
+  max-height: calc(100dvh - 72px);
   overflow-y: auto;
   overscroll-behavior: contain;
   margin-top: 8px;
-  padding: 4px 4px 12px;
-  border-top: 1px solid var(--border-glow-subtle);
+  padding: 4px 0 12px;
+  border-top: 2px solid var(--line);
 }
 
 .navList {
   width: 100%;
   margin: 0;
+  gap: 0;
 }
 
 .navLink {
-  font-weight: 500;
-  font-size: 17px;
-  letter-spacing: 0.2px;
-  color: var(--text-muted) !important;
-  padding: 13px 6px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  transition: color .25s ease, padding-left .25s ease, background-color .25s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 4px !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--muted) !important;
+  border-bottom: 1px solid rgba(244, 234, 210, 0.08);
+  transition: color .15s ease, background-color .15s ease;
 }
 
 .navLink:last-child {
@@ -90,13 +167,20 @@
 }
 
 .navLink:hover,
-.navLinkActive {
-  color: var(--text-main) !important;
+.navLink:focus-visible {
+  color: var(--text) !important;
 }
 
 .navLinkActive {
-  padding-left: 12px !important;
-  background: linear-gradient(90deg, rgba(255, 60, 170, 0.12), transparent 75%);
+  color: var(--amber) !important;
+}
+
+.navLinkActive::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  flex-shrink: 0;
 }
 
 .navbarRight {
@@ -105,7 +189,8 @@
   justify-content: space-between;
   gap: 16px;
   margin-top: 12px;
-  padding: 4px 6px 0;
+  padding: 12px 4px 0;
+  border-top: 2px solid rgba(244, 234, 210, 0.08);
 }
 
 .social {
@@ -114,30 +199,21 @@
 }
 
 .socialLink {
-  width: 42px;
-  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 18px;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
 }
 
 .socialLink:hover {
-  border-color: var(--accent-pink);
-  background: rgba(255, 60, 170, 0.1);
-  box-shadow: 0 0 15px rgba(255, 60, 170, 0.2);
-}
-
-.socialImg {
-  width: 45%;
-  filter: brightness(0) invert(1) opacity(0.75);
-  transition: filter .25s ease;
-}
-
-.socialLink:hover .socialImg {
-  filter: brightness(0) invert(1) opacity(1);
+  color: var(--amber);
+  border-color: var(--amber-2);
+  background: var(--bg-2);
 }
 
 /* ===== CTA ===== */
@@ -146,119 +222,80 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 22px;
-  border-radius: 30px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 14px;
-  color: #fff;
-  background: var(--accent-gradient);
-  box-shadow: 0 4px 15px rgba(255, 60, 170, 0.3);
-  transition: transform .25s ease, box-shadow .25s ease;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(4, 9, 16, 0.65);
+  transition: transform .12s steps(2, end), box-shadow .12s steps(2, end), background-color .15s ease;
 }
 
 .ctaBtn:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 25px rgba(255, 60, 170, 0.5);
+  color: var(--ink);
+  background: #ffd27a;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(4, 9, 16, 0.65);
 }
 
-/* ===== Toggler (hambúrguer) ===== */
-.toggler {
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 8px;
-  border-radius: 10px;
-  background: transparent;
-}
-
-.toggler:focus-visible {
-  outline: 2px solid var(--accent-pink);
-  outline-offset: 2px;
-}
-
-.togglerIcon {
-  width: 24px;
-  height: 14px;
-  position: relative;
-  display: block;
-  border-bottom: 2px solid var(--text-main);
-  transition: border-color .3s ease;
-}
-
-.togglerIcon::before,
-.togglerIcon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 24px;
-  height: 2px;
-  background-color: var(--text-main);
-  transition: transform .3s ease;
-}
-
-.togglerIcon::before {
-  top: 0;
-}
-
-.togglerIcon::after {
-  top: 12px;
-}
-
-.toggler[aria-expanded="true"] .togglerIcon {
-  border-color: transparent;
-}
-
-.toggler[aria-expanded="true"] .togglerIcon::after {
-  transform: translateY(-6px) rotate(45deg);
-}
-
-.toggler[aria-expanded="true"] .togglerIcon::before {
-  transform: translateY(6px) rotate(-45deg);
+.ctaBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(4, 9, 16, 0.65);
 }
 
 /* =====================================================================
-   >= 575px: celulares grandes / tablet retrato
+   >= 576px
    ===================================================================== */
-@media (min-width: 575px) {
-  .brandImg {
-    width: 44px;
-    height: 44px;
-  }
-}
-
-/* =====================================================================
-   >= 992px: navbar em pílula flutuante
-   ===================================================================== */
-@media (min-width: 992px) {
-  .navbarWrapper {
-    top: 20px;
-    width: calc(100% - 40px);
-    max-width: 1100px;
-  }
-
-  .navbar {
-    padding: 10px 24px;
-    border-radius: 50px;
-    border: 1px solid var(--border-glow);
-    background: rgba(10, 10, 20, 0.55);
-  }
-
-  .navbarScrolled {
-    padding: 8px 24px;
-    background: rgba(6, 6, 14, 0.85);
-    border-color: rgba(255, 60, 170, 0.2);
-    box-shadow:
-      0 10px 40px rgba(0, 0, 0, 0.5),
-      0 0 30px rgba(255, 60, 170, 0.05);
-  }
-
-  .navbarOpen {
-    background: rgba(6, 6, 14, 0.9);
+@media (min-width: 576px) {
+  .brandRest {
+    display: inline;
   }
 
   .navInner {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* =====================================================================
+   >= 992px: barra flutuante centralizada
+   ===================================================================== */
+@media (min-width: 992px) {
+  /* o menu mobile some no desktop; os links ficam soltos na barra */
+  .toggler {
+    display: none !important;
+  }
+
+  .navbarWrapper {
+    top: 14px;
+  }
+
+  .navbar {
+    width: calc(100% - 40px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 4px 0;
+    border: 2px solid var(--line);
+    background: rgba(12, 22, 36, 0.96);
+    box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.5);
+  }
+
+  .navbarScrolled {
+    background: rgba(12, 22, 36, 0.98);
+    border-color: var(--line-strong);
+  }
+
+  .navInner {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 12px;
+  }
+
+  .brand {
+    margin-right: 0;
   }
 
   :global(.navbar-collapse) {
@@ -271,65 +308,50 @@
 
   .navList {
     width: auto;
-    margin-inline: auto;
+    margin-left: auto;
+    margin-right: 8px;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
   }
 
   .navLink {
-    position: relative;
-    font-size: 15px;
-    letter-spacing: 0.5px;
-    padding: 8px 22px !important;
+    padding: 10px 12px !important;
+    font-size: 17px;
     border-bottom: 0;
   }
 
-  .navLinkActive {
-    padding-left: 22px !important;
-    background: none;
+  .navLink:hover {
+    background: var(--bg-2);
   }
 
-  .navLink::after {
-    content: '';
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    transform: translateX(-50%);
-    background: var(--accent-gradient);
-    border-radius: 2px;
-    box-shadow: 0 0 8px var(--accent-pink-glow);
-    transition: width .3s ease;
-  }
-
-  .navLinkActive::after,
-  .navLink:hover::after {
-    width: 20px;
+  .navLinkActive::before {
+    width: 6px;
+    height: 6px;
   }
 
   .navbarRight {
-    justify-content: flex-start;
-    gap: 14px;
     margin-top: 0;
     padding: 0;
+    gap: 12px;
+    border-top: 0;
   }
 
   .socialLink {
     width: 38px;
     height: 38px;
+    font-size: 17px;
   }
 
   .ctaBtn {
-    min-height: 40px;
-    padding: 9px 22px;
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: 17px;
   }
 }
 
 @media (min-width: 1200px) {
   .navLink {
-    padding: 8px 24px !important;
-  }
-
-  .navLinkActive {
-    padding-left: 24px !important;
+    padding: 10px 16px !important;
   }
 }

@@ -1,268 +1,210 @@
 /* =====================================================================
-   Banner — mobile-first
+   Banner (herói) — mobile-first
+   Base: texto no topo + cena pixel art em largura total logo abaixo
+   >= 992px: cena fixa no rodapé do herói (100svh), texto sobre o céu
    ===================================================================== */
-.banner {
+.hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 104px 0 64px;
-  background-color: transparent;
-  z-index: 1;
-}
-
-/* brilho ambiente atrás do herói */
-.banner::before {
-  content: '';
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: min(100%, 800px);
-  height: min(90vh, 600px);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, rgba(255, 60, 170, 0.08) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.particlesContainer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
   overflow: hidden;
+  background-color: var(--bg);
+  padding-top: 88px;
 }
 
-.particlesHost {
-  width: 100%;
-  height: 100%;
-}
-
-.particlesHost canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.heroContent {
+.inner {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
 }
 
-/* ===== Status Pill ===== */
-.statusPill {
+.copy {
+  max-width: 680px;
+  padding: 22px 0 26px;
+}
+
+/* ===== Status ===== */
+.status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  margin-bottom: 22px;
-  background: rgba(255, 60, 170, 0.05);
-  border: 1px solid rgba(255, 60, 170, 0.15);
-  border-radius: 30px;
-  font-size: 12px;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--text);
+  font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: 0.2px;
-  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1;
 }
 
-.pulseDot {
-  width: 7px;
-  height: 7px;
-  background-color: var(--accent-pink);
-  border-radius: 50%;
-  position: relative;
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  animation: blink 1.8s steps(2, jump-none) infinite;
 }
 
-.pulseDot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background-color: rgba(255, 60, 170, 0.4);
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.5);
+@keyframes blink {
+  0%,
+  100% {
     opacity: 1;
   }
 
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
+  50% {
+    opacity: 0.3;
   }
 }
 
-/* ===== Typography ===== */
+/* ===== Título ===== */
 .title {
-  font-size: clamp(34px, 9vw, 76px);
-  font-weight: 600;
-  letter-spacing: -1px;
-  line-height: 1.08;
-  margin-bottom: 20px;
-  color: var(--text-main);
+  margin-bottom: 18px;
+  font-size: clamp(36px, 10vw, 72px);
+  font-weight: 700;
+  line-height: 0.98;
+  color: var(--text);
   text-wrap: balance;
 }
 
-.breakDesktop {
-  display: none;
+.accent {
+  color: var(--amber);
 }
 
-.serifItalic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.description {
-  color: var(--text-muted);
-  font-size: 16px;
+.lead {
+  max-width: 52ch;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 17px;
   line-height: 1.6;
-  max-width: 560px;
-  margin: 0 auto 30px;
-  font-weight: 400;
   text-wrap: pretty;
 }
 
 /* ===== CTAs ===== */
-.ctaGroup {
+.ctas {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
+  gap: 12px;
 }
 
-.primaryCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 13px 30px;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 15px;
-  color: #fff;
-  background: var(--accent-gradient);
-  box-shadow: 0 4px 20px rgba(255, 60, 170, 0.3);
-  position: relative;
-  overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.primaryCta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  transition: left .5s ease;
-}
-
-.primaryCta:hover::before {
-  left: 100%;
-}
-
-.primaryCta:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 30px rgba(255, 60, 170, 0.5);
-}
-
+.primaryCta,
 .secondaryCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 48px;
-  padding: 12px 20px;
-  font-weight: 500;
-  font-size: 15px;
-  color: var(--text-main);
-  transition: color .25s ease;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .12s steps(2, end), box-shadow .12s steps(2, end),
+    background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
-.ctaIcon {
-  transition: transform .25s ease;
+.primaryCta {
+  color: var(--ink);
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(4, 9, 16, 0.7);
+}
+
+.primaryCta:hover {
+  color: var(--ink);
+  background: #ffd27a;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(4, 9, 16, 0.7);
+}
+
+.primaryCta:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(4, 9, 16, 0.7);
+}
+
+.primaryCta svg {
+  transition: transform .12s steps(2, end);
+}
+
+.primaryCta:hover svg {
+  transform: translateX(3px);
+}
+
+.secondaryCta {
+  color: var(--text);
+  background: var(--bg-2);
+  border: 2px solid var(--line-strong);
 }
 
 .secondaryCta:hover {
-  color: var(--accent-pink);
+  color: var(--amber);
+  border-color: var(--amber);
+  background: var(--surface);
 }
 
-.secondaryCta:hover .ctaIcon {
-  transform: translateX(4px);
+/* ===== Cena pixel art ===== */
+.scene {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  margin-top: 2px;
 }
 
 /* =====================================================================
-   >= 576px: botões lado a lado
+   >= 480px: botões lado a lado
    ===================================================================== */
-@media (min-width: 576px) {
-  .statusPill {
-    padding: 7px 16px;
-    margin-bottom: 26px;
-    font-size: 13px;
-  }
-
-  .ctaGroup {
+@media (min-width: 480px) {
+  .ctas {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
-    width: auto;
-    max-width: none;
-  }
-
-  .description {
-    font-size: 17px;
-    margin-bottom: 34px;
   }
 }
 
 /* =====================================================================
-   >= 768px: tablet
+   >= 768px
    ===================================================================== */
 @media (min-width: 768px) {
-  .banner {
-    padding: 140px 0 88px;
+  .hero {
+    padding-top: 104px;
   }
 
-  .title {
-    letter-spacing: -1.5px;
-    margin-bottom: 24px;
+  .copy {
+    padding: 30px 0 34px;
   }
 
-  .breakDesktop {
-    display: initial;
-  }
-
-  .description {
-    font-size: clamp(17px, 2vw, 20px);
-    margin-bottom: 38px;
+  .lead {
+    font-size: 18px;
   }
 }
 
 /* =====================================================================
-   >= 1200px: desktop
+   >= 992px: herói de uma tela, cena no rodapé
    ===================================================================== */
-@media (min-width: 1200px) {
-  .banner {
-    padding: 170px 0 100px;
+@media (min-width: 992px) {
+  .hero {
+    display: block;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 0;
+  }
+
+  .inner {
+    padding-top: clamp(140px, 19vh, 200px);
+  }
+
+  .copy {
+    max-width: 680px;
+    padding: 0;
+  }
+
+  .scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: clamp(430px, 72vh, 820px);
+    aspect-ratio: auto;
+    margin-top: 0;
   }
 }

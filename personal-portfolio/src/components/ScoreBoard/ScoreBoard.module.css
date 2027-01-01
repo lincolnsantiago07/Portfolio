@@ -1,0 +1,71 @@
+/* =====================================================================
+   ScoreBoard — faixa do mar (verde-azulado profundo), mobile-first
+   ===================================================================== */
+.section {
+  position: relative;
+  padding: 44px 0 48px;
+  background-color: var(--sea);
+  border-top: 2px solid var(--sea-line);
+  border-bottom: 2px solid var(--sea-line);
+  color: var(--text);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-bottom: 26px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.note {
+  color: var(--sea-text);
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(46px, 6.4vw, 68px);
+  line-height: 0.95;
+  color: var(--amber);
+}
+
+.label {
+  max-width: 20ch;
+  color: var(--sea-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 52px 0 56px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

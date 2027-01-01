@@ -1,100 +1,150 @@
 /* =====================================================================
-   Contact — mobile-first
-   Celular: só o formulário (ilustração escondida para encurtar a rolagem)
-   >= 768px: ilustração acima do formulário, centralizada
-   >= 992px: lado a lado (6/6)
+   Contact — papel (superfície clara), mobile-first
+   Base: informações + formulário empilhados
+   >= 992px: informações à esquerda, formulário à direita
    ===================================================================== */
 .contact {
   position: relative;
-  padding: 56px 0 72px;
-  background-color: transparent;
-  overflow: hidden;
-  z-index: 0;
+  padding: 60px 0 72px;
+  background-color: var(--paper);
+  color: var(--ink-text);
 }
 
-/* brilho ambiente */
-.contact::before {
-  content: '';
-  position: absolute;
-  top: 15%;
-  left: -20%;
-  width: min(500px, 95vw);
-  height: min(500px, 95vw);
-  background: radial-gradient(circle, rgba(255, 60, 170, 0.06), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
 }
 
-.imageCol {
-  display: none;
-}
-
-.image {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto 12px;
-  position: relative;
-  z-index: 1;
-}
-
-/* ===== Cartão de vidro ===== */
-.formCard {
-  position: relative;
-  z-index: 1;
-  padding: 24px 18px;
-  border-radius: 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
+/* ===== Coluna de informações ===== */
 .title {
-  margin: 0 0 20px;
-  text-align: center;
-  font-size: 30px;
+  margin-bottom: 14px;
+  font-size: clamp(36px, 5vw, 52px);
   font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 1.15;
-  color: var(--text-main);
+  color: var(--ink-text);
 }
 
-.serifItalic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.lead {
+  max-width: 44ch;
+  margin-bottom: 22px;
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-/* ===== Formulário ===== */
+.sideLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink-text);
+  background: var(--paper-3);
+  border: 2px solid var(--ink-line);
+  box-shadow: 3px 3px 0 var(--ink-line);
+  transition: transform .12s steps(2, end), box-shadow .12s steps(2, end), background-color .15s ease;
+}
+
+.sideLink:hover {
+  color: var(--ink-text);
+  background: #fffaf0;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink-line);
+}
+
+.sideLink:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink-line);
+}
+
+.sideLink svg:first-child {
+  font-size: 17px;
+}
+
+.aside {
+  max-width: 40ch;
+  margin-top: 14px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ===== Cartão do formulário ===== */
+.formCard {
+  padding: 22px 18px;
+  background: var(--paper-3);
+  border: 2px solid var(--ink-line);
+  box-shadow: 6px 6px 0 var(--ink-line);
+}
+
 .form {
   display: grid;
-  gap: 14px;
+  gap: 16px;
+}
+
+/* honeypot: fora da tela e fora do fluxo, sem causar overflow horizontal */
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .row2 {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
 .field {
   position: relative;
+  min-width: 0;
 }
 
-.icon {
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-text);
+}
+
+.optional {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputIcon {
   position: absolute;
-  left: 15px;
+  left: 13px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 17px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   pointer-events: none;
-  transition: color .25s ease;
+  transition: color .15s ease;
 }
 
 .textareaIcon {
@@ -102,37 +152,37 @@
   transform: none;
 }
 
-.field:focus-within .icon {
-  color: var(--accent-pink);
+.field:focus-within .inputIcon {
+  color: var(--ink-teal);
 }
 
 /* 16px evita o zoom automático do iOS ao focar o campo */
 .control {
   width: 100%;
   min-height: 48px;
-  padding: 13px 14px 13px 42px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-main);
+  padding: 12px 12px 12px 40px;
+  font-family: var(--font-body);
   font-size: 16px;
-  font-family: var(--font-main);
   line-height: 1.4;
-  transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+  color: var(--ink-text);
+  background: #fffdf6;
+  border: 2px solid rgba(23, 36, 47, 0.42);
+  border-radius: 0;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
 
 .control::placeholder {
-  color: var(--text-muted);
+  color: #62717b;
 }
 
 .control:focus {
-  border-color: rgba(255, 60, 170, 0.45);
-  background: rgba(255, 60, 170, 0.03);
-  box-shadow: 0 0 0 3px rgba(255, 60, 170, 0.12);
+  outline: none;
+  border-color: var(--ink-teal);
+  box-shadow: 0 0 0 3px rgba(23, 99, 93, 0.22);
 }
 
 .control:disabled {
-  opacity: .6;
+  opacity: 0.6;
 }
 
 .textarea {
@@ -149,164 +199,159 @@
   width: 100%;
   min-height: 48px;
   margin-top: 2px;
-  padding: 13px 30px;
-  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 16px;
-  color: #fff;
-  background: var(--accent-gradient);
-  box-shadow: 0 4px 20px rgba(255, 60, 170, 0.3);
-  position: relative;
-  overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--paper);
+  background: var(--ink-text);
+  border: 2px solid var(--ink-text);
+  box-shadow: 4px 4px 0 rgba(23, 36, 47, 0.32);
+  transition: transform .12s steps(2, end), box-shadow .12s steps(2, end), background-color .15s ease;
 }
 
-.button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  transition: left .5s ease;
-}
-
-.button:hover::before {
-  left: 100%;
+.button svg {
+  color: var(--amber);
+  transition: transform .12s steps(2, end);
 }
 
 .button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 30px rgba(255, 60, 170, 0.5);
+  color: var(--paper);
+  background: #213746;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(23, 36, 47, 0.32);
+}
+
+.button:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(23, 36, 47, 0.32);
 }
 
 .button:disabled {
-  opacity: .6;
+  opacity: 0.65;
   cursor: not-allowed;
   transform: none;
 }
 
-.btnIcon {
-  font-size: 18px;
-}
-
 .spinner {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
-  animation: spin .8s linear infinite;
+  width: 10px;
+  height: 10px;
+  background: var(--amber);
+  animation: blink 0.8s steps(2, jump-none) infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
   }
 }
 
-/* ===== Alerta ===== */
+/* ===== Alerta de status ===== */
 .alert {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  font-size: 14px;
+  padding: 12px 14px;
+  font-size: 15px;
   font-weight: 500;
-  border: 1px solid var(--border-glow);
-  background: var(--bg-card);
+  line-height: 1.45;
+  border: 2px solid;
+}
+
+.alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .alertSuccess {
-  color: var(--accent-green);
-  border-color: rgba(34, 197, 94, 0.2);
-  box-shadow: 0 0 15px rgba(34, 197, 94, 0.05);
+  color: var(--ink-green);
+  background: #e2f0e2;
+  border-color: #8dbb99;
 }
 
 .alertError {
-  color: var(--accent-red);
-  border-color: rgba(239, 68, 68, 0.2);
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.05);
+  color: var(--ink-coral);
+  background: #fbe5e0;
+  border-color: #d9a198;
+}
+
+/* Foco no papel usa o verde-água escuro para manter contraste */
+.contact :focus-visible {
+  outline-color: var(--ink-teal);
 }
 
 /* =====================================================================
-   >= 576px: primeira/última linha do formulário em 2 colunas
+   >= 576px
    ===================================================================== */
 @media (min-width: 576px) {
   .formCard {
-    padding: 30px 26px;
-    border-radius: 22px;
-  }
-
-  .title {
-    font-size: 34px;
-    margin-bottom: 24px;
-  }
-
-  .row2 {
-    grid-template-columns: 1fr 1fr;
+    padding: 28px 26px;
   }
 
   .button {
     width: auto;
     justify-self: start;
-    min-width: 168px;
+    min-width: 200px;
+  }
+}
+
+@media (min-width: 640px) {
+  .row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* =====================================================================
-   >= 768px: ilustração aparece, centralizada, acima do formulário
+   >= 768px
    ===================================================================== */
 @media (min-width: 768px) {
   .contact {
-    padding: 72px 0 88px;
-  }
-
-  .imageCol {
-    display: block;
+    padding: 76px 0 88px;
   }
 
   .formCard {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 36px 34px;
+    padding: 32px 32px;
   }
 }
 
 /* =====================================================================
-   >= 992px: layout lado a lado
+   >= 992px: lado a lado
    ===================================================================== */
 @media (min-width: 992px) {
   .contact {
-    padding: 88px 0 104px;
+    padding: 88px 0 100px;
   }
 
-  .image {
-    max-width: 520px;
-    margin: 0 auto;
+  .layout {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 52px;
+  }
+
+  .info {
+    padding-top: 6px;
   }
 
   .formCard {
-    max-width: none;
-    margin: 0;
-    padding: 40px 36px;
-    border-radius: 24px;
-  }
-
-  .title {
-    text-align: left;
-    font-size: 38px;
+    padding: 34px 34px;
   }
 }
 
 @media (min-width: 1200px) {
-  .formCard {
-    padding: 42px 40px;
+  .layout {
+    gap: 64px;
   }
 
-  .title {
-    font-size: 42px;
+  .formCard {
+    padding: 38px 40px;
   }
 }

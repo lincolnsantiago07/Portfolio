@@ -1,0 +1,206 @@
+/* =====================================================================
+   About — papel (superfície clara), mobile-first
+   ===================================================================== */
+.section {
+  position: relative;
+  padding: 60px 0 68px;
+  background-color: var(--paper);
+  color: var(--ink-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.title {
+  margin-bottom: 18px;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--ink-text);
+}
+
+.lead {
+  margin-bottom: 16px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-text);
+  text-wrap: pretty;
+}
+
+.copy p:not(.lead) {
+  max-width: 60ch;
+  color: var(--ink-muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.copy p + p {
+  margin-top: 14px;
+}
+
+/* ===== Links sociais ===== */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink-text);
+  background: var(--paper-3);
+  border: 2px solid var(--ink-line);
+  box-shadow: 3px 3px 0 var(--ink-line);
+  transition: transform .12s steps(2, end), box-shadow .12s steps(2, end), background-color .15s ease;
+}
+
+.linkBtn:hover {
+  color: var(--ink-text);
+  background: #fffaf0;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink-line);
+}
+
+.linkBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink-line);
+}
+
+.linkBtn svg:first-child {
+  font-size: 17px;
+}
+
+/* ===== Cartão de perfil ===== */
+.card {
+  padding: 20px 18px;
+  background: var(--paper-3);
+  border: 2px solid var(--ink-line);
+  box-shadow: 6px 6px 0 var(--ink-line);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(23, 36, 47, 0.14);
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid var(--ink-line);
+  background: var(--paper-2);
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.05;
+  color: var(--ink-text);
+}
+
+.cardRole {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.facts {
+  display: grid;
+  gap: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(23, 36, 47, 0.1);
+}
+
+.fact:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.fact dt {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.fact dd {
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink-text);
+}
+
+.fact dd:has(.dot) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--ink-teal);
+  flex-shrink: 0;
+}
+
+/* Foco no papel usa o verde-água escuro para manter contraste */
+.section :focus-visible {
+  outline-color: var(--ink-teal);
+}
+
+/* =====================================================================
+   >= 768px
+   ===================================================================== */
+@media (min-width: 768px) {
+  .section {
+    padding: 76px 0 84px;
+  }
+
+  .card {
+    padding: 24px 22px;
+  }
+}
+
+/* =====================================================================
+   >= 992px: texto + cartão lado a lado
+   ===================================================================== */
+@media (min-width: 992px) {
+  .section {
+    padding: 88px 0 96px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 56px;
+  }
+
+  .card {
+    padding: 26px 24px;
+  }
+}

@@ -1,8 +1,8 @@
 import { useMemo, useState, useEffect, useRef, useCallback } from "react";
-import { Container, Row, Col, Form, InputGroup } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
+import { PixelIcon } from "../PixelIcon/PixelIcon";
 import Fuse from "fuse.js";
-import { LuSearch, LuX, LuTag, LuCode, LuServer, LuLayers, LuShield, LuFlaskConical, LuSparkles } from "react-icons/lu";
 import styles from "./Projects.module.css";
 
 /** Project images import */
@@ -15,51 +15,83 @@ import people from "../../assets/img/webp/people.webp";
 
 /** >>> 1) DADOS E OPTIONS FORA DO COMPONENTE (referência estável) */
 const PROJECTS = [
-
-  { //#1
+  {
+    // #1
     title: "PokeCards",
     description: "Fullstack app & Datascraping",
     imgUrl: pokemon,
     category: "Fullstack",
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "data scraping", "pokemon", "full stack", "vite"],
-    repoUrl: "https://github.com/lincolnsantiago07/PokeCards"
+    tags: [
+      "spring boot",
+      "api",
+      "rest",
+      "java",
+      "postgresql",
+      "crud",
+      "data scraping",
+      "pokemon",
+      "full stack",
+      "vite",
+    ],
+    repoUrl: "https://github.com/lincolnsantiago07/PokeCards",
   },
-  { //#2
+  {
+    // #2
     title: "Naruto CRUD",
     description: "CRUD & API Rest",
     imgUrl: naruto,
     category: "Back-end",
     tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "naruto"],
-    repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas"
+    repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas",
   },
-  { //#3
+  {
+    // #3
     title: "Food CRUD",
     description: "CRUD & API Rest",
     imgUrl: food,
     category: "Back-end",
     tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "food", "mvc"],
-    repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot"
+    repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot",
   },
-  { //#5
+  {
+    // #5
     title: "People CRUD",
     description: "CRUD & API Rest",
     imgUrl: people,
     category: "Back-end",
     tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "people"],
-    repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot"
+    repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot",
   },
-  { //#6
+  {
+    // #6
     title: "Premier League",
     description: "Fullstack app & Datascraping",
     imgUrl: premier,
     category: "Fullstack",
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "data scraping", "premier", "full stack"],
-    repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website"
+    tags: [
+      "spring boot",
+      "api",
+      "rest",
+      "java",
+      "postgresql",
+      "crud",
+      "data scraping",
+      "premier",
+      "full stack",
+    ],
+    repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website",
   },
 ];
 
 const CATEGORIES = ["All", "Front-end", "Back-end", "Fullstack", "Cybersecurity", "Studies"];
-const CAT_ICON = { "All": LuSparkles, "Front-end": LuCode, "Back-end": LuServer, "Fullstack": LuLayers, "Cybersecurity": LuShield, "Studies": LuFlaskConical };
+const CAT_ICON = {
+  All: "diamond",
+  "Front-end": "monitor",
+  "Back-end": "database",
+  Fullstack: "cartridge",
+  Cybersecurity: "lock",
+  Studies: "terminal",
+};
 
 const FUSE_OPTIONS = {
   includeScore: true,
@@ -70,18 +102,13 @@ const FUSE_OPTIONS = {
     { name: "category", weight: 0.2 },
     { name: "description", weight: 0.15 },
     { name: "tags", weight: 0.1 },
-  ]
+  ],
 };
 
 const isTypingTarget = (el) => {
   if (!el) return false;
   const tag = el.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    el.isContentEditable
-  );
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
 };
 
 export const Projects = () => {
@@ -96,15 +123,22 @@ export const Projects = () => {
   /** >>> 2) FUSE ESTÁVEL (uma vez só) */
   const fuse = useMemo(() => new Fuse(PROJECTS, FUSE_OPTIONS), []);
   const catFuse = useMemo(
-    () => new Fuse(CATEGORIES.filter(c => c !== "All"), { threshold: 0.32, ignoreLocation: true }),
+    () =>
+      new Fuse(CATEGORIES.filter((c) => c !== "All"), {
+        threshold: 0.32,
+        ignoreLocation: true,
+      }),
     []
   );
 
   /** >>> 3) Funções memorizadas */
-  const matchCategoryByText = useCallback((text) => {
-    const hit = catFuse.search(text)[0];
-    return hit?.item ?? null;
-  }, [catFuse]);
+  const matchCategoryByText = useCallback(
+    (text) => {
+      const hit = catFuse.search(text)[0];
+      return hit?.item ?? null;
+    },
+    [catFuse]
+  );
 
   // ---------- sugestões ----------
   useEffect(() => {
@@ -113,30 +147,30 @@ export const Projects = () => {
       setActiveSug(-1);
       return;
     }
-    const projSugs = fuse.search(term).slice(0, 6).map(r => ({
-      type: "project",
-      label: r.item.title,
-      payload: r.item.title,
-    }));
+    const projSugs = fuse
+      .search(term)
+      .slice(0, 6)
+      .map((r) => ({
+        type: "project",
+        label: r.item.title,
+        payload: r.item.title,
+      }));
     const cat = matchCategoryByText(term);
     const catSug = cat ? [{ type: "category", label: `Category: ${cat}`, payload: cat }] : [];
     setSuggestions([...catSug, ...projSugs]);
     setActiveSug(-1);
-  }, [term, fuse, matchCategoryByText]); // fuse é estável agora
+  }, [term, fuse, matchCategoryByText]);
 
   // ---------- lista filtrada ----------
   const filtered = useMemo(() => {
-    const byText = term.trim()
-      ? fuse.search(term).map(r => r.item)
-      : PROJECTS;
+    const byText = term.trim() ? fuse.search(term).map((r) => r.item) : PROJECTS;
 
-    const byCat = selectedCategory === "All"
-      ? byText
-      : byText.filter(p => p.category === selectedCategory);
+    const byCat =
+      selectedCategory === "All" ? byText : byText.filter((p) => p.category === selectedCategory);
 
     if (term.trim() && byCat.length === 0) {
       const cat = matchCategoryByText(term);
-      if (cat) return PROJECTS.filter(p => p.category === cat);
+      if (cat) return PROJECTS.filter((p) => p.category === cat);
     }
     return byCat;
   }, [term, selectedCategory, fuse, matchCategoryByText]);
@@ -165,7 +199,6 @@ export const Projects = () => {
   };
 
   // fecha as sugestões ao rolar a página ou tocar fora da busca
-  // (evita o dropdown ficar "preso" sobre outras seções)
   useEffect(() => {
     if (!showSug) return undefined;
     const onScroll = () => setShowSug(false);
@@ -186,7 +219,11 @@ export const Projects = () => {
   // (não sequestra a tecla quando o usuário está digitando em outro campo)
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "/" && document.activeElement !== inputRef.current && !isTypingTarget(document.activeElement)) {
+      if (
+        e.key === "/" &&
+        document.activeElement !== inputRef.current &&
+        !isTypingTarget(document.activeElement)
+      ) {
         e.preventDefault();
         inputRef.current?.focus();
       }
@@ -200,11 +237,11 @@ export const Projects = () => {
     if (!showSug || suggestions.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveSug(i => Math.min(i + 1, suggestions.length - 1));
+      setActiveSug((i) => Math.min(i + 1, suggestions.length - 1));
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveSug(i => Math.max(i - 1, 0));
+      setActiveSug((i) => Math.max(i - 1, 0));
     }
     if (e.key === "Enter" && activeSug >= 0) {
       e.preventDefault();
@@ -213,133 +250,155 @@ export const Projects = () => {
   };
 
   const hasSuggestions = showSug && suggestions.length > 0;
+  const hasFilters = term.trim() !== "" || selectedCategory !== "All";
 
   return (
     <section className={styles.section} id="projects" aria-labelledby="projects-heading">
       <Container>
-        <Row>
-          <Col xs={12} lg={4}>
-            {/* Sticky Header and Search Area (sticky só no desktop, via CSS) */}
-            <div className={styles.stickyHeader}>
-              <div className={styles.headIntro}>
-                <h2 id="projects-heading" className={styles.title}>Projects</h2>
-                <p className={styles.description}>
-                  Explore my work by category or use the search map.
-                </p>
+        <div className={styles.layout}>
+          <div className={styles.sidebar}>
+            <div className={styles.sidebarInner}>
+              <h2 id="projects-heading" className={styles.title}>
+                Projects
+              </h2>
+              <p className={styles.description}>
+                Things I&apos;ve built. Search by name, tag or category, or pick a filter.
+              </p>
 
-                <div className={styles.searchBarWrap}>
-                  <Form
-                    onSubmit={handleSubmit}
-                    className={styles.searchForm}
-                    autoComplete="off"
-                    role="search"
-                    data-search-root
-                  >
-                    <InputGroup className={styles.searchGroup}>
-                      <InputGroup.Text className={styles.searchIcon} aria-hidden="true">
-                        <LuSearch />
-                      </InputGroup.Text>
-                      <Form.Control
-                        ref={inputRef}
-                        type="search"
-                        value={term}
-                        onChange={(e) => { setTerm(e.target.value); setShowSug(true); }}
-                        onFocus={() => term && setShowSug(true)}
-                        onKeyDown={onInputKeyDown}
-                        placeholder="Search tags..."
-                        aria-label="Search projects by name, tag or category"
-                        role="combobox"
-                        aria-expanded={hasSuggestions}
-                        aria-controls="project-search-suggestions"
-                        aria-autocomplete="list"
-                        aria-activedescendant={activeSug >= 0 ? `project-suggestion-${activeSug}` : undefined}
-                        enterKeyHint="search"
-                        className={styles.searchInput}
-                      />
-                      {!term && <span className={styles.kbdHint} aria-hidden="true"><kbd>/</kbd></span>}
-                      {(term || selectedCategory !== "All") && (
-                        <button type="button" className={styles.clearBtn} onClick={clearAll} aria-label="Clear search and filters">
-                          <LuX aria-hidden="true" />
-                        </button>
-                      )}
-                    </InputGroup>
-
-                    {hasSuggestions && (
-                      <div
-                        id="project-search-suggestions"
-                        className={styles.suggestions}
-                        role="listbox"
-                        aria-label="Search suggestions"
-                      >
-                        {suggestions.map((s, i) => {
-                          const Left = s.type === "category" ? LuTag : LuSearch;
-                          return (
-                            <button
-                              type="button"
-                              key={`${s.type}-${s.payload}-${i}`}
-                              id={`project-suggestion-${i}`}
-                              role="option"
-                              aria-selected={i === activeSug}
-                              className={`${styles.suggestionItem} ${i === activeSug ? styles.suggestionActive : ""}`}
-                              onMouseEnter={() => setActiveSug(i)}
-                              onClick={() => handleSelectSuggestion(s)}
-                            >
-                              <Left className={styles.suggestionIcon} aria-hidden="true" />
-                              <span>{s.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </Form>
-
-                  <div className={styles.categoryChips} role="group" aria-label="Filter projects by category">
-                    {CATEGORIES.map((c) => {
-                      const Icon = CAT_ICON[c];
-                      return (
-                        <button
-                          key={c}
-                          type="button"
-                          onClick={() => setSelectedCategory(c)}
-                          aria-pressed={selectedCategory === c}
-                          className={`${styles.chip} ${selectedCategory === c ? styles.chipActive : ""}`}
-                        >
-                          <Icon className={styles.chipIcon} aria-hidden="true" />
-                          {c}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className={styles.resultBar}>
-                    <span className={styles.resultCount} role="status" aria-live="polite">
-                      {filtered.length} project{filtered.length !== 1 ? "s" : ""}
+              <form
+                onSubmit={handleSubmit}
+                className={styles.searchForm}
+                autoComplete="off"
+                role="search"
+                data-search-root
+              >
+                <div className={styles.searchBox}>
+                  <PixelIcon name="search" size={17} className={styles.searchIcon} />
+                  <input
+                    ref={inputRef}
+                    id="project-search"
+                    type="search"
+                    value={term}
+                    onChange={(e) => {
+                      setTerm(e.target.value);
+                      setShowSug(true);
+                    }}
+                    onFocus={() => term && setShowSug(true)}
+                    onKeyDown={onInputKeyDown}
+                    placeholder="Search tags..."
+                    aria-label="Search projects by name, tag or category"
+                    role="combobox"
+                    aria-expanded={hasSuggestions}
+                    aria-controls="project-search-suggestions"
+                    aria-autocomplete="list"
+                    aria-activedescendant={
+                      activeSug >= 0 ? `project-suggestion-${activeSug}` : undefined
+                    }
+                    enterKeyHint="search"
+                    className={styles.searchInput}
+                  />
+                  {!term && (
+                    <span className={styles.kbdHint} aria-hidden="true">
+                      <kbd>/</kbd>
                     </span>
-                    {(term || selectedCategory !== "All") && (
-                      <button type="button" className={styles.resetInline} onClick={clearAll}>
-                        Clear filters
-                      </button>
-                    )}
-                  </div>
+                  )}
+                  {hasFilters && (
+                    <button
+                      type="button"
+                      className={styles.clearBtn}
+                      onClick={clearAll}
+                      aria-label="Clear search and filters"
+                    >
+                      <PixelIcon name="close" size={12} />
+                    </button>
+                  )}
                 </div>
+
+                {hasSuggestions && (
+                  <div
+                    id="project-search-suggestions"
+                    className={styles.suggestions}
+                    role="listbox"
+                    aria-label="Search suggestions"
+                  >
+                    {suggestions.map((s, i) => (
+                      <button
+                        type="button"
+                        key={`${s.type}-${s.payload}-${i}`}
+                        id={`project-suggestion-${i}`}
+                        role="option"
+                        aria-selected={i === activeSug}
+                        className={`${styles.suggestionItem} ${
+                          i === activeSug ? styles.suggestionActive : ""
+                        }`}
+                        onMouseEnter={() => setActiveSug(i)}
+                        onClick={() => handleSelectSuggestion(s)}
+                      >
+                        <PixelIcon
+                          name={s.type === "category" ? "filter" : "cartridge"}
+                          size={14}
+                          className={styles.suggestionIcon}
+                        />
+                        <span>{s.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </form>
+
+              <div
+                className={styles.categoryChips}
+                role="group"
+                aria-label="Filter projects by category"
+              >
+                {CATEGORIES.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setSelectedCategory(c)}
+                    aria-pressed={selectedCategory === c}
+                    className={`${styles.chip} ${selectedCategory === c ? styles.chipActive : ""}`}
+                  >
+                    <PixelIcon name={CAT_ICON[c]} size={13} className={styles.chipIcon} />
+                    {c}
+                  </button>
+                ))}
+              </div>
+
+              <div className={styles.resultBar}>
+                <span className={styles.resultCount} role="status" aria-live="polite">
+                  {filtered.length} project{filtered.length !== 1 ? "s" : ""}
+                </span>
+                {hasFilters && (
+                  <button type="button" className={styles.resetInline} onClick={clearAll}>
+                    Clear filters
+                  </button>
+                )}
               </div>
             </div>
-          </Col>
+          </div>
 
-          <Col xs={12} lg={8}>
-            {/* Scrolling Grid */}
-            <Row className={styles.gridRow}>
-              {filtered.map((project) => (
-                <ProjectCard key={project.title} {...project} />
-              ))}
-              {filtered.length === 0 && (
-                <p className={styles.emptyState} role="status">
-                  Nothing found. Try another term or category.
+          <div className={styles.results}>
+            {filtered.length > 0 ? (
+              <ul className={styles.grid}>
+                {filtered.map((project) => (
+                  <ProjectCard key={project.title} {...project} />
+                ))}
+              </ul>
+            ) : (
+              <div className={styles.emptyState}>
+                <PixelIcon name="search" size={30} />
+                <p role="status">
+                  No projects match {term.trim() ? `“${term.trim()}”` : "these filters"}. Try another
+                  tag or category.
                 </p>
-              )}
-            </Row>
-          </Col>
-        </Row>
+                <button type="button" className={styles.emptyBtn} onClick={clearAll}>
+                  Clear filters
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </Container>
     </section>
   );

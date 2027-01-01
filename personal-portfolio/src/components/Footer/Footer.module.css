@@ -1,131 +1,89 @@
 /* =====================================================================
    Footer — mobile-first
+   Base: marca centralizada, depois redes + copyright
+   >= 640px: marca à esquerda, copyright + redes à direita
    ===================================================================== */
 .footer {
-  position: relative;
-  padding: 32px 0 36px;
-  background: transparent;
-  border-top: 1px solid transparent;
-  background-image: linear-gradient(var(--bg-dark), var(--bg-dark)),
-    var(--accent-gradient);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  padding: 24px 0 28px;
+  background-color: var(--bg-deep);
+  border-top: 2px solid var(--line);
+  color: var(--muted);
 }
 
-/* linha de brilho no topo */
-.footer::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: var(--accent-gradient);
-  filter: blur(1px);
-  opacity: 0.6;
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
 
-.logo {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(255, 60, 170, 0.2);
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.mark {
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.right {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+}
+
+.copy {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .social {
   display: inline-flex;
-  justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .socialLink {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 60, 170, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-
-.socialLink::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--accent-gradient);
-  transform: scale(0);
-  transition: transform .3s ease-in-out;
-}
-
-.socialLink:hover::before {
-  transform: scale(1);
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+  color: var(--muted);
+  border: 2px solid var(--line);
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
 }
 
 .socialLink:hover {
-  border-color: var(--accent-pink);
-  box-shadow: 0 0 15px rgba(255, 60, 170, 0.2);
+  color: var(--amber);
+  border-color: var(--amber-2);
+  background: var(--bg-2);
 }
 
-.socialImg {
-  position: relative;
-  z-index: 1;
-  width: 40%;
-  filter: brightness(0) invert(1) opacity(0.75);
-  transition: filter .25s ease-in-out;
-}
-
-.socialLink:hover .socialImg {
-  filter: brightness(0) invert(1) opacity(1);
-}
-
-.copy {
-  margin-top: 14px;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.2px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-/* =====================================================================
-   >= 576px: logo à esquerda, redes + copyright à direita
-   ===================================================================== */
-@media (min-width: 576px) {
-  .footer {
-    padding: 40px 0 44px;
+@media (min-width: 640px) {
+  .inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    gap: 20px;
   }
 
-  .logo {
-    width: 50px;
-    height: 50px;
-    margin: 0;
-  }
-
-  .social {
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  .socialLink {
-    margin-right: 0;
-  }
-
-  .copy {
-    margin-top: 16px;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-  }
-}
-
-@media (min-width: 992px) {
-  .footer {
-    padding: 48px 0 48px;
+  .right {
+    flex-direction: row;
+    gap: 18px;
   }
 }

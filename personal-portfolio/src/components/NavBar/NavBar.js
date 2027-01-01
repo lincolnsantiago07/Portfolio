@@ -2,14 +2,14 @@ import { useState, useEffect, useCallback } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import logo from "../../assets/img/logo.jpeg";
-import navIcon1 from "../../assets/img/nav-icon1.svg";
-import navIcon2 from "../../assets/img/nav-icon2.svg";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { PixelLogo } from "../PixelArt/PixelLogo";
 import { useSectionScroll } from "../../hooks/useSectionScroll";
 import styles from "./NavBar.module.css";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
+  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
 ];
@@ -87,6 +87,17 @@ export const NavBar = () => {
     return undefined;
   }, [expanded, lenis]);
 
+  // Fecha o menu mobile se a tela crescer para o layout desktop
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const mq = window.matchMedia("(min-width: 992px)");
+    const onChange = (event) => {
+      if (event.matches) setExpanded(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [expanded]);
+
   // Fecha o menu com Esc
   useEffect(() => {
     if (!expanded) return undefined;
@@ -99,9 +110,9 @@ export const NavBar = () => {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0, x: "-50%" }}
-      animate={{ y: 0, opacity: 1, x: "-50%" }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={styles.navbarWrapper}
     >
       <Navbar
@@ -119,7 +130,10 @@ export const NavBar = () => {
             className={styles.brand}
             aria-label="Lincoln Santiago — back to top"
           >
-            <img className={styles.brandImg} src={logo} alt="" width={44} height={44} />
+            <PixelLogo className={styles.brandMark} size={28} />
+            <span className={styles.brandName}>
+              Lincoln<span className={styles.brandRest}> Santiago</span>
+            </span>
           </Navbar.Brand>
 
           <Navbar.Toggle
@@ -128,7 +142,7 @@ export const NavBar = () => {
             aria-label={expanded ? "Close navigation" : "Open navigation"}
             className={styles.toggler}
           >
-            <span className={styles.togglerIcon} />
+            <span className={styles.togglerIcon} aria-hidden="true" />
           </Navbar.Toggle>
 
           <Navbar.Collapse id="basic-navbar-nav">
@@ -158,7 +172,7 @@ export const NavBar = () => {
                   href="https://www.linkedin.com/in/linkfwee"
                   aria-label="LinkedIn profile (opens in a new tab)"
                 >
-                  <img className={styles.socialImg} src={navIcon1} alt="" />
+                  <SiLinkedin aria-hidden="true" />
                 </a>
                 <a
                   className={styles.socialLink}
@@ -167,7 +181,7 @@ export const NavBar = () => {
                   href="https://github.com/lincolnsantiago07"
                   aria-label="GitHub profile (opens in a new tab)"
                 >
-                  <img className={styles.socialImg} src={navIcon2} alt="" />
+                  <SiGithub aria-hidden="true" />
                 </a>
               </div>
 
@@ -176,7 +190,7 @@ export const NavBar = () => {
                 onClick={(event) => handleNav(event, "connect")}
                 className={styles.ctaBtn}
               >
-                <span>Let’s Talk</span>
+                Let’s talk
               </a>
             </div>
           </Navbar.Collapse>

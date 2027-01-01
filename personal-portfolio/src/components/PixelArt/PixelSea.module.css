@@ -1,0 +1,32 @@
+.sea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.beam {
+  opacity: 0.18;
+  animation: beam 6.5s steps(8, end) infinite alternate;
+}
+
+@keyframes beam {
+  0% {
+    opacity: 0.12;
+  }
+
+  35% {
+    opacity: 0.22;
+  }
+
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
+    opacity: 0.17;
+  }
+}
