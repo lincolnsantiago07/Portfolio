@@ -1,8 +1,7 @@
 import { useState, useMemo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../../assets/img/contact-img.svg";
-import "animate.css";
-import TrackVisibility from "react-on-screen";
+import { motion } from "framer-motion";
 import {
   LuUser, LuMail, LuPhone, LuMessageSquare, LuSend,
   LuCircleCheck, LuCircleAlert
@@ -25,12 +24,11 @@ export const Contact = () => {
   const [status, setStatus] = useState({});
   const isSending = buttonText !== "Send";
 
-  // Em produção: mesma origem ("/contact"). Em dev: localhost:5000
   const API_URL =
     process.env.REACT_APP_API_URL
     ?? (window.location.hostname.endsWith("github.io")
-          ? "https://portfolio-jwuj.onrender.com"   // sua API no Render (ajuste o host se mudou)
-          : "http://localhost:5000");               // dev local
+      ? "https://portfolio-jwuj.onrender.com"
+      : "http://localhost:5000");
 
   const onFormUpdate = (key, value) => {
     setFormDetails(prev => ({ ...prev, [key]: value }));
@@ -42,19 +40,17 @@ export const Contact = () => {
     setButtonText("Sending...");
 
     try {
-      // Trim e payload enxuto
       const payload = Object.fromEntries(
         Object.entries(formDetails).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v])
       );
 
-      // Timeout/abort para evitar travar UI
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), 10000);
 
       const res = await fetch(`${API_URL}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json;charset=utf-8", "Accept": "application/json" },
-        credentials: "omit", // não enviar cookies por engano
+        credentials: "omit",
         body: JSON.stringify(payload),
         signal: controller.signal
       });
@@ -81,158 +77,167 @@ export const Contact = () => {
       <Container>
         <Row className="align-items-center">
           <Col xs={12} md={6}>
-            <TrackVisibility>
-              {({ isVisible }) => (
-                <img
-                  className={`${styles.image} ${isVisible ? "animate__animated animate__zoomIn" : ""}`}
-                  src={contactImg}
-                  alt="Contact"
-                />
-              )}
-            </TrackVisibility>
+            <motion.img
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className={styles.image}
+              src={contactImg}
+              alt="Illustration of a designer working on a laptop"
+            />
           </Col>
 
           <Col xs={12} md={6}>
-            <TrackVisibility>
-              {({ isVisible }) => (
-                <div className={`${styles.formCard} ${isVisible ? "animate__animated animate__fadeIn" : ""}`}>
-                  <h2 className={styles.title}>Get In Touch</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className={styles.formCard}
+            >
+              <h2 className={styles.title}>
+                Get In <span className={styles.serifItalic}>Touch</span>
+              </h2>
 
-                  <form onSubmit={handleSubmit} className={styles.form} noValidate>
-                    <div className={styles.row2}>
-                      <div className={styles.field}>
-                        <LuUser className={styles.icon} />
-                        <input
-                          className={styles.control}
-                          type="text"
-                          value={formDetails.firstName}
-                          placeholder="First Name"
-                          autoComplete="given-name"
-                          onChange={(e) => onFormUpdate("firstName", e.target.value)}
-                          required
-                          maxLength={60}
-                          pattern="[A-Za-zÀ-ÿ' -]{1,60}"
-                          disabled={isSending}
-                        />
-                      </div>
-
-                      <div className={styles.field}>
-                        <LuUser className={styles.icon} />
-                        <input
-                          className={styles.control}
-                          type="text"
-                          value={formDetails.lastName}
-                          placeholder="Last Name"
-                          autoComplete="family-name"
-                          onChange={(e) => onFormUpdate("lastName", e.target.value)}
-                          required
-                          maxLength={60}
-                          pattern="[A-Za-zÀ-ÿ' -]{1,60}"
-                          disabled={isSending}
-                        />
-                      </div>
-                    </div>
-
-                    <div className={styles.row2}>
-                      <div className={styles.field}>
-                        <LuMail className={styles.icon} />
-                        <input
-                          className={styles.control}
-                          type="email"
-                          value={formDetails.email}
-                          placeholder="Email Address"
-                          autoComplete="email"
-                          onChange={(e) => onFormUpdate("email", e.target.value)}
-                          required
-                          maxLength={254}
-                          inputMode="email"
-                          disabled={isSending}
-                        />
-                      </div>
-
-                      <div className={styles.field}>
-                        <LuPhone className={styles.icon} />
-                        <input
-                          className={styles.control}
-                          type="tel"
-                          value={formDetails.phone}
-                          placeholder="Phone No."
-                          autoComplete="tel"
-                          onChange={(e) => onFormUpdate("phone", e.target.value)}
-                          maxLength={40}
-                          inputMode="tel"
-                          disabled={isSending}
-                        />
-                      </div>
-                    </div>
-
-                    <div className={styles.field}>
-                      <LuMessageSquare className={styles.icon} />
-                      <input
-                        className={styles.control}
-                        type="text"
-                        value={formDetails.subject}
-                        placeholder="Subject"
-                        onChange={(e) => onFormUpdate("subject", e.target.value)}
-                        maxLength={140}
-                        disabled={isSending}
-                      />
-                    </div>
-
-                    <div className={styles.field}>
-                      <LuMessageSquare className={styles.icon} />
-                      <textarea
-                        className={`${styles.control} ${styles.textarea}`}
-                        rows={6}
-                        value={formDetails.message}
-                        placeholder="Message"
-                        onChange={(e) => onFormUpdate("message", e.target.value)}
-                        required
-                        maxLength={4000}
-                        disabled={isSending}
-                      />
-                    </div>
-
-                    {/* Honeypot invisível */}
+              <form onSubmit={handleSubmit} className={styles.form} noValidate>
+                <div className={styles.row2}>
+                  <div className={styles.field}>
+                    <LuUser className={styles.icon} />
                     <input
+                      className={styles.control}
                       type="text"
-                      name="company"
-                      value={formDetails.hp}
-                      onChange={(e) => onFormUpdate("hp", e.target.value)}
-                      style={{ position: "absolute", left: "-5000px" }}
-                      tabIndex={-1}
-                      autoComplete="off"
-                      aria-hidden="true"
+                      value={formDetails.firstName}
+                      placeholder="First Name"
+                      aria-label="First name"
+                      autoComplete="given-name"
+                      onChange={(e) => onFormUpdate("firstName", e.target.value)}
+                      required
+                      maxLength={60}
+                      pattern="[A-Za-zÀ-ÿ' -]{1,60}"
+                      disabled={isSending}
                     />
+                  </div>
 
-                    <button className={styles.button} type="submit" disabled={isSending}>
-                      {isSending ? (
-                        <>
-                          <span className={styles.spinner} aria-hidden="true" />
-                          Enviando...
-                        </>
-                      ) : (
-                        <>
-                          <LuSend className={styles.btnIcon} />
-                          Send
-                        </>
-                      )}
-                    </button>
-
-                    {status.message && (
-                      <div
-                        className={`${styles.alert} ${status.success ? styles.alertSuccess : styles.alertError}`}
-                        role="status"
-                        aria-live="polite"
-                      >
-                        {status.success ? <LuCircleCheck /> : <LuCircleAlert />}
-                        <span>{status.message}</span>
-                      </div>
-                    )}
-                  </form>
+                  <div className={styles.field}>
+                    <LuUser className={styles.icon} />
+                    <input
+                      className={styles.control}
+                      type="text"
+                      value={formDetails.lastName}
+                      placeholder="Last Name"
+                      aria-label="Last name"
+                      autoComplete="family-name"
+                      onChange={(e) => onFormUpdate("lastName", e.target.value)}
+                      required
+                      maxLength={60}
+                      pattern="[A-Za-zÀ-ÿ' -]{1,60}"
+                      disabled={isSending}
+                    />
+                  </div>
                 </div>
-              )}
-            </TrackVisibility>
+
+                <div className={styles.row2}>
+                  <div className={styles.field}>
+                    <LuMail className={styles.icon} />
+                    <input
+                      className={styles.control}
+                      type="email"
+                      value={formDetails.email}
+                      placeholder="Email Address"
+                      aria-label="Email address"
+                      autoComplete="email"
+                      onChange={(e) => onFormUpdate("email", e.target.value)}
+                      required
+                      maxLength={254}
+                      inputMode="email"
+                      disabled={isSending}
+                    />
+                  </div>
+
+                  <div className={styles.field}>
+                    <LuPhone className={styles.icon} />
+                    <input
+                      className={styles.control}
+                      type="tel"
+                      value={formDetails.phone}
+                      placeholder="Phone No."
+                      aria-label="Phone number"
+                      autoComplete="tel"
+                      onChange={(e) => onFormUpdate("phone", e.target.value)}
+                      maxLength={40}
+                      inputMode="tel"
+                      disabled={isSending}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.field}>
+                  <LuMessageSquare className={styles.icon} />
+                  <input
+                    className={styles.control}
+                    type="text"
+                    value={formDetails.subject}
+                    placeholder="Subject"
+                    aria-label="Subject"
+                    onChange={(e) => onFormUpdate("subject", e.target.value)}
+                    maxLength={140}
+                    disabled={isSending}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <LuMessageSquare className={styles.icon} />
+                  <textarea
+                    className={`${styles.control} ${styles.textarea}`}
+                    rows={6}
+                    value={formDetails.message}
+                    placeholder="Message"
+                    aria-label="Message"
+                    onChange={(e) => onFormUpdate("message", e.target.value)}
+                    required
+                    maxLength={4000}
+                    disabled={isSending}
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  name="company"
+                  value={formDetails.hp}
+                  onChange={(e) => onFormUpdate("hp", e.target.value)}
+                  style={{ position: "absolute", left: "-5000px" }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
+                <button className={styles.button} type="submit" disabled={isSending}>
+                  {isSending ? (
+                    <>
+                      <span className={styles.spinner} aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <LuSend className={styles.btnIcon} />
+                      Send
+                    </>
+                  )}
+                </button>
+
+                {status.message && (
+                  <div
+                    className={`${styles.alert} ${status.success ? styles.alertSuccess : styles.alertError}`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {status.success ? <LuCircleCheck /> : <LuCircleAlert />}
+                    <span>{status.message}</span>
+                  </div>
+                )}
+              </form>
+            </motion.div>
           </Col>
         </Row>
       </Container>

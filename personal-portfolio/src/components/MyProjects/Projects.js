@@ -2,62 +2,60 @@ import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { Container, Row, Col, Form, InputGroup } from "react-bootstrap";
 import { ProjectCard } from "../ProjectCard/ProjectCard";
 import "animate.css";
-import TrackVisibility from "react-on-screen";
 import Fuse from "fuse.js";
 import { LuSearch, LuX, LuTag, LuCode, LuServer, LuLayers, LuShield, LuFlaskConical, LuSparkles } from "react-icons/lu";
 import styles from "./Projects.module.css";
-import colorSharp2 from "../../assets/img/color-sharp2.png";
 
 /** Project images import */
 
-import pokemon from "../../assets/img/pokemon.png";
-import naruto from "../../assets/img/naruto.png";
-import food from "../../assets/img/food.png";
-import premier from "../../assets/img/premier.png";
-import people from "../../assets/img/people.png";
+import pokemon from "../../assets/img/webp/pokemon.webp";
+import naruto from "../../assets/img/webp/naruto.webp";
+import food from "../../assets/img/webp/food.webp";
+import premier from "../../assets/img/webp/premier.webp";
+import people from "../../assets/img/webp/people.webp";
 
 /** >>> 1) DADOS E OPTIONS FORA DO COMPONENTE (referência estável) */
 const PROJECTS = [
 
   { //#1
-    title: "PokeCards", 
-    description: "Fullstack app & Datascraping", 
-    imgUrl: pokemon, 
-    category: "Fullstack", 
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "data scraping", "pokemon", "full stack", "vite"], 
-    repoUrl: "https://github.com/lincolnsantiago07/PokeCards" 
+    title: "PokeCards",
+    description: "Fullstack app & Datascraping",
+    imgUrl: pokemon,
+    category: "Fullstack",
+    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "data scraping", "pokemon", "full stack", "vite"],
+    repoUrl: "https://github.com/lincolnsantiago07/PokeCards"
   },
   { //#2
-    title: "Naruto CRUD", 
-    description: "CRUD & API Rest", 
-    imgUrl: naruto, 
-    category: "Back-end", 
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "naruto"], 
-    repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas"  
+    title: "Naruto CRUD",
+    description: "CRUD & API Rest",
+    imgUrl: naruto,
+    category: "Back-end",
+    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "naruto"],
+    repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas"
   },
   { //#3
-    title: "Food CRUD", 
-    description: "CRUD & API Rest", 
-    imgUrl: food, 
-    category: "Back-end", 
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "food", "mvc"], 
-    repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot"  
+    title: "Food CRUD",
+    description: "CRUD & API Rest",
+    imgUrl: food,
+    category: "Back-end",
+    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "food", "mvc"],
+    repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot"
   },
   { //#5
-    title: "People CRUD", 
-    description: "CRUD & API Rest", 
-    imgUrl: people, 
-    category: "Back-end", 
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "people"], 
-    repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot" 
+    title: "People CRUD",
+    description: "CRUD & API Rest",
+    imgUrl: people,
+    category: "Back-end",
+    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "people"],
+    repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot"
   },
   { //#6
-    title: "Premier League", 
-    description: "Fullstack app & Datascraping", 
-    imgUrl: premier, 
-    category: "Fullstack", 
+    title: "Premier League",
+    description: "Fullstack app & Datascraping",
+    imgUrl: premier,
+    category: "Fullstack",
     tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "data scraping", "premier", "full stack"],
-    repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website" 
+    repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website"
   },
 ];
 
@@ -188,107 +186,105 @@ export const Projects = () => {
     <section className={styles.section} id="projects">
       <Container>
         <Row>
-          <Col xs={12}>
-            <TrackVisibility>
-              {({ isVisible }) => (
-                <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                  <h2 className={styles.title}>Projects</h2>
-                  <p className={styles.description}>
-                    Explore my work by category or use the search function :)
-                  </p>
+          <Col xs={12} lg={4}>
+            {/* Sticky Header and Search Area */}
+            <div className={styles.stickyHeader}>
+              <div className="animate__animated animate__fadeIn">
+                <h2 className={styles.title}>Projects</h2>
+                <p className={styles.description}>
+                  Explore my work by category or use the search map.
+                </p>
 
-                  {/* 🔎 Busca + chips */}
-                  <div className={styles.searchBarWrap}>
-                    <Form onSubmit={handleSubmit} className={styles.searchForm} autoComplete="off">
-                      <InputGroup className={styles.searchGroup}>
-                        <InputGroup.Text className={styles.searchIcon} aria-label="search">
-                          <LuSearch />
-                        </InputGroup.Text>
-                        <Form.Control
-                          ref={inputRef}
-                          value={term}
-                          onChange={(e) => { setTerm(e.target.value); setShowSug(true); }}
-                          onFocus={() => term && setShowSug(true)}
-                          onKeyDown={onInputKeyDown}
-                          placeholder="Search by name, tag, or category"
-                          className={styles.searchInput}
-                        />
-                        {!term && <span className={styles.kbdHint}><kbd>/</kbd></span>}
-                        {(term || selectedCategory !== "All") && (
-                          <button type="button" className={styles.clearBtn} onClick={clearAll} aria-label="Limpar filtros">
-                            <LuX />
-                          </button>
-                        )}
-                      </InputGroup>
-
-                      {showSug && suggestions.length > 0 && (
-                        <div className={styles.suggestions}>
-                          {suggestions.map((s, i) => {
-                            const Left = s.type === "category" ? LuTag : LuSearch;
-                            return (
-                              <button
-                                type="button"
-                                key={`${s.type}-${s.payload}-${i}`}
-                                className={`${styles.suggestionItem} ${i === activeSug ? styles.suggestionActive : ""}`}
-                                onMouseEnter={() => setActiveSug(i)}
-                                onClick={() => handleSelectSuggestion(s)}
-                              >
-                                <Left className={styles.suggestionIcon} />
-                                <span>{s.label}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </Form>
-
-                    <div className={styles.categoryChips}>
-                      {CATEGORIES.map((c) => {
-                        const Icon = CAT_ICON[c];
-                        return (
-                          <button
-                            key={c}
-                            onClick={() => setSelectedCategory(c)}
-                            className={`${styles.chip} ${selectedCategory === c ? styles.chipActive : ""}`}
-                          >
-                            <Icon className={styles.chipIcon} />
-                            {c}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className={styles.resultBar}>
-                      <span className={styles.resultCount}>
-                        {filtered.length} project{filtered.length !== 1 ? "s" : ""}
-                      </span>
+                <div className={styles.searchBarWrap}>
+                  <Form onSubmit={handleSubmit} className={styles.searchForm} autoComplete="off">
+                    <InputGroup className={styles.searchGroup}>
+                      <InputGroup.Text className={styles.searchIcon} aria-label="search">
+                        <LuSearch />
+                      </InputGroup.Text>
+                      <Form.Control
+                        ref={inputRef}
+                        value={term}
+                        onChange={(e) => { setTerm(e.target.value); setShowSug(true); }}
+                        onFocus={() => term && setShowSug(true)}
+                        onKeyDown={onInputKeyDown}
+                        placeholder="Search tags..."
+                        aria-label="Search projects by name, tag or category"
+                        className={styles.searchInput}
+                      />
+                      {!term && <span className={styles.kbdHint}><kbd>/</kbd></span>}
                       {(term || selectedCategory !== "All") && (
-                        <button className={styles.resetInline} onClick={clearAll}>
-                          Clear filters
+                        <button type="button" className={styles.clearBtn} onClick={clearAll} aria-label="Clear search and filters">
+                          <LuX />
                         </button>
                       )}
-                    </div>
+                    </InputGroup>
+
+                    {showSug && suggestions.length > 0 && (
+                      <div className={styles.suggestions}>
+                        {suggestions.map((s, i) => {
+                          const Left = s.type === "category" ? LuTag : LuSearch;
+                          return (
+                            <button
+                              type="button"
+                              key={`${s.type}-${s.payload}-${i}`}
+                              className={`${styles.suggestionItem} ${i === activeSug ? styles.suggestionActive : ""}`}
+                              onMouseEnter={() => setActiveSug(i)}
+                              onClick={() => handleSelectSuggestion(s)}
+                            >
+                              <Left className={styles.suggestionIcon} />
+                              <span>{s.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </Form>
+
+                  <div className={styles.categoryChips}>
+                    {CATEGORIES.map((c) => {
+                      const Icon = CAT_ICON[c];
+                      return (
+                        <button
+                          key={c}
+                          onClick={() => setSelectedCategory(c)}
+                          aria-pressed={selectedCategory === c}
+                          className={`${styles.chip} ${selectedCategory === c ? styles.chipActive : ""}`}
+                        >
+                          <Icon className={styles.chipIcon} />
+                          {c}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  {/* Grid de projetos */}
-                  <div className={isVisible ? "animate__animated animate__slideInUp" : ""}>
-                    <Row className={styles.gridRow}>
-                      {filtered.map((project, index) => (
-                        <ProjectCard key={index} {...project} />
-                      ))}
-                      {filtered.length === 0 && (
-                        <p className={styles.emptyState}>Nothing found. Try another term or category.</p>
-                      )}
-                    </Row>
+                  <div className={styles.resultBar}>
+                    <span className={styles.resultCount}>
+                      {filtered.length} project{filtered.length !== 1 ? "s" : ""}
+                    </span>
+                    {(term || selectedCategory !== "All") && (
+                      <button className={styles.resetInline} onClick={clearAll}>
+                        Clear filters
+                      </button>
+                    )}
                   </div>
                 </div>
+              </div>
+            </div>
+          </Col>
+
+          <Col xs={12} lg={8}>
+            {/* Scrolling Grid */}
+            <div className={styles.gridRow}>
+              {filtered.map((project, index) => (
+                <ProjectCard key={index} {...project} index={index} />
+              ))}
+              {filtered.length === 0 && (
+                <p className={styles.emptyState}>Nothing found. Try another term or category.</p>
               )}
-            </TrackVisibility>
+            </div>
           </Col>
         </Row>
       </Container>
-
-      <img className={styles.bgRight} src={colorSharp2} alt="" />
     </section>
   );
 };

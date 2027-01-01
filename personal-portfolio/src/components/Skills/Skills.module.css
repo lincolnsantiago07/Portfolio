@@ -1,114 +1,228 @@
-.section {
-  padding: 10 0 50px 0;
+/* ===== Sticky Scroll Section ===== */
+.scrollSection {
   position: relative;
-  background: radial-gradient(1200px 600px at 50% -10%, #3b2c6e33, transparent 60%), #0d0d0d;
+  /* Provides scrolling height (e.g. 3 screens tall) for the effect to happen over */
+  height: 300vh;
+  z-index: 1;
 }
 
-.box {
-  background: rgba(21, 21, 21, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  border-radius: 64px;
-  text-align: center;
-  padding: 60px 50px;
-  margin-top: -60px;
+.stickyContainer {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* ===== Left Column ===== */
+.leftContent {
+  padding-right: 40px;
 }
 
 .title {
-  color: #ffeaea;
-  font-size: 45px;
+  color: var(--text-main);
+  font-size: clamp(36px, 5vw, 64px);
   font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+
+.serifItalic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .description {
-  color: #B8B8B8;
-  font-size: 18px;
-  letter-spacing: 0.8px;
-  line-height: 1.5em;
-  margin: 14px 0 75px 0;
+  color: var(--text-muted);
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.7;
+  font-weight: 400;
+  margin-bottom: 40px;
 }
 
-.slider {
-  width: 80%;
-  margin: 0 auto;
+/* ===== Scroll Indicator ===== */
+.scrollIndicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent-pink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.scrollMouse {
+  width: 24px;
+  height: 36px;
+  border: 2px solid var(--accent-pink);
+  border-radius: 20px;
   position: relative;
 }
 
-/* ====== novos estilos p/ o gauge ====== */
-.item {
-  display: flex;
-  justify-content: center;
-}
-
-.gaugeWrap {
-  text-align: center;
-}
-
-.gauge {
-  display: block;
-  margin: 0 auto 8px auto;
-}
-
-.percent {
-  font-weight: 800;
-  font-size: 28px;
-  fill: #fff;            /* cor do texto dentro do SVG */
-}
-
-.itemLabel {
-  margin-top: 10px;
-  font-size: 16px;
-  color: #cfcfcf;
-}
-
-/* imagem decorativa de fundo */
-.bgLeft {
-  top: 28%;
+.scrollMouse::before {
+  content: '';
   position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  background: var(--accent-pink);
+  border-radius: 4px;
+  animation: scrollWheel 2s infinite cubic-bezier(0.15, 0.41, 0.69, 0.94);
+}
+
+@keyframes scrollWheel {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+}
+
+/* ===== Right Column / Horizontal Cards ===== */
+.overflowHidden {
+  overflow: hidden;
+}
+
+.skillsListHorizontal {
+  display: flex;
+  gap: 30px;
+  padding: 40px 0;
+  width: max-content;
+}
+
+.skillCardHorizontal {
+  width: 320px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 30px 24px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.skillCardHorizontal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  width: 40%;
-  z-index: -4;
+  background: var(--accent-gradient-soft);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
-/* ====== botões de navegação ====== */
-.navBtn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+.skillCardHorizontal:hover::before {
+  opacity: 1;
+}
+
+.skillCardHorizontal:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 60, 170, 0.3);
+  box-shadow:
+    0 12px 40px rgba(255, 60, 170, 0.15),
+    0 0 20px rgba(255, 60, 170, 0.05);
+}
+
+.skillHeader {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-  transition: background 0.3s ease, transform 0.2s ease;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
 }
 
-.navBtn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateY(-50%) scale(1.05);
+.skillName {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
 }
 
-.navBtn svg {
-  color: #fff;
-  width: 22px;
-  height: 22px;
+.skillPercent {
+  color: var(--accent-pink);
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.left  { left: 8px;  }
-.right { right: 8px; }
+.skillBarBg {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
 
-/* Responsivo */
-@media (max-width: 576px) {
-  .percent { font-size: 24px; }
-  .itemLabel { font-size: 15px; }
+.skillBarFill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 10px;
+  box-shadow: 0 0 10px var(--accent-pink-glow);
+  position: relative;
+}
+
+.skillBarFill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  box-shadow: 0 0 12px var(--accent-pink-glow);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991.98px) {
+  .leftContent {
+    padding-right: 0;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .scrollIndicator {
+    justify-content: center;
+  }
+
+  .skillCardHorizontal {
+    width: 280px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .scrollSection {
+    height: 400vh;
+    /* Needs more scroll room on mobile */
+  }
+
+  .skillCardHorizontal {
+    width: 260px;
+    padding: 24px 20px;
+  }
 }

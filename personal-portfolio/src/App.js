@@ -1,4 +1,5 @@
 import { BrowserRouter } from "react-router-dom";
+import { ReactLenis } from 'lenis/react';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { NavBar } from "./components/NavBar/NavBar";
@@ -10,16 +11,18 @@ import { Footer } from "./components/Footer/Footer";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter basename="/Portfolio">
-        <NavBar />
-        <Banner />
-        <Skills />
-        <Projects />
-        <Contact />
-        <Footer />
-      </BrowserRouter>
-    </div>
+    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothTouch: true }}>
+      <div className="App">
+        <BrowserRouter basename="/Portfolio">
+          <NavBar />
+          <Banner />
+          <Skills />
+          <Projects />
+          <Contact />
+          <Footer />
+        </BrowserRouter>
+      </div>
+    </ReactLenis>
   );
 }
 

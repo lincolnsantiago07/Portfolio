@@ -36,6 +36,8 @@ jobs:
         env:
           REACT_APP_API_URL: https://portfolio-jwuj.onrender.com
           CI: false
+          # Corta ~4,9 MB de source maps do deploy e evita expor o código-fonte
+          GENERATE_SOURCEMAP: "false"
         run: npm run build
 
       - name: Disable Jekyll

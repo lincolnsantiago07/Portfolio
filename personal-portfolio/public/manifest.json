@@ -1,10 +1,11 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Lincoln Santiago",
+  "name": "Lincoln Santiago — Web Developer & Data Portfolio",
+  "description": "Portfolio of Lincoln Santiago — fullstack developer working with Java, Spring Boot, React and data automation.",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "48x48 32x32 24x24 16x16",
       "type": "image/x-icon"
     },
     {
@@ -19,7 +20,8 @@
     }
   ],
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#06060e",
+  "background_color": "#06060e"
 }

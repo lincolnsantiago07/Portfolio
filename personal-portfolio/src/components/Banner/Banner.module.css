@@ -1,119 +1,198 @@
 /* ===== Banner ===== */
 .banner {
-  margin-top: 0;
-  padding: 260px 0 150px 0;
-  background-image: url('../../assets/img/banner-bg.png');
-  background-position: top center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  padding: 180px 0 100px 0;
   position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  z-index: 1;
+}
+
+/* ===== Ambient glow behind hero ===== */
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(255, 60, 170, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== Particles Background ===== */
+.particlesContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  /* protege contra bleed/overflow horizontal */
-  overflow-x: clip;
 }
 
-/* ===== Textos ===== */
-.tagline {
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  padding: 8px 10px;
-  background: linear-gradient(90.21deg, rgba(170, 54, 124, 0.5) -5.91%, rgba(74, 47, 189, 0.5) 111.58%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: #ffeaea;
-  font-size: clamp(12px, 2.4vw, 20px);
-  margin-bottom: 16px;
-  display: inline-block;
+/* ===== Status Pill ===== */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 60, 170, 0.05);
+  border: 1px solid rgba(255, 60, 170, 0.15);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 32px;
 }
 
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-pink);
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulseDot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background-color: rgba(255, 60, 170, 0.4);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ===== Typography ===== */
 .title {
-  font-size: clamp(28px, 6.2vw, 65px);
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  line-height: 1.05;
-  margin-bottom: 20px;
-  display: block;
-  color: rgb(253, 235, 235);
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  color: var(--text-main);
+}
+
+.serifItalic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .description {
-  color: #B8B8B8;
-  font-size: clamp(14px, 2.4vw, 18px);
-  letter-spacing: 0.8px;
-  line-height: 1.5;
-  width: min(96%, 52ch);
+  color: var(--text-muted);
+  font-size: clamp(16px, 2.5vw, 20px);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  font-weight: 400;
 }
 
-/* ===== CTA ===== */
-.cta {
-  color: #fff;
-  font-weight: 700;
-  padding-top: 30px;
-  font-size: clamp(16px, 2.6vw, 20px);
-  margin-top: 50px;
-  letter-spacing: 0.8px;
-  text-decoration: none;
+/* ===== CTAs ===== */
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-  /* mantém texto + ícone na mesma linha */
+.primaryCta {
+  background: var(--accent-gradient);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 20px rgba(255, 60, 170, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.primaryCta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.primaryCta:hover::before {
+  left: 100%;
+}
+
+.primaryCta:hover {
+  box-shadow: 0 6px 30px rgba(255, 60, 170, 0.5);
+  transform: translateY(-2px);
+  color: #fff;
+  text-decoration: none;
+}
+
+.secondaryCta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 14px 20px;
+  transition: all 0.3s ease;
 }
 
 .ctaIcon {
-  /* garante que o SVG não quebre linha, mesmo com estilos globais */
-  display: inline-block;
-  line-height: 1;
-  transition: transform 0.3s ease-in-out;
+  transition: transform 0.3s ease;
 }
 
-/* animação mais suave usando transform */
-.cta:hover .ctaIcon {
-  transform: translateX(10px);
+.secondaryCta:hover {
+  color: var(--accent-pink);
+  text-decoration: none;
 }
 
-/* ===== Imagem com animação flutuante ===== */
-.headerImg {
-  animation: updown 3s linear infinite;
-  max-width: 100%;
-  height: auto;
+.secondaryCta:hover .ctaIcon {
+  transform: translateX(4px);
 }
 
-/* ===== Typewriter =====
-   Reserva espaço, mas nunca maior que 60vw pra não “empurrar” a página. */
-.txtRotate {
-  display: inline-block;
-  white-space: nowrap;
-  min-width: min(15ch, 60vw);
-  max-width: 100%;
-}
-
-.wrap {
-  display: inline-block;
-  white-space: nowrap;
-  border-right: 0.08em solid #666;
-  animation: blink-caret 1s step-end infinite;
-}
-
-/* ===== Keyframes ===== */
-@keyframes updown {
-  0%   { transform: translateY(-20px); }
-  50%  { transform: translateY(20px); }
-  100% { transform: translateY(-20px); }
-}
-
-@keyframes blink-caret {
-  0%, 100% { border-color: transparent; }
-  50%      { border-color: #666; }
-}
-
-/* ===== Responsivo extra ===== */
-@media (max-width: 991.98px) {        /* < lg */
-  .banner { padding: 200px 0 120px; }
-}
-
-@media (max-width: 575.98px) {        /* xs */
-  .banner { padding: 160px 0 100px; }
-  .cta { margin-top: 32px; }
-  /* Se ainda “beliscar” a lateral, reduz um pouco a reserva */
-  .txtRotate { min-width: min(12ch, 70vw); }
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .banner {
+    padding: 140px 0 80px 0;
+  }
 }
