@@ -253,7 +253,9 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: rgba(8, 17, 28, 0.16);
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(12, 22, 36, 0.55) 3%, rgba(12, 22, 36, 0) 11%),
+    rgba(8, 17, 28, 0.16);
 }
 
 /* =====================================================================
@@ -317,6 +319,15 @@
 
   .scene::before {
     background:
+      /* topo: funde a cena no fundo do herói (sem corte horizontal) */
+      linear-gradient(
+        180deg,
+        var(--bg) 0%,
+        rgba(12, 22, 36, 0.7) 3%,
+        rgba(12, 22, 36, 0.22) 6%,
+        rgba(12, 22, 36, 0) 10%
+      ),
+      /* lateral: cobre a coluna de texto e abre para revelar o farol */
       linear-gradient(
         90deg,
         rgba(8, 17, 28, 0.94) 0%,
@@ -324,12 +335,6 @@
         rgba(8, 17, 28, 0.64) 50%,
         rgba(8, 17, 28, 0.2) 62%,
         rgba(8, 17, 28, 0) 72%
-      ),
-      linear-gradient(
-        180deg,
-        var(--bg) 0%,
-        rgba(12, 22, 36, 0.28) 9%,
-        rgba(12, 22, 36, 0) 28%
       ),
       rgba(8, 17, 28, 0.1);
   }

@@ -99,6 +99,28 @@
   color: var(--ink-muted);
 }
 
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+
+.stackItem {
+  padding: 4px 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-text);
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  white-space: nowrap;
+}
+
 /* Hover só em dispositivos com mouse (evita "hover grudado" no toque) */
 @media (hover: hover) and (pointer: fine) {
   .cardLink:hover .card {

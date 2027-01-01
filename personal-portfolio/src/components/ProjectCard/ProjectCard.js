@@ -8,6 +8,7 @@ export const ProjectCard = ({
   imgUrl,
   repoUrl,
   category,
+  stack = [],
   distance = 16,
 }) => {
   return (
@@ -24,7 +25,7 @@ export const ProjectCard = ({
             <img
               className={styles.image}
               src={imgUrl}
-              alt={`${title} — ${description} project preview`}
+              alt={`${title} — pixel art cover`}
               width={960}
               height={600}
               loading="lazy"
@@ -41,6 +42,15 @@ export const ProjectCard = ({
               </span>
             </div>
             <p className={styles.subtitle}>{description}</p>
+            {stack.length > 0 && (
+              <ul className={styles.stack} aria-label={`${title} stack`}>
+                {stack.map((item) => (
+                  <li key={item} className={styles.stackItem}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </article>
       </a>

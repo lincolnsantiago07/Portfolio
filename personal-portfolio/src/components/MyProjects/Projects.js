@@ -9,20 +9,21 @@ import styles from "./Projects.module.css";
 
 /** Project images import */
 
-import pokemon from "../../assets/img/webp/pokemon.webp";
-import naruto from "../../assets/img/webp/naruto.webp";
-import food from "../../assets/img/webp/food.webp";
-import premier from "../../assets/img/webp/premier.webp";
-import people from "../../assets/img/webp/people.webp";
+import pokecards from "../../assets/img/webp/pokecards.webp";
+import ninjaRegistry from "../../assets/img/webp/ninja-registry.webp";
+import pantryApi from "../../assets/img/webp/pantry-api.webp";
+import peopleDirectory from "../../assets/img/webp/people-directory.webp";
+import premierLeague from "../../assets/img/webp/premier-league.webp";
 
 /** >>> 1) DADOS E OPTIONS FORA DO COMPONENTE (referência estável) */
 const PROJECTS = [
   {
     // #1
-    title: "PokeCards",
-    description: "Fullstack app & Datascraping",
-    imgUrl: pokemon,
+    title: "PokéCards",
+    description: "Fullstack card catalog with data scraping",
+    imgUrl: pokecards,
     category: "Fullstack",
+    stack: ["Java", "Spring Boot", "Vite"],
     tags: [
       "spring boot",
       "api",
@@ -32,6 +33,7 @@ const PROJECTS = [
       "crud",
       "data scraping",
       "pokemon",
+      "pokecards",
       "full stack",
       "vite",
     ],
@@ -39,37 +41,72 @@ const PROJECTS = [
   },
   {
     // #2
-    title: "Naruto CRUD",
-    description: "CRUD & API Rest",
-    imgUrl: naruto,
+    title: "Ninja Registry",
+    description: "Ninja registry REST API & CRUD",
+    imgUrl: ninjaRegistry,
     category: "Back-end",
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "naruto"],
+    stack: ["Java", "Spring Boot", "PostgreSQL"],
+    tags: [
+      "spring boot",
+      "api",
+      "rest",
+      "java",
+      "postgresql",
+      "crud",
+      "naruto",
+      "ninja",
+      "registry",
+    ],
     repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas",
   },
   {
     // #3
-    title: "Food CRUD",
-    description: "CRUD & API Rest",
-    imgUrl: food,
+    title: "Pantry API",
+    description: "Food inventory REST API & CRUD",
+    imgUrl: pantryApi,
     category: "Back-end",
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "food", "mvc"],
+    stack: ["Java", "Spring Boot", "MVC"],
+    tags: [
+      "spring boot",
+      "api",
+      "rest",
+      "java",
+      "postgresql",
+      "crud",
+      "food",
+      "pantry",
+      "mvc",
+      "comida",
+    ],
     repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot",
   },
   {
-    // #5
-    title: "People CRUD",
-    description: "CRUD & API Rest",
-    imgUrl: people,
+    // #4
+    title: "People Directory",
+    description: "User directory REST API & CRUD",
+    imgUrl: peopleDirectory,
     category: "Back-end",
-    tags: ["spring boot", "api", "rest", "java", "postgresql", "crud", "people"],
+    stack: ["Java", "Spring Boot", "PostgreSQL"],
+    tags: [
+      "spring boot",
+      "api",
+      "rest",
+      "java",
+      "postgresql",
+      "crud",
+      "people",
+      "directory",
+      "usuario",
+    ],
     repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot",
   },
   {
-    // #6
-    title: "Premier League",
-    description: "Fullstack app & Datascraping",
-    imgUrl: premier,
+    // #5
+    title: "Premier League Hub",
+    description: "Football dashboard with data scraping",
+    imgUrl: premierLeague,
     category: "Fullstack",
+    stack: ["Java", "Spring Boot", "Data scraping"],
     tags: [
       "spring boot",
       "api",
@@ -79,6 +116,7 @@ const PROJECTS = [
       "crud",
       "data scraping",
       "premier",
+      "football",
       "full stack",
     ],
     repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website",
