@@ -4,6 +4,7 @@ import { ProjectCard } from "../ProjectCard/ProjectCard";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
 import { Reveal } from "../Reveal/Reveal";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useProjectRepos } from "../../hooks/useProjectRepos";
 import Fuse from "fuse.js";
 import styles from "./Projects.module.css";
 
@@ -37,7 +38,9 @@ const PROJECTS = [
       "full stack",
       "vite",
     ],
-    repoUrl: "https://github.com/lincolnsantiago07/PokeCards",
+    repoId: 1056316510,
+    repoName: "Poke-Cards-Tracker",
+    repoUrl: "https://github.com/lincolnsantiago07/Poke-Cards-Tracker",
   },
   {
     // #2
@@ -57,6 +60,8 @@ const PROJECTS = [
       "ninja",
       "registry",
     ],
+    repoId: 1050181081,
+    repoName: "CadastroDeNinjas",
     repoUrl: "https://github.com/lincolnsantiago07/CadastroDeNinjas",
   },
   {
@@ -78,6 +83,8 @@ const PROJECTS = [
       "mvc",
       "comida",
     ],
+    repoId: 1042680085,
+    repoName: "Cadastro-comida-spring-boot",
     repoUrl: "https://github.com/lincolnsantiago07/Cadastro-comida-spring-boot",
   },
   {
@@ -98,6 +105,8 @@ const PROJECTS = [
       "directory",
       "usuario",
     ],
+    repoId: 1039309799,
+    repoName: "cadastro-usuario-spring-boot",
     repoUrl: "https://github.com/lincolnsantiago07/cadastro-usuario-spring-boot",
   },
   {
@@ -119,6 +128,8 @@ const PROJECTS = [
       "football",
       "full stack",
     ],
+    repoId: 1052423913,
+    repoName: "Premier-League-Website",
     repoUrl: "https://github.com/lincolnsantiago07/Premier-League-Website",
   },
 ];
@@ -138,10 +149,11 @@ const FUSE_OPTIONS = {
   threshold: 0.35,
   ignoreLocation: true,
   keys: [
-    { name: "title", weight: 0.55 },
-    { name: "category", weight: 0.2 },
-    { name: "description", weight: 0.15 },
+    { name: "title", weight: 0.5 },
+    { name: "category", weight: 0.18 },
+    { name: "description", weight: 0.14 },
     { name: "tags", weight: 0.1 },
+    { name: "repoName", weight: 0.08 },
   ],
 };
 
@@ -161,8 +173,15 @@ export const Projects = () => {
   const inputRef = useRef(null);
   const isWide = useMediaQuery("(min-width: 768px)");
 
-  /** >>> 2) FUSE ESTÁVEL (uma vez só) */
-  const fuse = useMemo(() => new Fuse(PROJECTS, FUSE_OPTIONS), []);
+  /** >>> 1.5) REPOS ATUAIS DO GITHUB (nome/link resolvidos pelo ID do repo) */
+  const projects = useProjectRepos(PROJECTS);
+  const resolvedById = useMemo(
+    () => Object.fromEntries(projects.map((p) => [p.repoId, p])),
+    [projects]
+  );
+
+  /** >>> 2) FUSE (reindexa quando os nomes de repo chegam do GitHub) */
+  const fuse = useMemo(() => new Fuse(projects, FUSE_OPTIONS), [projects]);
   const catFuse = useMemo(
     () =>
       new Fuse(CATEGORIES.filter((c) => c !== "All"), {
@@ -204,17 +223,17 @@ export const Projects = () => {
 
   // ---------- lista filtrada ----------
   const filtered = useMemo(() => {
-    const byText = term.trim() ? fuse.search(term).map((r) => r.item) : PROJECTS;
+    const byText = term.trim() ? fuse.search(term).map((r) => r.item) : projects;
 
     const byCat =
       selectedCategory === "All" ? byText : byText.filter((p) => p.category === selectedCategory);
 
     if (term.trim() && byCat.length === 0) {
       const cat = matchCategoryByText(term);
-      if (cat) return PROJECTS.filter((p) => p.category === cat);
+      if (cat) return projects.filter((p) => p.category === cat);
     }
     return byCat;
-  }, [term, selectedCategory, fuse, matchCategoryByText]);
+  }, [term, selectedCategory, fuse, matchCategoryByText, projects]);
 
   // ---------- handlers ----------
   const handleSelectSuggestion = (sug) => {
@@ -425,7 +444,7 @@ export const Projects = () => {
                 {filtered.map((project, index) => (
                   <ProjectCard
                     key={project.title}
-                    {...project}
+                    {...(resolvedById[project.repoId] || project)}
                     distance={isWide ? (index % 2 === 0 ? 10 : 22) : 8}
                   />
                 ))}

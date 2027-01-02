@@ -7,6 +7,7 @@ export const ProjectCard = ({
   description,
   imgUrl,
   repoUrl,
+  repoName,
   category,
   stack = [],
   distance = 16,
@@ -42,6 +43,12 @@ export const ProjectCard = ({
               </span>
             </div>
             <p className={styles.subtitle}>{description}</p>
+            {repoName && (
+              <p className={styles.repo} title={repoUrl}>
+                <span className={styles.repoLabel}>repo</span>
+                <span className={styles.repoName}>{repoName}</span>
+              </p>
+            )}
             {stack.length > 0 && (
               <ul className={styles.stack} aria-label={`${title} stack`}>
                 {stack.map((item) => (
