@@ -2,7 +2,7 @@
    PixelSea — cena do herói em camadas
    Animações em passos (steps) com deslocamentos inteiros na grade de
    pixels: a arte nunca sai do grid (sem borrão de antialiasing).
-   Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
+   Desligado quando o <html> recebe .motion-off (botão no menu).
    ===================================================================== */
 .sea {
   display: block;
@@ -213,52 +213,50 @@
   }
 }
 
-/* ===== Reduced motion (o override ?motion=full adiciona .force-motion no html) ===== */
-@media (prefers-reduced-motion: reduce) {
-  :global(html:not(.force-motion)) .twinkleA,
-  :global(html:not(.force-motion)) .twinkleB,
-  :global(html:not(.force-motion)) .glintA,
-  :global(html:not(.force-motion)) .glintB,
-  :global(html:not(.force-motion)) .driftFar,
-  :global(html:not(.force-motion)) .driftNear,
-  :global(html:not(.force-motion)) .gulls,
-  :global(html:not(.force-motion)) .waves,
-  :global(html:not(.force-motion)) .bob,
-  :global(html:not(.force-motion)) .reflections,
-  :global(html:not(.force-motion)) .lamp,
-  :global(html:not(.force-motion)) .beamSweep,
-  :global(html:not(.force-motion)) .beamRight {
-    animation: none;
-  }
+/* ===== Movimento desligado (classe .motion-off no html) ===== */
+:global(html.motion-off) .twinkleA,
+:global(html.motion-off) .twinkleB,
+:global(html.motion-off) .glintA,
+:global(html.motion-off) .glintB,
+:global(html.motion-off) .driftFar,
+:global(html.motion-off) .driftNear,
+:global(html.motion-off) .gulls,
+:global(html.motion-off) .waves,
+:global(html.motion-off) .bob,
+:global(html.motion-off) .reflections,
+:global(html.motion-off) .lamp,
+:global(html.motion-off) .beamSweep,
+:global(html.motion-off) .beamRight {
+  animation: none;
+}
 
-  :global(html:not(.force-motion)) .twinkleA,
-  :global(html:not(.force-motion)) .twinkleB,
-  :global(html:not(.force-motion)) .lamp {
-    opacity: 1;
-  }
+:global(html.motion-off) .twinkleA,
+:global(html.motion-off) .twinkleB,
+:global(html.motion-off) .lamp {
+  opacity: 1;
+}
 
-  :global(html:not(.force-motion)) .glintA {
-    opacity: 0.85;
-  }
+:global(html.motion-off) .glintA {
+  opacity: 0.85;
+}
 
-  :global(html:not(.force-motion)) .glintB {
-    opacity: 0.35;
-  }
+:global(html.motion-off) .glintB {
+  opacity: 0.35;
+}
 
-  :global(html:not(.force-motion)) .reflections {
-    opacity: 0.9;
-    transform: none;
-  }
+:global(html.motion-off) .reflections {
+  opacity: 0.9;
+  transform: none;
+}
 
-  :global(html:not(.force-motion)) .beamSweep {
-    transform: rotate(4deg);
-  }
+:global(html.motion-off) .beamSweep {
+  transform: rotate(4deg);
+}
 
-  :global(html:not(.force-motion)) .beamRight {
-    opacity: 0.45;
-  }
+:global(html.motion-off) .beamRight {
+  opacity: 0.45;
+}
 
-  :global(html:not(.force-motion)) .beamLeft {
-    opacity: 0.2;
-  }
+:global(html.motion-off) .beamLeft {
+  opacity: 0.2;
 }

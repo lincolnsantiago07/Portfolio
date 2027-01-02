@@ -13,8 +13,8 @@ const EASE_OUT_CUBIC = (t) => 1 - Math.pow(1 - t, 3);
  * Rola até uma âncora (#id).
  * - Com Lenis ativo: usa o scrollTo do Lenis (um único movimento suave, sem conflito
  *   com o smooth nativo do navegador).
- * - Sem Lenis (prefers-reduced-motion ou ambiente sem provider): usa o scroll nativo,
- *   instantâneo quando o usuário pediu menos movimento.
+ * - Sem scroll suave (movimento desligado no botão ou ambiente sem provider): usa o
+ *   scroll nativo, instantâneo quando o usuário desligou as animações.
  */
 export function scrollToHash(hash, { lenis, offset = NAV_OFFSET } = {}) {
   if (typeof document === "undefined") return;

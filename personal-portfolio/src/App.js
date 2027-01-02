@@ -14,6 +14,7 @@ import { Contact } from "./components/Contact/Contact";
 import { Experience } from "./components/Experience/Experience";
 import { Credits } from "./components/Credits/Credits";
 import { Footer } from "./components/Footer/Footer";
+import { BASE_PATH } from "./config/site";
 
 /**
  * Scroll suave com roda do mouse (desktop).
@@ -32,34 +33,32 @@ const LENIS_OPTIONS = {
 function App() {
   const reducedMotion = useReducedMotionPref();
 
-  const content = (
-    <MotionConfig reducedMotion={reducedMotion ? "user" : "never"}>
-      <div className="App">
-        <BrowserRouter basename="/Portfolio">
-          <NavBar />
-          <main id="main">
-            <Banner />
-            <About />
-            <ScoreBoard />
-            <Skills />
-            <Projects />
-            <Toolbox />
-            <Contact />
-            <Experience />
-            <Credits />
-          </main>
-          <Footer />
-        </BrowserRouter>
-      </div>
-    </MotionConfig>
-  );
-
-  // Quem pediu menos movimento no sistema fica com o scroll nativo, sem Lenis.
-  if (reducedMotion) return content;
+  // Com o movimento desligado no botão, o Lenis fica no modo nativo (sem scroll suave).
+  const lenisOptions = reducedMotion
+    ? { ...LENIS_OPTIONS, smoothWheel: false, lerp: 1 }
+    : LENIS_OPTIONS;
 
   return (
-    <ReactLenis root options={LENIS_OPTIONS}>
-      {content}
+    <ReactLenis root options={lenisOptions}>
+      <MotionConfig reducedMotion={reducedMotion ? "always" : "never"}>
+        <div className="App">
+          <BrowserRouter basename={BASE_PATH}>
+            <NavBar />
+            <main id="main">
+              <Banner />
+              <About />
+              <ScoreBoard />
+              <Skills />
+              <Projects />
+              <Toolbox />
+              <Contact />
+              <Experience />
+              <Credits />
+            </main>
+            <Footer />
+          </BrowserRouter>
+        </div>
+      </MotionConfig>
     </ReactLenis>
   );
 }

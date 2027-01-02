@@ -340,12 +340,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :global(html:not(.force-motion)) .shootingStar {
-    display: none;
-  }
+:global(html.motion-off) .shootingStar {
+  display: none;
+}
 
-  :global(html:not(.force-motion)) .scrollCue svg {
-    animation: none;
-  }
+:global(html.motion-off) .scrollCue svg {
+  animation: none;
 }

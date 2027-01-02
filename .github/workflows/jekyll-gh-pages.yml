@@ -31,14 +31,45 @@ jobs:
         working-directory: personal-portfolio
         run: npm ci
 
+      # O nome do repositório define a URL do GitHub Pages (e o basename do app).
+      - name: Resolve Pages URL
+        id: pages
+        run: |
+          owner="${{ github.repository_owner }}"
+          repo="${{ github.event.repository.name }}"
+          if [ "$repo" = "${owner}.github.io" ]; then
+            base="/"
+            public_url="/"
+            site="https://${owner}.github.io/"
+          else
+            base="/${repo}"
+            public_url="/${repo}/"
+            site="https://${owner}.github.io/${repo}/"
+          fi
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          echo "public_url=${public_url}" >> "$GITHUB_OUTPUT"
+          echo "site=${site}" >> "$GITHUB_OUTPUT"
+
       - name: Build (client)
         working-directory: personal-portfolio
         env:
           REACT_APP_API_URL: https://portfolio-jwuj.onrender.com
+          REACT_APP_BASE_PATH: ${{ steps.pages.outputs.base }}
+          REACT_APP_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          REACT_APP_REPO_SLUG: ${{ github.repository }}
+          PUBLIC_URL: ${{ steps.pages.outputs.public_url }}
           CI: false
           # Corta ~4,9 MB de source maps do deploy e evita expor o código-fonte
           GENERATE_SOURCEMAP: "false"
         run: npm run build
+
+      # Atualiza canonical, Open Graph, robots e sitemap para a URL do repositório atual.
+      - name: Point metadata to the Pages URL
+        working-directory: personal-portfolio
+        run: |
+          site="${{ steps.pages.outputs.site }}"
+          sed -i "s|https://lincolnsantiago07.github.io/Portfolio/|${site}|g" \
+            build/index.html build/robots.txt build/sitemap.xml
 
       - name: Disable Jekyll
         run: touch personal-portfolio/build/.nojekyll

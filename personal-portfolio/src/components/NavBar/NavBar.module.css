@@ -230,6 +230,23 @@
   background: var(--bg-2);
 }
 
+.socialLink:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.motionToggle {
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.motionToggleOff {
+  color: var(--amber);
+  border-color: var(--amber-2);
+  background: var(--bg-2);
+}
+
 /* ===== CTA ===== */
 .ctaBtn {
   display: inline-flex;

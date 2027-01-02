@@ -368,7 +368,11 @@ export const Skills = () => {
             <SkillBoard reduced={reduced} />
           </Reveal>
         ) : (
-          <ul className={styles.grid} aria-label="Skills">
+          <ul
+            key={reduced ? "static" : "animated"}
+            className={styles.grid}
+            aria-label="Skills"
+          >
             {SKILLS.map((skill, index) => (
               <SkillCard
                 key={skill.label}

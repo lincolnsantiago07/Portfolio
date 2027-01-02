@@ -8,7 +8,7 @@ const EASE = [0.16, 1, 0.3, 1];
  * O movimento começa um pouco depois que o elemento encosta na borda
  * (margin -6%), para o olho registrar a entrada. Use `delay` em série
  * para dar ritmo a listas e colunas.
- * Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
+ * Desligado quando o usuário pausa as animações no botão do menu.
  */
 export const Reveal = ({
   as = "div",

@@ -190,20 +190,18 @@ p.danger {
   }
 }
 
-/* ===== Reduced motion =====
-   O seletor :not(.force-motion) deixa o ?motion=full liberar as animações
-   apenas na aba de pré-visualização (classe aplicada em index.js). */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.force-motion) {
-    scroll-behavior: auto;
-  }
+/* ===== Movimento desligado =====
+   As animações ficam ligadas por padrão. O botão no menu adiciona
+   .motion-off no <html> e guarda a escolha no navegador. */
+html.motion-off {
+  scroll-behavior: auto;
+}
 
-  html:not(.force-motion) *,
-  html:not(.force-motion) *::before,
-  html:not(.force-motion) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

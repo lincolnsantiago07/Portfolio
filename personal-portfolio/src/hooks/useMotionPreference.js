@@ -1,44 +1,71 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-const QUERY = "(prefers-reduced-motion: reduce)";
+const STORAGE_KEY = "portfolio-motion";
+const OFF_CLASS = "motion-off";
 
-/**
- * O parâmetro ?motion=full adiciona a classe `force-motion` no <html> e libera
- * as animações só naquela aba — útil para pré-visualizar o site em máquinas
- * que pedem menos movimento. Sem o parâmetro, o padrão acessível continua.
- */
-export function isMotionForced() {
-  if (typeof document === "undefined") return false;
-  return document.documentElement.classList.contains("force-motion");
+// Animações ligadas por padrão; o botão no menu grava "off" e desliga.
+function readStoredEnabled() {
+  if (typeof window === "undefined") return true;
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) !== "off";
+  } catch {
+    return true;
+  }
 }
 
-function systemAsksReduced() {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia(QUERY).matches
-  );
+let motionEnabled = readStoredEnabled();
+const listeners = new Set();
+
+function applyToDocument() {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle(OFF_CLASS, !motionEnabled);
 }
 
-/** Preferência efetiva: respeita o sistema, a menos que ?motion=full esteja ativo. */
+/** Lê a escolha salva e marca o <html> antes do primeiro render. */
+export function initMotionPreference() {
+  motionEnabled = readStoredEnabled();
+  applyToDocument();
+}
+
+/** Estado atual (não reativo). */
+export function isMotionEnabled() {
+  return motionEnabled;
+}
+
+/** true quando o usuário desligou as animações. */
 export function prefersReducedMotion() {
-  return systemAsksReduced() && !isMotionForced();
+  return !motionEnabled;
 }
 
-/** Versão reativa (para componentes): acompanha mudanças do sistema. */
+export function setMotionEnabled(enabled) {
+  const next = Boolean(enabled);
+  if (next === motionEnabled) return;
+
+  motionEnabled = next;
+  try {
+    if (next) window.localStorage.removeItem(STORAGE_KEY);
+    else window.localStorage.setItem(STORAGE_KEY, "off");
+  } catch {
+    // sem acesso ao localStorage: a escolha vale só para esta aba
+  }
+  applyToDocument();
+  listeners.forEach((listener) => listener());
+}
+
+export function toggleMotion() {
+  setMotionEnabled(!motionEnabled);
+}
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot() {
+  return !motionEnabled;
+}
+
+/** Versão reativa (para componentes): false com animações ligadas, true desligadas. */
 export function useReducedMotionPref() {
-  const [reduced, setReduced] = useState(() => prefersReducedMotion());
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return undefined;
-    }
-    const mql = window.matchMedia(QUERY);
-    const update = () => setReduced(mql.matches && !isMotionForced());
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

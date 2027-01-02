@@ -1,6 +1,7 @@
 import { Container } from "react-bootstrap";
 import { Parallax } from "../Parallax/Parallax";
 import { Reveal } from "../Reveal/Reveal";
+import { REPO_SLUG, REPO_URL } from "../../config/site";
 import styles from "./Credits.module.css";
 
 export const Credits = () => {
@@ -35,12 +36,8 @@ export const Credits = () => {
               <h3 className={styles.subtitle}>Build</h3>
               <p>
                 React, Framer Motion and Lenis. The source is on{" "}
-                <a
-                  href="https://github.com/lincolnsantiago07/Portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                  GitHub ({REPO_SLUG})
                 </a>
                 .
               </p>

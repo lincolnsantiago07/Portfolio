@@ -4,8 +4,9 @@ import { motion, useScroll } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { PixelLogo } from "../PixelArt/PixelLogo";
+import { PixelIcon } from "../PixelIcon/PixelIcon";
 import { useSectionScroll } from "../../hooks/useSectionScroll";
-import { useReducedMotionPref } from "../../hooks/useMotionPreference";
+import { toggleMotion, useReducedMotionPref } from "../../hooks/useMotionPreference";
 import styles from "./NavBar.module.css";
 
 const NAV_LINKS = [
@@ -116,7 +117,7 @@ export const NavBar = () => {
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
+      initial={prefersReduced ? false : { y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={styles.navbarWrapper}
@@ -178,6 +179,17 @@ export const NavBar = () => {
 
             <div className={styles.navbarRight}>
               <div className={styles.social}>
+                <button
+                  type="button"
+                  className={`${styles.socialLink} ${styles.motionToggle} ${
+                    prefersReduced ? styles.motionToggleOff : ""
+                  }`}
+                  onClick={toggleMotion}
+                  aria-label={prefersReduced ? "Turn animations on" : "Turn animations off"}
+                  title={prefersReduced ? "Animations off" : "Animations on"}
+                >
+                  <PixelIcon name={prefersReduced ? "play" : "pause"} size={14} />
+                </button>
                 <a
                   className={styles.socialLink}
                   target="_blank"

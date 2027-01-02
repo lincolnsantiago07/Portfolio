@@ -133,7 +133,11 @@ export const Experience = () => {
               )}
             </div>
 
-            <ol className={styles.log} aria-label="Work experience, newest first">
+            <ol
+              key={reduced ? "static" : "animated"}
+              className={styles.log}
+              aria-label="Work experience, newest first"
+            >
               {ROLES.map((item, index) => (
                 <motion.li
                   key={`${item.company}-${item.period}`}

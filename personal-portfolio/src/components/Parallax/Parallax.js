@@ -6,7 +6,7 @@ import { useReducedMotionPref } from "../../hooks/useMotionPreference";
  * Paralaxe vertical: o elemento sobe alguns pixels em relação ao scroll
  * enquanto atravessa a viewport (de +distance até -distance). Distâncias
  * curtas o suficiente para não competir com a leitura.
- * Desligado em prefers-reduced-motion; ?motion=full libera naquela aba.
+ * Desligado quando o usuário pausa as animações no botão do menu.
  */
 export const Parallax = ({
   as = "div",

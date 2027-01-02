@@ -4,15 +4,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { initMotionPreference } from './hooks/useMotionPreference';
 
-// ?motion=full libera as animações mesmo quando o sistema pede movimento reduzido.
-// Serve para pré-visualizar o site; sem o parâmetro o padrão acessível continua.
-try {
-  const motion = new URLSearchParams(window.location.search).get('motion');
-  if (motion === 'full') document.documentElement.classList.add('force-motion');
-} catch {
-  // URLSearchParams indisponível: segue o padrão do sistema.
-}
+// Aplica a preferência de movimento salva (ligado por padrão) antes de renderizar.
+initMotionPreference();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
