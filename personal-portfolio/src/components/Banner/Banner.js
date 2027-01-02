@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Container } from "react-bootstrap";
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useReducedMotionPref } from "../../hooks/useMotionPreference";
 import { PixelIcon } from "../PixelIcon/PixelIcon";
@@ -74,15 +68,6 @@ export const Banner = () => {
     };
   }, [interactive, pointerX, pointerY]);
 
-  // Paralaxe de rolagem: a cena fica para trás enquanto o texto sobe com a página.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const sceneScrollY = useTransform(scrollYProgress, [0, 1], [0, 130]);
-  const copyScrollY = useTransform(scrollYProgress, [0, 1], [0, -72]);
-  const scrollParallax = isDesktop && !prefersReduced;
-
   const handleAnchor = useCallback(
     (event, hash) => {
       event.preventDefault();
@@ -93,10 +78,7 @@ export const Banner = () => {
 
   return (
     <section ref={heroRef} className={styles.hero} id="home" aria-labelledby="hero-title">
-      <motion.div
-        className={styles.innerParallax}
-        style={scrollParallax ? { y: copyScrollY } : undefined}
-      >
+      <div className={styles.innerParallax}>
         <Container className={styles.inner}>
           <motion.div
             className={styles.copy}
@@ -142,17 +124,14 @@ export const Banner = () => {
             </motion.a>
           </motion.div>
         </Container>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className={styles.scene}
-        style={scrollParallax ? { y: sceneScrollY } : undefined}
-      >
+      <div className={styles.scene}>
         <motion.div className={styles.sceneArt} style={{ x: springX, y: springY }}>
           <PixelSea />
         </motion.div>
         <span className={styles.shootingStar} aria-hidden="true" />
-      </motion.div>
+      </div>
     </section>
   );
 };
