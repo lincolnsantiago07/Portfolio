@@ -60,7 +60,7 @@ export function useProjectRepos(projects) {
       projects.map((project) => {
         const repo = byId?.[project.repoId];
         if (!repo) return project;
-        return { ...project, repoName: repo.name, repoUrl: repo.url };
+        return { ...project, title: repo.name, repoName: repo.name, repoUrl: repo.url };
       }),
     [projects, byId]
   );

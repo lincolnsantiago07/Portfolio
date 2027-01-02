@@ -20,7 +20,7 @@ import premierLeague from "../../assets/img/webp/premier-league.webp";
 const PROJECTS = [
   {
     // #1
-    title: "PokéCards",
+    title: "Poke-Cards-Tracker",
     description: "Fullstack card catalog with data scraping",
     imgUrl: pokecards,
     category: "Fullstack",
@@ -44,7 +44,7 @@ const PROJECTS = [
   },
   {
     // #2
-    title: "Ninja Registry",
+    title: "CadastroDeNinjas",
     description: "Ninja registry REST API & CRUD",
     imgUrl: ninjaRegistry,
     category: "Back-end",
@@ -66,7 +66,7 @@ const PROJECTS = [
   },
   {
     // #3
-    title: "Pantry API",
+    title: "Cadastro-comida-spring-boot",
     description: "Food inventory REST API & CRUD",
     imgUrl: pantryApi,
     category: "Back-end",
@@ -89,7 +89,7 @@ const PROJECTS = [
   },
   {
     // #4
-    title: "People Directory",
+    title: "cadastro-usuario-spring-boot",
     description: "User directory REST API & CRUD",
     imgUrl: peopleDirectory,
     category: "Back-end",
@@ -111,7 +111,7 @@ const PROJECTS = [
   },
   {
     // #5
-    title: "Premier League Hub",
+    title: "Premier-League-Website",
     description: "Football dashboard with data scraping",
     imgUrl: premierLeague,
     category: "Fullstack",
